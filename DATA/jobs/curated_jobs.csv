@@ -1,0 +1,61 @@
+source_row_id,job_title,job_description,description_sha256
+1,Django Developer,"PYTHON/DJANGO (Developer/Lead) - Job Code(PDJ - 04)
+Strong Python experience in API development (REST/RPC).
+Experience working with API Frameworks (Django/flask).
+Experience evaluating and improving the efficiency of programs in a Linux environment.
+Ability to effectively handle multiple tasks with a high level of accuracy and attention to detail.
+Good verbal and written communication skills.
+Working knowledge of SQL.
+JSON experience preferred.
+Good knowledge in automated unit testing using PyUnit.",64469dd1fafc752abd40cafed5f92626baab9530e5692bba78079cf157474171
+8,DevOps Engineer,"Main Responsibilities and Deliverables:
+Manage/support the rollout, scalability and execution of the automation as it is consumed by the various teams
+Ensure automation services scales to handle rapid growth
+Using the automations, establish the ability to measure and optimize system health and performance.
+On an ongoing basis; configure, tune and troubleshoot automations to achieve optimal application performance and stability
+Strong scripting experience with; Bash, Ruby, Python, Java.
+Solid experience working with commercial grade automated deployment & configuration mgmt. tools such as; Puppet, Chef, Cloudify, CFEngine. (Puppet skills strongly coveted.)
+Strong “hands-on” experience with open source and provisioning tools such as; Cobbler, Foreman, PHP, and Linux or other likewise open source systems, tools /utilities.
+Strong senior level Linux & Windows OS experience & troubleshooting skills
+Experience with application debugging, performance, scalability & capacity planning expertise
+Manage full system lifecycle of automations including configuration and code deployment in user acceptance test and production environments
+Improve automated product performance health checks and “self-healing” capabilities in complex highly available Cloud environments.
+Participates and assists to drive the automation tools roadmap to increase availability, performance and reduce support demands.
+Drive the adoption of Infrastructure as Code in a DevOps oriented organization
+Partner with R&D teams to engineer resilient, supportable and scalable products
+Architect solutions to leverage the best of Cloud infrastructure
+Experience with tools and software such as Urban Code, Hadoop, Tomcat, Mule, OpenAM and Apache
+Experience with F5 load balancers, networking theory and protocols (TCP/IP, HTTP, NTP, DNS) and hardware components.",51d821ee8c7f551298edb99940d9a2ff14460f3f8e297fdb8888171464ed13a1
+35,Backend Developer,"Summary of the Position:
+
+We are seeking a Backend Developer to join our application development team at India (Pune) Development Center. The candidate will play a significant role in developing highly interactive and cutting-edge applications for enterprise clients. The candidate will provide hands-on development expertise and technical abilities to deliver quality software solutions.
+
+Job Responsibilities:
+
+Develop Microservices and REST API that will integrate with Frontend.
+Translate business requirements into high-quality code.
+Experience in deploying application on Cloud- Azure.
+Focus on code maintainability and performance of an application.
+Provide technical advice and assists in solving programming problems
+Hands-on experience with unit and automation testing tools such as Junit
+
+Minimum Qualifications:
+
+Bachelor’s degree in any Engineering discipline from reputed engineering college
+6+ years of strong programming skills in Cloud Technologies and backend development
+Hands-on experience in deploying Microservices and REST APIs using Java and Spring Boot.
+Strong integration experience using Node.js, AJAX and JSON
+Experience in working with NoSQL like Combos DB and RDBMS like Azure, SQL.
+Strong deployment experience on Azure functions.
+Nice to have:
+Hands-on experience with Build and CI/CD tools like Ant, Gradle, Docker, Jenkins
+Hands-on experience with unit and automation testing tools such as Junit, Rest Assured, Serenity, JMeter, etc
+Working knowledge of software design patterns, distributed systems, resiliency, security and logging
+Passionate, adaptable, flexible, independent and self-motivated individuals who take initiative and ownership of projects are desired.
+Nice to have good written and verbal communication skills
+
+Company Description
+
+Infogain is a Silicon Valley headquartered company with software platform engineering and deep domain expertise in the travel, retail, insurance and high technology industries. We accelerate the delivery of digital customer engagement systems using digital technologies such as cloud, microservices, robotic process automation and artificial intelligence to our clients.
+
+Infogain delivers positive business outcomes for Fortune 500 companies and digital natives, using rapid prototyping and a solid foundation of DevSecOps-based software platform engineering that ensure high-quality and on-time delivery. A ChrysCapital portfolio company, Infogain has offices in California, Washington, Texas, London, Dubai, India and Singapore, with delivery centers in Austin, New Delhi, Bangalore, Pune, and Mumbai.",27245e230ed1bc9c35161c213c5e24e09f51343feaac4afca9ace6b7760b7788

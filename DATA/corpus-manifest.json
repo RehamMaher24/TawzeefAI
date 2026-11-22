@@ -1,0 +1,103 @@
+{
+  "manifest_version": 1,
+  "purpose": "TawzeefAI retrieval demo corpus; not production employer policy, Egyptian law, or live vacancies.",
+  "approval_required": true,
+  "sources": [
+    {
+      "source_id": "clef-handbook",
+      "kind": "policy",
+      "repository": "https://github.com/clef/handbook",
+      "commit": "a9a576eb7362d76a5435de69b83bdb650bd86e90",
+      "license": "CC0-1.0",
+      "license_file": "data/licenses/clef-LICENSE",
+      "local_glob": "data/policies/clef/*.md",
+      "disclaimer": "Public Clef handbook material for a clearly labelled demo company. It is not current Egyptian law or an approved TawzeefAI employer handbook. A manager must replace/approve policy documents before production use.",
+      "files": [
+        {
+          "local_file": "data/policies/clef/At-Will Employment.md",
+          "source_uri": "https://github.com/clef/handbook/blob/a9a576eb7362d76a5435de69b83bdb650bd86e90/Employment%20Policies/At-Will%20Employment.md"
+        },
+        {
+          "local_file": "data/policies/clef/Code of Conduct in the Community.md",
+          "source_uri": "https://github.com/clef/handbook/blob/a9a576eb7362d76a5435de69b83bdb650bd86e90/Employment%20Policies/Code%20of%20Conduct%20in%20the%20Community.md"
+        },
+        {
+          "local_file": "data/policies/clef/Complaint Policy.md",
+          "source_uri": "https://github.com/clef/handbook/blob/a9a576eb7362d76a5435de69b83bdb650bd86e90/Employment%20Policies/Complaint%20Policy.md"
+        },
+        {
+          "local_file": "data/policies/clef/Continuing Education.md",
+          "source_uri": "https://github.com/clef/handbook/blob/a9a576eb7362d76a5435de69b83bdb650bd86e90/Benefits%20and%20Perks/Continuing%20Education.md"
+        },
+        {
+          "local_file": "data/policies/clef/Drug and Alcohol Policy.md",
+          "source_uri": "https://github.com/clef/handbook/blob/a9a576eb7362d76a5435de69b83bdb650bd86e90/Employment%20Policies/Drug%20and%20Alcohol%20Policy.md"
+        },
+        {
+          "local_file": "data/policies/clef/Employee Privacy.md",
+          "source_uri": "https://github.com/clef/handbook/blob/a9a576eb7362d76a5435de69b83bdb650bd86e90/Employment%20Policies/Employee%20Privacy.md"
+        },
+        {
+          "local_file": "data/policies/clef/Equal Opportunity Employment.md",
+          "source_uri": "https://github.com/clef/handbook/blob/a9a576eb7362d76a5435de69b83bdb650bd86e90/Employment%20Policies/Equal%20Opportunity%20Employment.md"
+        },
+        {
+          "local_file": "data/policies/clef/Healthcare and Disability Insurance.md",
+          "source_uri": "https://github.com/clef/handbook/blob/a9a576eb7362d76a5435de69b83bdb650bd86e90/Benefits%20and%20Perks/Healthcare%20and%20Disability%20Insurance.md"
+        },
+        {
+          "local_file": "data/policies/clef/Holiday List.md",
+          "source_uri": "https://github.com/clef/handbook/blob/a9a576eb7362d76a5435de69b83bdb650bd86e90/Benefits%20and%20Perks/Holiday%20List.md"
+        },
+        {
+          "local_file": "data/policies/clef/New Parent Leave.md",
+          "source_uri": "https://github.com/clef/handbook/blob/a9a576eb7362d76a5435de69b83bdb650bd86e90/Benefits%20and%20Perks/New%20Parent%20Leave.md"
+        },
+        {
+          "local_file": "data/policies/clef/Other Protected Absences.md",
+          "source_uri": "https://github.com/clef/handbook/blob/a9a576eb7362d76a5435de69b83bdb650bd86e90/Benefits%20and%20Perks/Other%20Protected%20Absences.md"
+        },
+        {
+          "local_file": "data/policies/clef/Referral Bonuses.md",
+          "source_uri": "https://github.com/clef/handbook/blob/a9a576eb7362d76a5435de69b83bdb650bd86e90/Benefits%20and%20Perks/Referral%20Bonuses.md"
+        },
+        {
+          "local_file": "data/policies/clef/Sabbatical.md",
+          "source_uri": "https://github.com/clef/handbook/blob/a9a576eb7362d76a5435de69b83bdb650bd86e90/Benefits%20and%20Perks/Sabbatical.md"
+        },
+        {
+          "local_file": "data/policies/clef/Salary and Equity Compensation.md",
+          "source_uri": "https://github.com/clef/handbook/blob/a9a576eb7362d76a5435de69b83bdb650bd86e90/Employment%20Policies/Salary%20and%20Equity%20Compensation.md"
+        },
+        {
+          "local_file": "data/policies/clef/Vacation and Sick Leave.md",
+          "source_uri": "https://github.com/clef/handbook/blob/a9a576eb7362d76a5435de69b83bdb650bd86e90/Benefits%20and%20Perks/Vacation%20and%20Sick%20Leave.md"
+        },
+        {
+          "local_file": "data/policies/clef/Working Remotely.md",
+          "source_uri": "https://github.com/clef/handbook/blob/a9a576eb7362d76a5435de69b83bdb650bd86e90/Employment%20Policies/Working%20Remotely.md"
+        }
+      ]
+    },
+    {
+      "source_id": "regmi-jobs",
+      "kind": "job_description",
+      "dataset": "https://www.kaggle.com/datasets/kshitizregmi/jobs-and-job-description",
+      "download_api": "https://www.kaggle.com/api/v1/datasets/download/kshitizregmi/jobs-and-job-description",
+      "file": "job_title_des.csv",
+      "license": "CC0-labelled on source page",
+      "local_file": "data/jobs/curated_jobs.csv",
+      "curation": "Deduplicated engineering-role subset; source row IDs retained; contact details, compensation and direct application prompts removed. Imported records are historical demo descriptions, not live vacancies. Exact job_id values are resolved from open JobRole rows at approval time."
+    }
+  ],
+  "excluded_sources": [
+    {
+      "source_id": "rana-synthetic",
+      "reason": "Excluded from default corpus: explicitly synthetic and contains gender preference plus fictitious contact fields; unsuitable for production or fair screening."
+    },
+    {
+      "source_id": "past-hires",
+      "reason": "No archive was supplied. HR-only ingestion is supported, but no hire records are invented here."
+    }
+  ]
+}

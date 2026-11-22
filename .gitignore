@@ -1,49 +1,33 @@
-# Python
-__pycache__/
-*.py[cod]
-*.so
-.pytest_cache/
-.mypy_cache/
-.ruff_cache/
-.coverage
-coverage.xml
-htmlcov/
-
-# Virtual environments
-.venv/
-venv/
-env/
-
-# Environment variables and secrets
 .env
 .env.*
 !.env.example
-
-# Local databases and uploads
-*.db
-*.sqlite
-*.sqlite3
-uploads/
-data/
-
-# Logs
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.runtime/
 *.log
-logs/
+.DS_Store
+.vscode/*.local.json
+# Virtual environments
+.venv/
+.venv*/
+venv/
+env/
 
-# Streamlit
-.streamlit/secrets.toml
+# Python cache
+__pycache__/
+*.py[cod]
 
-# IDEs and operating systems
+# Environment variables / secrets
+.env
+.env.*
+
+# IDE
 .vscode/
 .idea/
-*.swp
-.DS_Store
-Thumbs.db
-
-# Build artifacts
-build/
-dist/
-*.egg-info/
-
-# Docker overrides
-compose.override.yaml

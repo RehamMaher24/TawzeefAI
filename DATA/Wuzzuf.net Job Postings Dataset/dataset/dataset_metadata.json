@@ -1,0 +1,30 @@
+{
+  "title": "Wuzzuf Job Market Dataset",
+  "description": "Comprehensive dataset of job listings from Wuzzuf.net including detailed job information, company details, and application statistics.",
+  "creator": "Ahmed Osama",
+  "date_created": "2026-07-31",
+  "total_records": 0,
+  "columns": [
+    "title",
+    "company",
+    "location",
+    "posting_time",
+    "job_type",
+    "job_skills",
+    "job_categories",
+    "job_url",
+    "experience_level",
+    "years_of_experience",
+    "job_description",
+    "job_requirements",
+    "company_location",
+    "company_size",
+    "company_industry",
+    "company_description",
+    "total_applicants",
+    "stat_viewed",
+    "stat_in_consideration",
+    "stat_not_selected"
+  ],
+  "source": "Wuzzuf.net"
+}

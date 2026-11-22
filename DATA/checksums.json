@@ -1,0 +1,23 @@
+{
+  "algorithm": "sha256",
+  "files": {
+    "data/jobs/curated_jobs.csv": "a85e76cc1d007b938143ff703666d65adfcb40f7720a321b993eb599638f8da5",
+    "data/licenses/clef-LICENSE": "36ffd9dc085d529a7e60e1276d73ae5a030b020313e6c5408593a6ae2af39673",
+    "data/policies/clef/At-Will Employment.md": "788a6cfdd16f90ec8847705c6da00b1c610674ddd6314b5f0f858e11259ca289",
+    "data/policies/clef/Code of Conduct in the Community.md": "e33e13f726c7c274a6ca2e06694117ef151f05a51742aacae35f4266e9f7839b",
+    "data/policies/clef/Complaint Policy.md": "01d5ac6dbea8a6dd17b93584c960bca61f063d93c08445bef71f13c793a52002",
+    "data/policies/clef/Continuing Education.md": "e5efc16dde638d1ab8dff3eb8089d5f355db6dafcea9a75c5bd0c4f16fe22299",
+    "data/policies/clef/Drug and Alcohol Policy.md": "8eb206b04650a0a53cbc37649b7cb19d1f82263648f18f236aa0b78af649376d",
+    "data/policies/clef/Employee Privacy.md": "46ff06b1049f01a8c2775bf05d4476838644abd2958d781d0b6bfe4c95d098f7",
+    "data/policies/clef/Equal Opportunity Employment.md": "267cc33b2bb005a0af720717e5eab6fe13a47b29eca7b83b7c6527dacaea8b2a",
+    "data/policies/clef/Healthcare and Disability Insurance.md": "4c64cd5cd1201ca98fd0206695eaefcea23a8f3ce56603c38ac54787df7213e5",
+    "data/policies/clef/Holiday List.md": "b0bc7e3198c7f7dd9e9f4125113f2c7854503a0aba33ab33cb516c948b19a9c0",
+    "data/policies/clef/New Parent Leave.md": "9b3b99614ae038e8207eb5ef27f178426015b65df313f9f422f76146ca591009",
+    "data/policies/clef/Other Protected Absences.md": "06c9dacc5774b4725031af4828fa1bea5c1056b4ad24fe2c2922193723fc7f3b",
+    "data/policies/clef/Referral Bonuses.md": "82634eea6b034c0c1ad119dc4b262b2f9a3fa4d057c2b5190ddb805d63fdcbd3",
+    "data/policies/clef/Sabbatical.md": "80679745216746c625a6283f0c083ad9a4567885e882cd735921f1b15deb4387",
+    "data/policies/clef/Salary and Equity Compensation.md": "4dbf13d80e84c5d215ef96d145ad19f4eb0df2cd117a415c91aa7f06066a7902",
+    "data/policies/clef/Vacation and Sick Leave.md": "137d4eedf56d2637bee1f9730d47b0b13d08dee3a2a3018099dc60b26bcdbd0c",
+    "data/policies/clef/Working Remotely.md": "7b87f9bedb8332e420c26e80c0ad90218bff14bf1f8eccaa685bd438015d1a2b"
+  }
+}
