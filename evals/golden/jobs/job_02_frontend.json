@@ -1,0 +1,9 @@
+{
+  "job_id": "job_02",
+  "title": "Frontend Developer",
+  "description": "Create responsive web interfaces with React and TypeScript.",
+  "required_skills": ["react", "typescript", "javascript"],
+  "nice_to_have_skills": ["css", "git"],
+  "min_years_experience": 1,
+  "min_education_level": "diploma"
+}
