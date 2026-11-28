@@ -96,8 +96,16 @@ def ingest_document(
         db.flush()
         embedder = embedding or MultilingualE5Embeddings(settings.embedding_model, settings.embedding_cache_dir)
         vector_store = store or ChromaVectorStore(settings, embedding=embedder)
+        effective_department = department
+        role_title = None
+        if job_id:
+            job = db.get(JobRole, job_id)
+            if job:
+                effective_department = effective_department or job.department
+                role_title = job.title
         chunks = split_document(parsed, document_id=document_id, version=version,
-                                doc_type=doc_type, job_id=job_id, is_demo=is_demo)
+                                doc_type=doc_type, job_id=job_id, is_demo=is_demo,
+                                department=effective_department, role_title=role_title)
         if not chunks:
             raise IngestionError("The document contains no searchable passages.")
         for chunk in chunks:

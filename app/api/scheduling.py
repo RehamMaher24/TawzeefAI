@@ -11,6 +11,14 @@ from app.core.database import get_db
 from app.core.security import CurrentUser, require_roles
 from app.models import InterviewBooking, InterviewOffer, InterviewSlot, UserRole
 from app.repositories.scheduling import list_offers
+from app.schemas.common import (
+    BookingResponse,
+    CancelledSlotResponse,
+    InternalOfferResponse,
+    InternalSlotResponse,
+    OfferResponse,
+    SlotResponse,
+)
 from app.services.audit import record_event
 from app.services.scheduling import (
     confirm_offer,
@@ -63,7 +71,7 @@ def offer_view(offer: InterviewOffer, *, internal: bool = False) -> dict:
     return data
 
 
-@router.post("/availability", status_code=status.HTTP_201_CREATED, dependencies=[HR])
+@router.post("/availability", response_model=InternalSlotResponse, status_code=status.HTTP_201_CREATED, dependencies=[HR])
 def availability(payload: AvailabilityCreate, user: CurrentUser, db: Session = Depends(get_db)):
     try:
         slot = create_availability(
@@ -81,14 +89,14 @@ def availability(payload: AvailabilityCreate, user: CurrentUser, db: Session = D
         raise HTTPException(status_code=422, detail=str(exc)) from None
 
 
-@router.get("/availability")
+@router.get("/availability", response_model=list[SlotResponse | InternalSlotResponse])
 def available(user: CurrentUser, internal: bool = Query(False), db: Session = Depends(get_db)):
     if internal and user.role not in {UserRole.HR_RECRUITER.value, UserRole.HR_MANAGER.value}:
         raise HTTPException(status_code=403, detail="Not authorized")
     return [slot_view(slot, internal=internal) for slot in list_available_slots(db, include_offered=internal)]
 
 
-@router.delete("/availability/{slot_id}", dependencies=[HR])
+@router.delete("/availability/{slot_id}", response_model=CancelledSlotResponse, dependencies=[HR])
 def cancel_availability(slot_id: str, user: CurrentUser, db: Session = Depends(get_db)):
     slot = db.scalar(select(InterviewSlot).where(InterviewSlot.id == slot_id).with_for_update())
     if not slot:
@@ -109,7 +117,7 @@ def cancel_availability(slot_id: str, user: CurrentUser, db: Session = Depends(g
     return {"id": slot.id, "status": slot.status}
 
 
-@router.post("/offers", status_code=status.HTTP_201_CREATED, dependencies=[HR])
+@router.post("/offers", response_model=InternalOfferResponse, status_code=status.HTTP_201_CREATED, dependencies=[HR])
 def create_offer(payload: OfferCreate, user: CurrentUser, db: Session = Depends(get_db)):
     try:
         offer = offer_slot(
@@ -128,7 +136,7 @@ def create_offer(payload: OfferCreate, user: CurrentUser, db: Session = Depends(
         raise HTTPException(status_code=409, detail=str(exc)) from None
 
 
-@router.post("/applications/{application_id}/reschedule", status_code=status.HTTP_201_CREATED, dependencies=[HR])
+@router.post("/applications/{application_id}/reschedule", response_model=InternalOfferResponse, status_code=status.HTTP_201_CREATED, dependencies=[HR])
 def create_replacement_offer(
     application_id: str,
     payload: ReplacementOfferCreate,
@@ -153,7 +161,7 @@ def create_replacement_offer(
         raise HTTPException(status_code=409, detail=str(exc)) from None
 
 
-@router.get("/offers")
+@router.get("/offers", response_model=list[OfferResponse | InternalOfferResponse])
 def offers(user: CurrentUser, db: Session = Depends(get_db)):
     if user.role in {UserRole.HR_RECRUITER.value, UserRole.HR_MANAGER.value}:
         return [offer_view(item, internal=True) for item in list_offers(db)]
@@ -176,22 +184,22 @@ def _candidate_response(offer_id: str, user: CurrentUser, db: Session, action) -
         raise HTTPException(status_code=409, detail=str(exc)) from None
 
 
-@router.post("/offers/{offer_id}/request-alternative")
-@router.post("/offers/{offer_id}/request-alternatives", include_in_schema=False)
+@router.post("/offers/{offer_id}/request-alternative", response_model=OfferResponse)
+@router.post("/offers/{offer_id}/request-alternatives", response_model=OfferResponse, include_in_schema=False)
 def alternative(offer_id: str, user: CurrentUser, db: Session = Depends(get_db)):
     if user.role != UserRole.CANDIDATE.value:
         raise HTTPException(status_code=403, detail="Not authorized")
     return _candidate_response(offer_id, user, db, request_alternative)
 
 
-@router.post("/offers/{offer_id}/decline")
+@router.post("/offers/{offer_id}/decline", response_model=OfferResponse)
 def decline(offer_id: str, user: CurrentUser, db: Session = Depends(get_db)):
     if user.role != UserRole.CANDIDATE.value:
         raise HTTPException(status_code=403, detail="Not authorized")
     return _candidate_response(offer_id, user, db, decline_offer)
 
 
-@router.post("/offers/{offer_id}/confirm")
+@router.post("/offers/{offer_id}/confirm", response_model=BookingResponse)
 def confirm(offer_id: str, user: CurrentUser, db: Session = Depends(get_db)):
     is_hr = user.role in {UserRole.HR_RECRUITER.value, UserRole.HR_MANAGER.value}
     if user.role not in {

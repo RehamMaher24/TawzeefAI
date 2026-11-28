@@ -120,7 +120,15 @@ class ApiClient:
             raise ApiError("The policy service could not be reached. Please try again later.") from exc
 
         if response.status_code >= 400:
-            raise ApiError(_safe_error_for_status(response.status_code), status_code=response.status_code)
+            message = _safe_error_for_status(response.status_code)
+            if response.status_code in {400, 404, 422}:
+                try:
+                    detail = response.json().get("detail")
+                except ValueError:
+                    detail = None
+                if isinstance(detail, str) and detail.strip():
+                    message = detail.strip()[:300]
+            raise ApiError(message, status_code=response.status_code)
         try:
             payload = response.json()
         except ValueError as exc:
@@ -142,6 +150,23 @@ class ApiClient:
         if not isinstance(token, str) or not token or not isinstance(token_type, str):
             raise ApiError("Sign-in did not return a valid session. Please try again.")
         return token, token_type
+
+    def register(self, email: str, password: str) -> AuthenticatedUser:
+        """Create a candidate account through the public registration endpoint."""
+
+        payload = self._request(
+            "POST",
+            "/api/v1/auth/register",
+            json={"email": email.strip(), "password": password},
+        )
+        role = payload.get("role")
+        user_id = payload.get("id")
+        registered_email = payload.get("email")
+        if not isinstance(user_id, str) or not isinstance(registered_email, str):
+            raise ApiError("The policy service returned an invalid registration response.")
+        if not isinstance(role, str):
+            raise ApiError("The policy service returned an invalid account role.")
+        return AuthenticatedUser(id=user_id, email=registered_email, role=role)
 
     def current_user(self, token: str) -> AuthenticatedUser:
         payload = self._request("GET", "/api/v1/auth/me", token=token)

@@ -1,10 +1,20 @@
+# Environment variables / secrets
 .env
 .env.*
 !.env.example
+
+# Virtual environments
 .venv/
+.venv*/
 venv/
+env/
+
+# Python cache & packaging
 __pycache__/
 *.py[cod]
+*.egg-info/
+
+# Testing, linting & runtime
 .pytest_cache/
 .ruff_cache/
 .mypy_cache/
@@ -12,22 +22,8 @@ __pycache__/
 htmlcov/
 .runtime/
 *.log
+
+# OS & IDE
 .DS_Store
-.vscode/*.local.json
-# Virtual environments
-.venv/
-.venv*/
-venv/
-env/
-
-# Python cache
-__pycache__/
-*.py[cod]
-
-# Environment variables / secrets
-.env
-.env.*
-
-# IDE
 .vscode/
 .idea/

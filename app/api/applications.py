@@ -10,6 +10,12 @@ from app.core.security import CurrentUser, require_roles
 from app.models import Application, ApplicationStatusHistory, User, UserRole
 from app.repositories.applications import get, list_all, list_for_candidate
 from app.repositories.jobs import get_job
+from app.schemas.common import (
+    ApplicationHistoryResponse,
+    ApplicationResponse,
+    HRApplicationResponse,
+    ScreeningResponse,
+)
 from app.services.applications import change_status, create_application, record_screening
 
 router = APIRouter(prefix="/applications", tags=["Applications"])
@@ -52,7 +58,7 @@ def hr_view(app: Application) -> dict:
     return data
 
 
-@router.post("", status_code=status.HTTP_201_CREATED)
+@router.post("", response_model=ApplicationResponse, status_code=status.HTTP_201_CREATED)
 def apply(payload: ApplicationCreate, user: CurrentUser, db: Session = Depends(get_db)):
     if user.role != UserRole.CANDIDATE.value:
         raise HTTPException(status_code=403, detail="Not authorized")
@@ -68,7 +74,7 @@ def apply(payload: ApplicationCreate, user: CurrentUser, db: Session = Depends(g
         raise HTTPException(status_code=409, detail=str(exc)) from None
 
 
-@router.post("/on-behalf", status_code=status.HTTP_201_CREATED, dependencies=[HR])
+@router.post("/on-behalf", response_model=HRApplicationResponse, status_code=status.HTTP_201_CREATED, dependencies=[HR])
 def apply_on_behalf(
     payload: ApplicationOnBehalfCreate,
     user: CurrentUser,
@@ -100,7 +106,7 @@ def apply_on_behalf(
         raise HTTPException(status_code=409, detail=str(exc)) from None
 
 
-@router.get("")
+@router.get("", response_model=list[ApplicationResponse | HRApplicationResponse])
 def applications(user: CurrentUser, job_id: str | None = Query(None), db: Session = Depends(get_db)):
     if user.role in {UserRole.HR_RECRUITER.value, UserRole.HR_MANAGER.value}:
         return [hr_view(app) for app in list_all(db, job_id=job_id)]
@@ -109,7 +115,7 @@ def applications(user: CurrentUser, job_id: str | None = Query(None), db: Sessio
     return [candidate_view(app) for app in list_for_candidate(db, user.id)]
 
 
-@router.get("/{application_id}")
+@router.get("/{application_id}", response_model=ApplicationResponse | HRApplicationResponse)
 def application(application_id: str, user: CurrentUser, db: Session = Depends(get_db)):
     app = get(db, application_id)
     if not app:
@@ -123,7 +129,7 @@ def application(application_id: str, user: CurrentUser, db: Session = Depends(ge
     return hr_view(app)
 
 
-@router.get("/{application_id}/history", dependencies=[HR])
+@router.get("/{application_id}/history", response_model=list[ApplicationHistoryResponse], dependencies=[HR])
 def application_history(application_id: str, user: CurrentUser, db: Session = Depends(get_db)):
     if db.get(Application, application_id) is None:
         raise HTTPException(404, "Application not found")
@@ -131,7 +137,7 @@ def application_history(application_id: str, user: CurrentUser, db: Session = De
     return [{"status": row.status, "note": row.note, "changed_by": row.changed_by, "created_at": row.created_at} for row in rows]
 
 
-@router.post("/{application_id}/status", dependencies=[HR])
+@router.post("/{application_id}/status", response_model=HRApplicationResponse, dependencies=[HR])
 def status_change(application_id: str, payload: StatusChange, user: CurrentUser, db: Session = Depends(get_db)):
     try:
         app = change_status(db, actor_id=user.id, application_id=application_id, new_status=payload.status, note=payload.note)
@@ -145,7 +151,7 @@ def status_change(application_id: str, payload: StatusChange, user: CurrentUser,
         raise HTTPException(status_code=409, detail=str(exc)) from None
 
 
-@router.post("/{application_id}/screening", dependencies=[HR])
+@router.post("/{application_id}/screening", response_model=ScreeningResponse, dependencies=[HR])
 def screening(application_id: str, payload: ScreeningCreate, user: CurrentUser, db: Session = Depends(get_db)):
     try:
         result = record_screening(db, actor_id=user.id, application_id=application_id, **payload.model_dump())

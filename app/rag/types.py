@@ -36,6 +36,8 @@ class Evidence:
     is_demo: bool
     doc_type: DocumentType
     job_id: str | None = None
+    department: str | None = None
+    role_title: str | None = None
 
 
 @dataclass(frozen=True)

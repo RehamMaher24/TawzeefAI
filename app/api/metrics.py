@@ -8,6 +8,7 @@ from sqlalchemy.orm import Session
 from app.core.database import get_db
 from app.core.security import require_roles
 from app.models import Application, ApplicationStatusHistory, JobRole, ScreeningDecision, User
+from app.schemas.common import RecruitmentMetricsResponse
 
 router = APIRouter(prefix="/metrics", tags=["HR Metrics"])
 
@@ -16,7 +17,7 @@ def utc(value: datetime) -> datetime:
     return value.replace(tzinfo=UTC) if value.tzinfo is None else value.astimezone(UTC)
 
 
-@router.get("")
+@router.get("", response_model=RecruitmentMetricsResponse)
 def recruitment_metrics(
     job_id: str | None = Query(default=None),
     _user: User = Depends(require_roles("hr_recruiter", "hr_manager")),

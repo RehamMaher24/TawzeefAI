@@ -71,6 +71,8 @@ def _evidence_from_result(result: dict[str, Any], *, min_score: float) -> list[E
                 is_demo=bool(metadata.get("is_demo", False)),
                 doc_type=metadata.get("doc_type", "policy"),
                 job_id=metadata.get("job_id"),
+                department=metadata.get("department"),
+                role_title=metadata.get("role") or metadata.get("job_title"),
             )
         )
     return found

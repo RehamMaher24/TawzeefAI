@@ -71,12 +71,15 @@ def main(argv=None):
             group = "Benefits and Perks" if path.name in BENEFIT_FILES else "Employment Policies"
             source_uri = f"https://github.com/clef/handbook/blob/{CLEF_COMMIT}/{quote(group + '/' + path.name)}"
             ingest_document(db, path, title=path.stem, doc_type="policy", source_uri=source_uri,
-                            license="CC0-1.0", created_by=args.created_by, is_demo=True)
+                            license="CC0-1.0", created_by=args.created_by, is_demo=True,
+                            department=group)
         for row in rows:
+            role = db.get(JobRole, role_ids[row["job_title"]])
             ingest_document(db, row["job_description"].encode(), filename="role.md", title=row["job_title"],
                             doc_type="job_description", job_id=role_ids[row["job_title"]],
                             source_uri=f"{REGMI_URI}#source-row-{row['source_row_id']}",
-                            license="CC0-labelled on source page", created_by=args.created_by, is_demo=True)
+                            license="CC0-labelled on source page", created_by=args.created_by, is_demo=True,
+                            department=role.department if role else None)
     print("Approved demo corpus indexed.")
     return 0
 

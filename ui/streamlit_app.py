@@ -18,29 +18,67 @@ def _clear_session() -> None:
         st.session_state.pop(key, None)
 
 
-def _render_login() -> None:
-    st.title("TawzeefAI policy chat")
-    st.caption("Sign in with an employee or authorized HR account to ask about company policy.")
-    with st.form("login_form", clear_on_submit=False):
-        email = st.text_input("Work email", autocomplete="email")
-        password = st.text_input("Password", type="password", autocomplete="current-password")
-        submitted = st.form_submit_button("Sign in", type="primary", use_container_width=True)
+def _render_register() -> None:
+    st.caption("Create a candidate account.")
+    with st.form("register_form", clear_on_submit=False):
+        email = st.text_input("Work email", key="register_email", autocomplete="email")
+        password = st.text_input(
+            "Password",
+            type="password",
+            key="register_password",
+            autocomplete="new-password",
+        )
+        confirm = st.text_input(
+            "Confirm password",
+            type="password",
+            key="register_confirm",
+            autocomplete="new-password",
+        )
+        submitted = st.form_submit_button("Create account", type="primary", use_container_width=True)
     if not submitted:
         return
-    if not email.strip() or not password:
-        st.error("Enter your work email and password.")
+    if not email.strip() or not password or not confirm:
+        st.error("Enter your email and both password fields.")
+        return
+    if password != confirm:
+        st.error("Passwords do not match.")
+        return
+    if len(password) < 10:
+        st.error("Password must be at least 10 characters.")
         return
     try:
-        token, token_type = _client().login(email, password)
-        user = _client().current_user(token)
+        user = _client().register(email, password)
     except (ApiError, RuntimeError, ValueError) as exc:
         st.error(str(exc))
         return
-    st.session_state.access_token = token
-    st.session_state.token_type = token_type
-    st.session_state.user = user
-    st.session_state.messages = []
-    st.rerun()
+    st.success(f"Account created for {user.email}. You can now sign in.")
+
+def _render_login() -> None:
+    st.title("TawzeefAI policy chat")
+    st.caption("Sign in with an employee or authorized HR account to ask about company policy.")
+    login_tab, register_tab = st.tabs(["Log In", "Sign Up"])
+    with login_tab:
+        with st.form("login_form", clear_on_submit=False):
+            email = st.text_input("Work email", autocomplete="email")
+            password = st.text_input("Password", type="password", autocomplete="current-password")
+            submitted = st.form_submit_button("Sign in", type="primary", use_container_width=True)
+        if submitted:
+            if not email.strip() or not password:
+                st.error("Enter your work email and password.")
+                return
+            try:
+                token, token_type = _client().login(email, password)
+                user = _client().current_user(token)
+            except (ApiError, RuntimeError, ValueError) as exc:
+                st.error(str(exc))
+                return
+            st.session_state.access_token = token
+            st.session_state.token_type = token_type
+            st.session_state.user = user
+            st.session_state.messages = []
+            st.rerun()
+    with register_tab:
+        _render_register()
 
 
 def _render_header(user: AuthenticatedUser) -> None:

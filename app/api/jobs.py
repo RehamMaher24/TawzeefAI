@@ -8,6 +8,7 @@ from app.core.database import get_db
 from app.core.security import CurrentUser, require_roles
 from app.models import JobRole, UserRole
 from app.repositories.jobs import get_job, list_jobs
+from app.schemas.common import JobResponse
 from app.services.jobs import close_job, create_job, update_job
 
 router = APIRouter(prefix="/jobs", tags=["Jobs"])
@@ -37,12 +38,12 @@ def serialize(job: JobRole) -> dict:
     return {"id": job.id, "title": job.title, "description": job.description, "required_skills": job.required_skills, "experience_years": job.experience_years, "qualifications": job.qualifications, "department": job.department, "is_open": job.is_open, "created_at": job.created_at}
 
 
-@router.get("")
+@router.get("", response_model=list[JobResponse])
 def jobs(user: CurrentUser, open_only: bool = Query(False), db: Session = Depends(get_db)):
     return [serialize(job) for job in list_jobs(db, open_only=open_only)]
 
 
-@router.get("/{job_id}")
+@router.get("/{job_id}", response_model=JobResponse)
 def job(job_id: str, user: CurrentUser, db: Session = Depends(get_db)):
     result = get_job(db, job_id)
     if not result:
@@ -50,14 +51,14 @@ def job(job_id: str, user: CurrentUser, db: Session = Depends(get_db)):
     return serialize(result)
 
 
-@router.post("", status_code=status.HTTP_201_CREATED, dependencies=[HR])
+@router.post("", response_model=JobResponse, status_code=status.HTTP_201_CREATED, dependencies=[HR])
 def create(payload: JobCreate, user: CurrentUser, db: Session = Depends(get_db)):
     result = create_job(db, actor_id=user.id, **payload.model_dump())
     db.commit()
     return serialize(result)
 
 
-@router.patch("/{job_id}", dependencies=[HR])
+@router.patch("/{job_id}", response_model=JobResponse, dependencies=[HR])
 def update(job_id: str, payload: JobUpdate, user: CurrentUser, db: Session = Depends(get_db)):
     try:
         result = update_job(db, actor_id=user.id, job_id=job_id, values=payload.model_dump(exclude_unset=True))
@@ -68,7 +69,7 @@ def update(job_id: str, payload: JobUpdate, user: CurrentUser, db: Session = Dep
         raise HTTPException(status_code=404, detail="Job not found") from None
 
 
-@router.post("/{job_id}/close", dependencies=[HR])
+@router.post("/{job_id}/close", response_model=JobResponse, dependencies=[HR])
 def close(job_id: str, user: CurrentUser, db: Session = Depends(get_db)):
     try:
         result = close_job(db, actor_id=user.id, job_id=job_id)

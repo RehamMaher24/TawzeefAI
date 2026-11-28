@@ -8,6 +8,7 @@ from sqlalchemy.orm import Session
 from app.core.database import get_db
 from app.core.security import get_current_user
 from app.models import Application, ResumeFile, User
+from app.schemas.common import ResumeListResponse, ResumeTextResponse, ResumeUploadResponse
 from app.services.audit import record_event
 from app.services.files import (
     read_resume_text,
@@ -27,7 +28,7 @@ def check_application_access(application: Application | None, user: User):
         raise HTTPException(404, "Application not found.")
 
 
-@router.post("/applications/{application_id}/resume", status_code=201)
+@router.post("/applications/{application_id}/resume", response_model=ResumeUploadResponse, status_code=201)
 async def upload_resume(
     application_id: str, file: UploadFile = File(...),
     user: User = Depends(get_current_user), db: Session = Depends(get_db),
@@ -63,7 +64,7 @@ async def upload_resume(
             "message": "Résumé received. The screening workflow will validate skills and experience before scoring."}
 
 
-@router.get("/applications/{application_id}/resumes")
+@router.get("/applications/{application_id}/resumes", response_model=list[ResumeListResponse])
 def list_resumes(application_id: str, user: User = Depends(get_current_user), db: Session = Depends(get_db)):
     application = db.get(Application, application_id)
     check_application_access(application, user)
@@ -84,7 +85,7 @@ def download_resume(resume_id: str, user: User = Depends(get_current_user), db: 
     return FileResponse(path, filename=resume.original_name, media_type=resume.content_type)
 
 
-@router.get("/resumes/{resume_id}/text")
+@router.get("/resumes/{resume_id}/text", response_model=ResumeTextResponse)
 def resume_text(resume_id: str, user: User = Depends(get_current_user), db: Session = Depends(get_db)):
     if user.role not in HR_ROLES:
         raise HTTPException(403, "Only HR staff can access screening input.")
