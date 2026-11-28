@@ -17,12 +17,11 @@ from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import pytest
-from sqlalchemy import create_engine, func, select, text, update
+from sqlalchemy import create_engine, event, func, select, text, update
 from sqlalchemy.engine import URL, make_url
 from sqlalchemy.exc import DBAPIError
 from sqlalchemy.orm import Session, sessionmaker
 
-from app.core.config import get_settings
 from app.models import (
     Application,
     ApplicationStatus,
@@ -57,7 +56,7 @@ def _schema_url(base: URL, schema: str) -> URL:
     return base.set(query=query)
 
 
-def _upgrade_to_head(schema_url_text: str) -> None:
+def _upgrade_to_head(schema_url_text: str, schema: str) -> None:
     """Run the installed Alembic package, not this project's script directory."""
     original_path = sys.path[:]
     local_package = sys.modules.pop("alembic", None)
@@ -78,7 +77,15 @@ def _upgrade_to_head(schema_url_text: str) -> None:
         alembic_config.set_main_option(
             "sqlalchemy.url", schema_url_text.replace("%", "%%")
         )
-        command.upgrade(alembic_config, "head")
+        migration_engine = create_engine(make_url(schema_url_text), pool_pre_ping=True)
+        try:
+            with migration_engine.begin() as connection:
+                escaped_schema = schema.replace('"', '""')
+                connection.execute(text(f'SET search_path TO "{escaped_schema}", public'))
+                alembic_config.attributes["connection"] = connection
+                command.upgrade(alembic_config, "head")
+        finally:
+            migration_engine.dispose()
     finally:
         for name in list(sys.modules):
             if name == "alembic" or name.startswith("alembic."):
@@ -111,19 +118,24 @@ def _isolated_database():
         with admin_engine.begin() as connection:
             connection.execute(text(f"CREATE SCHEMA {identifier}"))
 
-        old_database_url = os.environ.get("DATABASE_URL")
-        os.environ["DATABASE_URL"] = schema_url_text
-        get_settings.cache_clear()
         try:
-            _upgrade_to_head(schema_url_text)
-        finally:
-            if old_database_url is None:
-                os.environ.pop("DATABASE_URL", None)
-            else:
-                os.environ["DATABASE_URL"] = old_database_url
-            get_settings.cache_clear()
+            _upgrade_to_head(schema_url_text, schema)
+        except Exception:
+            with admin_engine.begin() as connection:
+                connection.execute(text(f"DROP SCHEMA IF EXISTS {identifier} CASCADE"))
+            raise
 
         engine = create_engine(schema_url, pool_pre_ping=True)
+        escaped_schema = schema.replace('"', '""')
+
+        @event.listens_for(engine, "connect")
+        def set_test_search_path(dbapi_connection, _connection_record):
+            cursor = dbapi_connection.cursor()
+            try:
+                cursor.execute(f'SET search_path TO "{escaped_schema}", public')
+            finally:
+                cursor.close()
+
         try:
             yield engine
         finally:

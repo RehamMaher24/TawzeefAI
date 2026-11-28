@@ -24,10 +24,14 @@ target_metadata = Base.metadata
 def _search_path(connection: Connection) -> str | None:
     url = connection.engine.url
     options = url.query.get("options")
-    if not options:
-        return None
-    match = re.search(r"(?:^|\s)-csearch_path=([^\s]+)", str(options))
-    return match.group(1) if match else None
+    if options:
+        match = re.search(r"(?:^|\s)-c(?:search_path|csearch_path)=([^\s]+)", str(options))
+        if match:
+            return match.group(1)
+        match = re.search(r"(?:^|[,\s])search_path=([^,\s]+)", str(options))
+        if match:
+            return match.group(1)
+    return None
 
 
 def _configure_context(connection: Connection | None = None, **kwargs):

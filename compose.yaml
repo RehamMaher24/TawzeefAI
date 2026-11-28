@@ -72,7 +72,7 @@ services:
     volumes:
       - model_cache:/app/.runtime/models
       - uploads:/app/.runtime/uploads
-      - ./data:/app/data:ro
+      - ./DATA:/app/data:ro
     ports:
       - "127.0.0.1:${API_PORT:-8000}:8000"
     depends_on:
