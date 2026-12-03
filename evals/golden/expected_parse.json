@@ -1,0 +1,314 @@
+{
+  "cv_01_ml_engineer.txt": {
+    "full_name": "Sara Hassan",
+    "email": "sara.hassan@example.com",
+    "phone": "+20 100 123 4567",
+    "skills": [
+      "aws",
+      "docker",
+      "fastapi",
+      "feature engineering",
+      "git",
+      "hugging face",
+      "information retrieval",
+      "machine learning",
+      "nlp",
+      "pandas",
+      "python",
+      "pytorch",
+      "scikit-learn",
+      "sql"
+    ],
+    "experience": [
+      {
+        "title": "Machine Learning Engineer",
+        "company": "DataWave",
+        "start": "2021-01",
+        "end": "present"
+      },
+      {
+        "title": "Junior Data Scientist",
+        "company": "Insight Labs",
+        "start": "2019-06",
+        "end": "2020-12"
+      }
+    ],
+    "education": [
+      {
+        "degree_level": "bachelor",
+        "institution": "Cairo University"
+      }
+    ]
+  },
+  "cv_04_backend_engineer.txt": {
+    "full_name": "Ahmed Khaled",
+    "email": "ahmed.khaled@example.com",
+    "phone": "+20 101 234 5678",
+    "skills": [
+      "aws",
+      "ci/cd",
+      "docker",
+      "fastapi",
+      "git",
+      "linux",
+      "postgresql",
+      "python",
+      "redis",
+      "rest api"
+    ],
+    "experience": [
+      {
+        "title": "Senior Backend Engineer",
+        "company": "Giza Systems",
+        "start": "2022-03",
+        "end": "2025-06"
+      },
+      {
+        "title": "Backend Developer",
+        "company": "Delta Soft",
+        "start": "2020-03",
+        "end": "2022-02"
+      }
+    ],
+    "education": [
+      {
+        "degree_level": "bachelor",
+        "institution": "Ain Shams University"
+      }
+    ]
+  },
+  "cv_05_data_analyst.txt": {
+    "full_name": "Mariam Adel",
+    "email": "mariam.adel@example.com",
+    "phone": "+20 102 345 6789",
+    "skills": [
+      "data analysis",
+      "excel",
+      "pandas",
+      "power bi",
+      "python",
+      "sql",
+      "statistics",
+      "tableau"
+    ],
+    "experience": [
+      {
+        "title": "Senior Data Analyst",
+        "company": "Misr Retail",
+        "start": "2023-02",
+        "end": "2025-12"
+      },
+      {
+        "title": "Data Analyst",
+        "company": "Cairo Telecom",
+        "start": "2020-01",
+        "end": "2023-01"
+      }
+    ],
+    "education": [
+      {
+        "degree_level": "bachelor",
+        "institution": "Cairo University"
+      }
+    ]
+  },
+  "cv_06_junior_data_scientist.txt": {
+    "full_name": "Omar Fathy",
+    "email": "omar.fathy@example.com",
+    "phone": "+20 103 456 7890",
+    "skills": [
+      "data analysis",
+      "excel",
+      "git",
+      "machine learning",
+      "nlp",
+      "pandas",
+      "python",
+      "scikit-learn",
+      "sql"
+    ],
+    "experience": [
+      {
+        "title": "Junior Data Scientist",
+        "company": "Nile Labs",
+        "start": "2024-07",
+        "end": "2025-12"
+      },
+      {
+        "title": "Machine Learning Intern",
+        "company": "Cairo AI Club",
+        "start": "2023-06",
+        "end": "2023-08"
+      }
+    ],
+    "education": [
+      {
+        "degree_level": "bachelor",
+        "institution": "Alexandria University"
+      }
+    ]
+  },
+  "cv_07_frontend_developer.txt": {
+    "full_name": "Nour Ibrahim",
+    "email": "nour.ibrahim@example.com",
+    "phone": "+20 104 567 8901",
+    "skills": [
+      "css",
+      "figma",
+      "git",
+      "html",
+      "javascript",
+      "react",
+      "typescript"
+    ],
+    "experience": [
+      {
+        "title": "Frontend Developer",
+        "company": "PixelWorks",
+        "start": "2021-09",
+        "end": "2024-08"
+      },
+      {
+        "title": "Web Developer",
+        "company": "Studio Nine",
+        "start": "2020-01",
+        "end": "2021-08"
+      }
+    ],
+    "education": [
+      {
+        "degree_level": "diploma",
+        "institution": "Information Technology Institute"
+      }
+    ]
+  },
+  "cv_08_senior_ml_engineer.txt": {
+    "full_name": "Youssef Mansour",
+    "email": "youssef.mansour@example.com",
+    "phone": "+20 105 678 9012",
+    "skills": [
+      "aws",
+      "deep learning",
+      "docker",
+      "fastapi",
+      "kubernetes",
+      "llm",
+      "machine learning",
+      "nlp",
+      "python",
+      "pytorch"
+    ],
+    "experience": [
+      {
+        "title": "Lead Machine Learning Engineer",
+        "company": "Vector Labs",
+        "start": "2021-01",
+        "end": "2025-12"
+      },
+      {
+        "title": "Machine Learning Engineer",
+        "company": "Orbit AI",
+        "start": "2017-09",
+        "end": "2020-12"
+      }
+    ],
+    "education": [
+      {
+        "degree_level": "master",
+        "institution": "Cairo University"
+      }
+    ]
+  },
+  "cv_09_fresh_graduate.txt": {
+    "full_name": "Laila Samir",
+    "email": "laila.samir@example.com",
+    "phone": "+20 106 789 0123",
+    "skills": [
+      "machine learning",
+      "python",
+      "sql"
+    ],
+    "experience": [
+      {
+        "title": "Teaching Assistant",
+        "company": "Mansoura University",
+        "start": "2025-09",
+        "end": "2026-01"
+      }
+    ],
+    "education": [
+      {
+        "degree_level": "bachelor",
+        "institution": "Mansoura University"
+      }
+    ]
+  },
+  "cv_10_business_analyst.txt": {
+    "full_name": "Karim Nabil",
+    "email": "karim.nabil@example.com",
+    "phone": "+20 107 890 1234",
+    "skills": [
+      "data analysis",
+      "excel",
+      "power bi",
+      "sql",
+      "tableau"
+    ],
+    "experience": [
+      {
+        "title": "Business Analyst",
+        "company": "Orange Egypt",
+        "start": "2022-04",
+        "end": "2025-10"
+      },
+      {
+        "title": "Reporting Analyst",
+        "company": "Mobica",
+        "start": "2021-06",
+        "end": "2022-03"
+      }
+    ],
+    "education": [
+      {
+        "degree_level": "bachelor",
+        "institution": "Ain Shams University"
+      }
+    ]
+  },
+  "cv_11_cloud_software_engineer.txt": {
+    "full_name": "Hana Tarek",
+    "email": "hana.tarek@example.com",
+    "phone": "+20 108 901 2345",
+    "skills": [
+      "aws",
+      "ci/cd",
+      "django",
+      "docker",
+      "git",
+      "kubernetes",
+      "linux",
+      "postgresql",
+      "python"
+    ],
+    "experience": [
+      {
+        "title": "Software Engineer",
+        "company": "Cloudly",
+        "start": "2021-10",
+        "end": "2025-09"
+      },
+      {
+        "title": "Junior Developer",
+        "company": "Webbly",
+        "start": "2020-07",
+        "end": "2021-09"
+      }
+    ],
+    "education": [
+      {
+        "degree_level": "bachelor",
+        "institution": "Helwan University"
+      }
+    ]
+  }
+}

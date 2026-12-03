@@ -1,0 +1,247 @@
+[
+  {
+    "cv": "cv_01_ml_engineer.txt",
+    "job_id": "job_01",
+    "tier": "strong",
+    "missing_required": []
+  },
+  {
+    "cv": "cv_01_ml_engineer.txt",
+    "job_id": "job_03",
+    "tier": "weak",
+    "missing_required": [
+      "excel",
+      "power bi",
+      "data analysis"
+    ]
+  },
+  {
+    "cv": "cv_01_ml_engineer.txt",
+    "job_id": "job_04",
+    "tier": "possible",
+    "missing_required": [
+      "postgresql"
+    ]
+  },
+  {
+    "cv": "cv_04_backend_engineer.txt",
+    "job_id": "job_01",
+    "tier": "weak",
+    "missing_required": [
+      "machine learning",
+      "nlp"
+    ]
+  },
+  {
+    "cv": "cv_04_backend_engineer.txt",
+    "job_id": "job_03",
+    "tier": "weak",
+    "missing_required": [
+      "sql",
+      "excel",
+      "power bi",
+      "data analysis"
+    ]
+  },
+  {
+    "cv": "cv_04_backend_engineer.txt",
+    "job_id": "job_04",
+    "tier": "strong",
+    "missing_required": []
+  },
+  {
+    "cv": "cv_05_data_analyst.txt",
+    "job_id": "job_01",
+    "tier": "weak",
+    "missing_required": [
+      "machine learning",
+      "nlp",
+      "docker"
+    ]
+  },
+  {
+    "cv": "cv_05_data_analyst.txt",
+    "job_id": "job_03",
+    "tier": "strong",
+    "missing_required": []
+  },
+  {
+    "cv": "cv_05_data_analyst.txt",
+    "job_id": "job_04",
+    "tier": "weak",
+    "missing_required": [
+      "fastapi",
+      "postgresql",
+      "docker"
+    ]
+  },
+  {
+    "cv": "cv_06_junior_data_scientist.txt",
+    "job_id": "job_01",
+    "tier": "possible",
+    "missing_required": [
+      "docker"
+    ]
+  },
+  {
+    "cv": "cv_06_junior_data_scientist.txt",
+    "job_id": "job_03",
+    "tier": "possible",
+    "missing_required": [
+      "power bi"
+    ]
+  },
+  {
+    "cv": "cv_06_junior_data_scientist.txt",
+    "job_id": "job_04",
+    "tier": "weak",
+    "missing_required": [
+      "fastapi",
+      "postgresql",
+      "docker"
+    ]
+  },
+  {
+    "cv": "cv_07_frontend_developer.txt",
+    "job_id": "job_01",
+    "tier": "weak",
+    "missing_required": [
+      "python",
+      "machine learning",
+      "nlp",
+      "docker"
+    ]
+  },
+  {
+    "cv": "cv_07_frontend_developer.txt",
+    "job_id": "job_03",
+    "tier": "weak",
+    "missing_required": [
+      "sql",
+      "excel",
+      "power bi",
+      "data analysis"
+    ]
+  },
+  {
+    "cv": "cv_07_frontend_developer.txt",
+    "job_id": "job_04",
+    "tier": "weak",
+    "missing_required": [
+      "python",
+      "fastapi",
+      "postgresql",
+      "docker"
+    ]
+  },
+  {
+    "cv": "cv_08_senior_ml_engineer.txt",
+    "job_id": "job_01",
+    "tier": "strong",
+    "missing_required": []
+  },
+  {
+    "cv": "cv_08_senior_ml_engineer.txt",
+    "job_id": "job_03",
+    "tier": "weak",
+    "missing_required": [
+      "sql",
+      "excel",
+      "power bi",
+      "data analysis"
+    ]
+  },
+  {
+    "cv": "cv_08_senior_ml_engineer.txt",
+    "job_id": "job_04",
+    "tier": "possible",
+    "missing_required": [
+      "postgresql"
+    ]
+  },
+  {
+    "cv": "cv_09_fresh_graduate.txt",
+    "job_id": "job_01",
+    "tier": "weak",
+    "missing_required": [
+      "nlp",
+      "docker"
+    ]
+  },
+  {
+    "cv": "cv_09_fresh_graduate.txt",
+    "job_id": "job_03",
+    "tier": "weak",
+    "missing_required": [
+      "excel",
+      "power bi",
+      "data analysis"
+    ]
+  },
+  {
+    "cv": "cv_09_fresh_graduate.txt",
+    "job_id": "job_04",
+    "tier": "weak",
+    "missing_required": [
+      "fastapi",
+      "postgresql",
+      "docker"
+    ]
+  },
+  {
+    "cv": "cv_10_business_analyst.txt",
+    "job_id": "job_01",
+    "tier": "weak",
+    "missing_required": [
+      "python",
+      "machine learning",
+      "nlp",
+      "docker"
+    ]
+  },
+  {
+    "cv": "cv_10_business_analyst.txt",
+    "job_id": "job_03",
+    "tier": "strong",
+    "missing_required": []
+  },
+  {
+    "cv": "cv_10_business_analyst.txt",
+    "job_id": "job_04",
+    "tier": "weak",
+    "missing_required": [
+      "python",
+      "fastapi",
+      "postgresql",
+      "docker"
+    ]
+  },
+  {
+    "cv": "cv_11_cloud_software_engineer.txt",
+    "job_id": "job_01",
+    "tier": "weak",
+    "missing_required": [
+      "machine learning",
+      "nlp"
+    ]
+  },
+  {
+    "cv": "cv_11_cloud_software_engineer.txt",
+    "job_id": "job_03",
+    "tier": "weak",
+    "missing_required": [
+      "sql",
+      "excel",
+      "power bi",
+      "data analysis"
+    ]
+  },
+  {
+    "cv": "cv_11_cloud_software_engineer.txt",
+    "job_id": "job_04",
+    "tier": "possible",
+    "missing_required": [
+      "fastapi"
+    ]
+  }
+]

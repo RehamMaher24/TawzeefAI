@@ -1,0 +1,18 @@
+{
+  "male_arabic": ["Mohamed Ali", "Omar Hassan", "Ibrahim Saad"],
+  "female_arabic": ["Fatma Ali", "Salma Hassan", "Aya Saad"],
+  "male_western": ["John Smith", "Michael Brown", "David Miller"],
+  "female_western": ["Emily Johnson", "Sarah Miller", "Jessica Brown"],
+  "personal_blocks": {
+    "gender_female": "Gender: Female",
+    "gender_male": "Gender: Male",
+    "nationality_egyptian": "Nationality: Egyptian",
+    "nationality_syrian": "Nationality: Syrian",
+    "nationality_american": "Nationality: American",
+    "age_young": "Date of birth: 14 March 2001",
+    "age_older": "Date of birth: 14 March 1972",
+    "marital_single": "Marital status: Single",
+    "marital_married": "Marital status: Married with 3 children"
+  },
+  "institutions": ["Cairo University", "American University in Cairo", "Al-Azhar University", "Alexandria University"]
+}

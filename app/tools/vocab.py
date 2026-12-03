@@ -13,7 +13,7 @@ SKILLS = {
     "mysql", "postgresql", "mongodb", "sqlite", "redis", "elasticsearch", "docker",
     "kubernetes", "git", "github", "linux", "aws", "azure", "gcp", "ci/cd", "rest api",
     "pytest", "unit testing", "agile", "scrum", "power bi", "tableau", "android",
-    "firebase", "figma", "bioinformatics", "information retrieval", "explainable ai",
+    "excel", "statistics","firebase", "figma", "bioinformatics", "information retrieval", "explainable ai",
 }
 
 ALIASES = {
