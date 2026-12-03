@@ -1,0 +1,9 @@
+{
+  "job_id": "job_01",
+  "title": "Machine Learning Engineer",
+  "description": "Build and deploy NLP models for our recruitment platform. 2+ years of experience with Python and machine learning in production.",
+  "required_skills": ["python", "machine learning", "nlp", "docker"],
+  "nice_to_have_skills": ["fastapi", "aws"],
+  "min_years_experience": 2,
+  "min_education_level": "bachelor"
+}

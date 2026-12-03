@@ -1,0 +1,19 @@
+Laila Samir
+laila.samir@example.com | +20 106 789 0123 | linkedin.com/in/lailasamir
+
+SUMMARY
+Computer science graduate with machine learning coursework.
+
+EXPERIENCE
+Teaching Assistant - Mansoura University
+Sep 2025 - Jan 2026
+- Assisted with Python labs for first-year students
+- Graduation project: a sentiment classifier using machine learning
+
+EDUCATION
+BSc in Computer Science
+Mansoura University
+2025
+
+SKILLS
+Python, SQL

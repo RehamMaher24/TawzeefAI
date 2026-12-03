@@ -1,0 +1,2172 @@
+[
+  {
+    "application_id": "app_cv_01_ml_engineer_job_01",
+    "candidate_label": "Candidate 1",
+    "job_title": "Machine Learning Engineer",
+    "source_cv": "cv_01_ml_engineer.txt",
+    "result": {
+      "job_id": "job_01",
+      "score": 100.0,
+      "recommendation": "strong",
+      "reasons": [
+        "Matches 4 of 4 required skills.",
+        "Also has nice-to-have skills: fastapi, aws.",
+        "Has 7.4 years of experience, which meets the 2 year(s) asked for.",
+        "Education meets the requirement."
+      ],
+      "evidence": [
+        {
+          "criterion": "skill: python",
+          "cv_snippet": "Built NLP pipelines with Python, PyTorch and Hugging Face"
+        },
+        {
+          "criterion": "skill: machine learning",
+          "cv_snippet": "Machine learning engineer focused on NLP and information retrieval."
+        },
+        {
+          "criterion": "skill: nlp",
+          "cv_snippet": "Machine learning engineer focused on NLP and information retrieval."
+        },
+        {
+          "criterion": "skill: docker",
+          "cv_snippet": "Deployed models with Docker and FastAPI on AWS"
+        },
+        {
+          "criterion": "skill: fastapi",
+          "cv_snippet": "Deployed models with Docker and FastAPI on AWS"
+        },
+        {
+          "criterion": "skill: aws",
+          "cv_snippet": "Deployed models with Docker and FastAPI on AWS"
+        },
+        {
+          "criterion": "experience",
+          "cv_snippet": "Machine Learning Engineer DataWave (Jan 2021 - Present)"
+        },
+        {
+          "criterion": "education",
+          "cv_snippet": "BSc in Computer Science"
+        }
+      ],
+      "matched_skills": [
+        "python",
+        "machine learning",
+        "nlp",
+        "docker",
+        "fastapi",
+        "aws"
+      ],
+      "missing_skills": [],
+      "sub_scores": {
+        "skills": 1.0,
+        "experience": 1.0,
+        "education": 1.0,
+        "text_similarity": 1.0
+      }
+    }
+  },
+  {
+    "application_id": "app_cv_01_ml_engineer_job_02",
+    "candidate_label": "Candidate 1",
+    "job_title": "Frontend Developer",
+    "source_cv": "cv_01_ml_engineer.txt",
+    "result": {
+      "job_id": "job_02",
+      "score": 36.9,
+      "recommendation": "weak",
+      "reasons": [
+        "Matches 0 of 3 required skills.",
+        "Missing required skills: react, typescript, javascript.",
+        "Also has nice-to-have skills: git.",
+        "Has 7.4 years of experience, which meets the 1 year(s) asked for.",
+        "Education meets the requirement."
+      ],
+      "evidence": [
+        {
+          "criterion": "skill: git",
+          "cv_snippet": "Python, SQL, Git, Docker"
+        },
+        {
+          "criterion": "experience",
+          "cv_snippet": "Machine Learning Engineer DataWave (Jan 2021 - Present)"
+        },
+        {
+          "criterion": "education",
+          "cv_snippet": "BSc in Computer Science"
+        }
+      ],
+      "matched_skills": [
+        "git"
+      ],
+      "missing_skills": [
+        "react",
+        "typescript",
+        "javascript"
+      ],
+      "sub_scores": {
+        "skills": 0.125,
+        "experience": 1.0,
+        "education": 1.0,
+        "text_similarity": 0.0
+      }
+    }
+  },
+  {
+    "application_id": "app_cv_01_ml_engineer_job_03",
+    "candidate_label": "Candidate 1",
+    "job_title": "Data Analyst",
+    "source_cv": "cv_01_ml_engineer.txt",
+    "result": {
+      "job_id": "job_03",
+      "score": 46.9,
+      "recommendation": "weak",
+      "reasons": [
+        "Matches 1 of 4 required skills.",
+        "Missing required skills: excel, power bi, data analysis.",
+        "Also has nice-to-have skills: python.",
+        "Has 7.4 years of experience, which meets the 3 year(s) asked for.",
+        "Education meets the requirement."
+      ],
+      "evidence": [
+        {
+          "criterion": "skill: sql",
+          "cv_snippet": "Python, SQL, Git, Docker"
+        },
+        {
+          "criterion": "skill: python",
+          "cv_snippet": "Built NLP pipelines with Python, PyTorch and Hugging Face"
+        },
+        {
+          "criterion": "experience",
+          "cv_snippet": "Machine Learning Engineer DataWave (Jan 2021 - Present)"
+        },
+        {
+          "criterion": "education",
+          "cv_snippet": "BSc in Computer Science"
+        }
+      ],
+      "matched_skills": [
+        "sql",
+        "python"
+      ],
+      "missing_skills": [
+        "excel",
+        "power bi",
+        "data analysis"
+      ],
+      "sub_scores": {
+        "skills": 0.271,
+        "experience": 1.0,
+        "education": 1.0,
+        "text_similarity": 0.132
+      }
+    }
+  },
+  {
+    "application_id": "app_cv_01_ml_engineer_job_04",
+    "candidate_label": "Candidate 1",
+    "job_title": "Backend Engineer",
+    "source_cv": "cv_01_ml_engineer.txt",
+    "result": {
+      "job_id": "job_04",
+      "score": 68.7,
+      "recommendation": "possible",
+      "reasons": [
+        "Matches 3 of 4 required skills.",
+        "Missing required skills: postgresql.",
+        "Also has nice-to-have skills: aws.",
+        "Has 7.4 years of experience, which meets the 3 year(s) asked for.",
+        "Education meets the requirement."
+      ],
+      "evidence": [
+        {
+          "criterion": "skill: python",
+          "cv_snippet": "Built NLP pipelines with Python, PyTorch and Hugging Face"
+        },
+        {
+          "criterion": "skill: fastapi",
+          "cv_snippet": "Deployed models with Docker and FastAPI on AWS"
+        },
+        {
+          "criterion": "skill: docker",
+          "cv_snippet": "Deployed models with Docker and FastAPI on AWS"
+        },
+        {
+          "criterion": "skill: aws",
+          "cv_snippet": "Deployed models with Docker and FastAPI on AWS"
+        },
+        {
+          "criterion": "experience",
+          "cv_snippet": "Machine Learning Engineer DataWave (Jan 2021 - Present)"
+        },
+        {
+          "criterion": "education",
+          "cv_snippet": "BSc in Computer Science"
+        }
+      ],
+      "matched_skills": [
+        "python",
+        "fastapi",
+        "docker",
+        "aws"
+      ],
+      "missing_skills": [
+        "postgresql"
+      ],
+      "sub_scores": {
+        "skills": 0.646,
+        "experience": 1.0,
+        "education": 1.0,
+        "text_similarity": 0.215
+      }
+    }
+  },
+  {
+    "application_id": "app_cv_02_web_developer_job_01",
+    "candidate_label": "Candidate 2",
+    "job_title": "Machine Learning Engineer",
+    "source_cv": "cv_02_web_developer.docx",
+    "result": {
+      "job_id": "job_01",
+      "score": 25.0,
+      "recommendation": "weak",
+      "reasons": [
+        "Matches 0 of 4 required skills.",
+        "Missing required skills: python, machine learning, nlp, docker.",
+        "Has 2.9 years of experience, which meets the 2 year(s) asked for.",
+        "Education is below the requirement."
+      ],
+      "evidence": [
+        {
+          "criterion": "experience",
+          "cv_snippet": "Web Developer PixelHouse (2022 - 2024)"
+        },
+        {
+          "criterion": "education",
+          "cv_snippet": "Diploma in Web Development"
+        }
+      ],
+      "matched_skills": [],
+      "missing_skills": [
+        "python",
+        "machine learning",
+        "nlp",
+        "docker"
+      ],
+      "sub_scores": {
+        "skills": 0.0,
+        "experience": 1.0,
+        "education": 0.5,
+        "text_similarity": 0.0
+      }
+    }
+  },
+  {
+    "application_id": "app_cv_02_web_developer_job_02",
+    "candidate_label": "Candidate 2",
+    "job_title": "Frontend Developer",
+    "source_cv": "cv_02_web_developer.docx",
+    "result": {
+      "job_id": "job_02",
+      "score": 94.5,
+      "recommendation": "strong",
+      "reasons": [
+        "Matches 3 of 3 required skills.",
+        "Also has nice-to-have skills: css, git.",
+        "Has 2.9 years of experience, which meets the 1 year(s) asked for.",
+        "Education meets the requirement."
+      ],
+      "evidence": [
+        {
+          "criterion": "skill: react",
+          "cv_snippet": "Built React and TypeScript apps, REST API integration."
+        },
+        {
+          "criterion": "skill: typescript",
+          "cv_snippet": "Built React and TypeScript apps, REST API integration."
+        },
+        {
+          "criterion": "skill: javascript",
+          "cv_snippet": "JavaScript, React, TypeScript, Git"
+        },
+        {
+          "criterion": "skill: css",
+          "cv_snippet": "Wrote CSS and HTML for client sites."
+        },
+        {
+          "criterion": "skill: git",
+          "cv_snippet": "JavaScript, React, TypeScript, Git"
+        },
+        {
+          "criterion": "experience",
+          "cv_snippet": "Web Developer PixelHouse (2022 - 2024)"
+        },
+        {
+          "criterion": "education",
+          "cv_snippet": "Diploma in Web Development"
+        }
+      ],
+      "matched_skills": [
+        "react",
+        "typescript",
+        "javascript",
+        "css",
+        "git"
+      ],
+      "missing_skills": [],
+      "sub_scores": {
+        "skills": 1.0,
+        "experience": 1.0,
+        "education": 1.0,
+        "text_similarity": 0.632
+      }
+    }
+  },
+  {
+    "application_id": "app_cv_02_web_developer_job_03",
+    "candidate_label": "Candidate 2",
+    "job_title": "Data Analyst",
+    "source_cv": "cv_02_web_developer.docx",
+    "result": {
+      "job_id": "job_03",
+      "score": 24.3,
+      "recommendation": "weak",
+      "reasons": [
+        "Matches 0 of 4 required skills.",
+        "Missing required skills: sql, excel, power bi, data analysis.",
+        "Has 2.9 years of experience, which is below the 3 year(s) asked for.",
+        "Education is below the requirement."
+      ],
+      "evidence": [
+        {
+          "criterion": "experience",
+          "cv_snippet": "Web Developer PixelHouse (2022 - 2024)"
+        },
+        {
+          "criterion": "education",
+          "cv_snippet": "Diploma in Web Development"
+        }
+      ],
+      "matched_skills": [],
+      "missing_skills": [
+        "sql",
+        "excel",
+        "power bi",
+        "data analysis"
+      ],
+      "sub_scores": {
+        "skills": 0.0,
+        "experience": 0.967,
+        "education": 0.5,
+        "text_similarity": 0.0
+      }
+    }
+  },
+  {
+    "application_id": "app_cv_02_web_developer_job_04",
+    "candidate_label": "Candidate 2",
+    "job_title": "Backend Engineer",
+    "source_cv": "cv_02_web_developer.docx",
+    "result": {
+      "job_id": "job_04",
+      "score": 25.4,
+      "recommendation": "weak",
+      "reasons": [
+        "Matches 0 of 4 required skills.",
+        "Missing required skills: python, fastapi, postgresql, docker.",
+        "Has 2.9 years of experience, which is below the 3 year(s) asked for.",
+        "Education is below the requirement."
+      ],
+      "evidence": [
+        {
+          "criterion": "experience",
+          "cv_snippet": "Web Developer PixelHouse (2022 - 2024)"
+        },
+        {
+          "criterion": "education",
+          "cv_snippet": "Diploma in Web Development"
+        }
+      ],
+      "matched_skills": [],
+      "missing_skills": [
+        "python",
+        "fastapi",
+        "postgresql",
+        "docker"
+      ],
+      "sub_scores": {
+        "skills": 0.0,
+        "experience": 0.967,
+        "education": 0.5,
+        "text_similarity": 0.07
+      }
+    }
+  },
+  {
+    "application_id": "app_cv_03_data_analyst_job_01",
+    "candidate_label": "Candidate 3",
+    "job_title": "Machine Learning Engineer",
+    "source_cv": "cv_03_data_analyst.pdf",
+    "result": {
+      "job_id": "job_01",
+      "score": 30.0,
+      "recommendation": "weak",
+      "reasons": [
+        "Matches 0 of 4 required skills.",
+        "Missing required skills: python, machine learning, nlp, docker.",
+        "Has 3.3 years of experience, which meets the 2 year(s) asked for.",
+        "Education meets the requirement."
+      ],
+      "evidence": [
+        {
+          "criterion": "experience",
+          "cv_snippet": "Reporting Assistant Nile Business Solutions (Jan 2024 - Present)"
+        },
+        {
+          "criterion": "education",
+          "cv_snippet": "Bachelor of Business Administration"
+        }
+      ],
+      "matched_skills": [],
+      "missing_skills": [
+        "python",
+        "machine learning",
+        "nlp",
+        "docker"
+      ],
+      "sub_scores": {
+        "skills": 0.0,
+        "experience": 1.0,
+        "education": 1.0,
+        "text_similarity": 0.0
+      }
+    }
+  },
+  {
+    "application_id": "app_cv_03_data_analyst_job_02",
+    "candidate_label": "Candidate 3",
+    "job_title": "Frontend Developer",
+    "source_cv": "cv_03_data_analyst.pdf",
+    "result": {
+      "job_id": "job_02",
+      "score": 30.0,
+      "recommendation": "weak",
+      "reasons": [
+        "Matches 0 of 3 required skills.",
+        "Missing required skills: react, typescript, javascript.",
+        "Has 3.3 years of experience, which meets the 1 year(s) asked for.",
+        "Education meets the requirement."
+      ],
+      "evidence": [
+        {
+          "criterion": "experience",
+          "cv_snippet": "Reporting Assistant Nile Business Solutions (Jan 2024 - Present)"
+        },
+        {
+          "criterion": "education",
+          "cv_snippet": "Bachelor of Business Administration"
+        }
+      ],
+      "matched_skills": [],
+      "missing_skills": [
+        "react",
+        "typescript",
+        "javascript"
+      ],
+      "sub_scores": {
+        "skills": 0.0,
+        "experience": 1.0,
+        "education": 1.0,
+        "text_similarity": 0.0
+      }
+    }
+  },
+  {
+    "application_id": "app_cv_03_data_analyst_job_03",
+    "candidate_label": "Candidate 3",
+    "job_title": "Data Analyst",
+    "source_cv": "cv_03_data_analyst.pdf",
+    "result": {
+      "job_id": "job_03",
+      "score": 74.5,
+      "recommendation": "possible",
+      "reasons": [
+        "Matches 3 of 4 required skills.",
+        "Missing required skills: power bi.",
+        "Has 3.3 years of experience, which meets the 3 year(s) asked for.",
+        "Education meets the requirement."
+      ],
+      "evidence": [
+        {
+          "criterion": "skill: sql",
+          "cv_snippet": "Excel, SQL, Data Cleaning, Reporting, Microsoft Office, Communication"
+        },
+        {
+          "criterion": "skill: excel",
+          "cv_snippet": " Prepared weekly reports using Microsoft Excel."
+        },
+        {
+          "criterion": "skill: data analysis",
+          "cv_snippet": "business data analysis. Interested in transforming raw data into useful insights."
+        },
+        {
+          "criterion": "experience",
+          "cv_snippet": "Reporting Assistant Nile Business Solutions (Jan 2024 - Present)"
+        },
+        {
+          "criterion": "education",
+          "cv_snippet": "Bachelor of Business Administration"
+        }
+      ],
+      "matched_skills": [
+        "sql",
+        "excel",
+        "data analysis"
+      ],
+      "missing_skills": [
+        "power bi"
+      ],
+      "sub_scores": {
+        "skills": 0.562,
+        "experience": 1.0,
+        "education": 1.0,
+        "text_similarity": 0.905
+      }
+    }
+  },
+  {
+    "application_id": "app_cv_03_data_analyst_job_04",
+    "candidate_label": "Candidate 3",
+    "job_title": "Backend Engineer",
+    "source_cv": "cv_03_data_analyst.pdf",
+    "result": {
+      "job_id": "job_04",
+      "score": 30.6,
+      "recommendation": "weak",
+      "reasons": [
+        "Matches 0 of 4 required skills.",
+        "Missing required skills: python, fastapi, postgresql, docker.",
+        "Has 3.3 years of experience, which meets the 3 year(s) asked for.",
+        "Education meets the requirement."
+      ],
+      "evidence": [
+        {
+          "criterion": "experience",
+          "cv_snippet": "Reporting Assistant Nile Business Solutions (Jan 2024 - Present)"
+        },
+        {
+          "criterion": "education",
+          "cv_snippet": "Bachelor of Business Administration"
+        }
+      ],
+      "matched_skills": [],
+      "missing_skills": [
+        "python",
+        "fastapi",
+        "postgresql",
+        "docker"
+      ],
+      "sub_scores": {
+        "skills": 0.0,
+        "experience": 1.0,
+        "education": 1.0,
+        "text_similarity": 0.041
+      }
+    }
+  },
+  {
+    "application_id": "app_cv_04_backend_engineer_job_01",
+    "candidate_label": "Candidate 4",
+    "job_title": "Machine Learning Engineer",
+    "source_cv": "cv_04_backend_engineer.txt",
+    "result": {
+      "job_id": "job_01",
+      "score": 67.5,
+      "recommendation": "possible",
+      "reasons": [
+        "Matches 2 of 4 required skills.",
+        "Missing required skills: machine learning, nlp.",
+        "Also has nice-to-have skills: fastapi, aws.",
+        "Has 5.2 years of experience, which meets the 2 year(s) asked for.",
+        "Education meets the requirement."
+      ],
+      "evidence": [
+        {
+          "criterion": "skill: python",
+          "cv_snippet": "Built services in Python"
+        },
+        {
+          "criterion": "skill: docker",
+          "cv_snippet": "Containerized services with Docker and cached data with Redis"
+        },
+        {
+          "criterion": "skill: fastapi",
+          "cv_snippet": "Designed REST APIs with FastAPI and PostgreSQL"
+        },
+        {
+          "criterion": "skill: aws",
+          "cv_snippet": "Set up CI/CD pipelines and deployed on AWS"
+        },
+        {
+          "criterion": "experience",
+          "cv_snippet": "Senior Backend Engineer Giza Systems (Mar 2022 - Jun 2025)"
+        },
+        {
+          "criterion": "education",
+          "cv_snippet": "BSc in Computer Engineering"
+        }
+      ],
+      "matched_skills": [
+        "python",
+        "docker",
+        "fastapi",
+        "aws"
+      ],
+      "missing_skills": [
+        "machine learning",
+        "nlp"
+      ],
+      "sub_scores": {
+        "skills": 0.625,
+        "experience": 1.0,
+        "education": 1.0,
+        "text_similarity": 0.207
+      }
+    }
+  },
+  {
+    "application_id": "app_cv_04_backend_engineer_job_02",
+    "candidate_label": "Candidate 4",
+    "job_title": "Frontend Developer",
+    "source_cv": "cv_04_backend_engineer.txt",
+    "result": {
+      "job_id": "job_02",
+      "score": 38.0,
+      "recommendation": "weak",
+      "reasons": [
+        "Matches 0 of 3 required skills.",
+        "Missing required skills: react, typescript, javascript.",
+        "Also has nice-to-have skills: git.",
+        "Has 5.2 years of experience, which meets the 1 year(s) asked for.",
+        "Education meets the requirement."
+      ],
+      "evidence": [
+        {
+          "criterion": "skill: git",
+          "cv_snippet": "Used Git and Linux for daily development"
+        },
+        {
+          "criterion": "experience",
+          "cv_snippet": "Senior Backend Engineer Giza Systems (Mar 2022 - Jun 2025)"
+        },
+        {
+          "criterion": "education",
+          "cv_snippet": "BSc in Computer Engineering"
+        }
+      ],
+      "matched_skills": [
+        "git"
+      ],
+      "missing_skills": [
+        "react",
+        "typescript",
+        "javascript"
+      ],
+      "sub_scores": {
+        "skills": 0.125,
+        "experience": 1.0,
+        "education": 1.0,
+        "text_similarity": 0.075
+      }
+    }
+  },
+  {
+    "application_id": "app_cv_04_backend_engineer_job_03",
+    "candidate_label": "Candidate 4",
+    "job_title": "Data Analyst",
+    "source_cv": "cv_04_backend_engineer.txt",
+    "result": {
+      "job_id": "job_03",
+      "score": 38.3,
+      "recommendation": "weak",
+      "reasons": [
+        "Matches 0 of 4 required skills.",
+        "Missing required skills: sql, excel, power bi, data analysis.",
+        "Also has nice-to-have skills: python.",
+        "Has 5.2 years of experience, which meets the 3 year(s) asked for.",
+        "Education meets the requirement."
+      ],
+      "evidence": [
+        {
+          "criterion": "skill: python",
+          "cv_snippet": "Built services in Python"
+        },
+        {
+          "criterion": "experience",
+          "cv_snippet": "Senior Backend Engineer Giza Systems (Mar 2022 - Jun 2025)"
+        },
+        {
+          "criterion": "education",
+          "cv_snippet": "BSc in Computer Engineering"
+        }
+      ],
+      "matched_skills": [
+        "python"
+      ],
+      "missing_skills": [
+        "sql",
+        "excel",
+        "power bi",
+        "data analysis"
+      ],
+      "sub_scores": {
+        "skills": 0.083,
+        "experience": 1.0,
+        "education": 1.0,
+        "text_similarity": 0.246
+      }
+    }
+  },
+  {
+    "application_id": "app_cv_04_backend_engineer_job_04",
+    "candidate_label": "Candidate 4",
+    "job_title": "Backend Engineer",
+    "source_cv": "cv_04_backend_engineer.txt",
+    "result": {
+      "job_id": "job_04",
+      "score": 97.8,
+      "recommendation": "strong",
+      "reasons": [
+        "Matches 4 of 4 required skills.",
+        "Also has nice-to-have skills: redis, aws, ci/cd.",
+        "Has 5.2 years of experience, which meets the 3 year(s) asked for.",
+        "Education meets the requirement."
+      ],
+      "evidence": [
+        {
+          "criterion": "skill: python",
+          "cv_snippet": "Built services in Python"
+        },
+        {
+          "criterion": "skill: fastapi",
+          "cv_snippet": "Designed REST APIs with FastAPI and PostgreSQL"
+        },
+        {
+          "criterion": "skill: postgresql",
+          "cv_snippet": "Designed REST APIs with FastAPI and PostgreSQL"
+        },
+        {
+          "criterion": "skill: docker",
+          "cv_snippet": "Containerized services with Docker and cached data with Redis"
+        },
+        {
+          "criterion": "skill: redis",
+          "cv_snippet": "Containerized services with Docker and cached data with Redis"
+        },
+        {
+          "criterion": "skill: aws",
+          "cv_snippet": "Set up CI/CD pipelines and deployed on AWS"
+        },
+        {
+          "criterion": "skill: ci/cd",
+          "cv_snippet": "Set up CI/CD pipelines and deployed on AWS"
+        },
+        {
+          "criterion": "experience",
+          "cv_snippet": "Senior Backend Engineer Giza Systems (Mar 2022 - Jun 2025)"
+        },
+        {
+          "criterion": "education",
+          "cv_snippet": "BSc in Computer Engineering"
+        }
+      ],
+      "matched_skills": [
+        "python",
+        "fastapi",
+        "postgresql",
+        "docker",
+        "redis",
+        "aws",
+        "ci/cd"
+      ],
+      "missing_skills": [],
+      "sub_scores": {
+        "skills": 1.0,
+        "experience": 1.0,
+        "education": 1.0,
+        "text_similarity": 0.854
+      }
+    }
+  },
+  {
+    "application_id": "app_cv_05_data_analyst_job_01",
+    "candidate_label": "Candidate 5",
+    "job_title": "Machine Learning Engineer",
+    "source_cv": "cv_05_data_analyst.txt",
+    "result": {
+      "job_id": "job_01",
+      "score": 42.5,
+      "recommendation": "weak",
+      "reasons": [
+        "Matches 1 of 4 required skills.",
+        "Missing required skills: machine learning, nlp, docker.",
+        "Has 5.8 years of experience, which meets the 2 year(s) asked for.",
+        "Education meets the requirement."
+      ],
+      "evidence": [
+        {
+          "criterion": "skill: python",
+          "cv_snippet": "Data analysis of churn with Python and pandas"
+        },
+        {
+          "criterion": "experience",
+          "cv_snippet": "Senior Data Analyst Misr Retail (Feb 2023 - Dec 2025)"
+        },
+        {
+          "criterion": "education",
+          "cv_snippet": "BSc in Statistics"
+        }
+      ],
+      "matched_skills": [
+        "python"
+      ],
+      "missing_skills": [
+        "machine learning",
+        "nlp",
+        "docker"
+      ],
+      "sub_scores": {
+        "skills": 0.188,
+        "experience": 1.0,
+        "education": 1.0,
+        "text_similarity": 0.144
+      }
+    }
+  },
+  {
+    "application_id": "app_cv_05_data_analyst_job_02",
+    "candidate_label": "Candidate 5",
+    "job_title": "Frontend Developer",
+    "source_cv": "cv_05_data_analyst.txt",
+    "result": {
+      "job_id": "job_02",
+      "score": 30.0,
+      "recommendation": "weak",
+      "reasons": [
+        "Matches 0 of 3 required skills.",
+        "Missing required skills: react, typescript, javascript.",
+        "Has 5.8 years of experience, which meets the 1 year(s) asked for.",
+        "Education meets the requirement."
+      ],
+      "evidence": [
+        {
+          "criterion": "experience",
+          "cv_snippet": "Senior Data Analyst Misr Retail (Feb 2023 - Dec 2025)"
+        },
+        {
+          "criterion": "education",
+          "cv_snippet": "BSc in Statistics"
+        }
+      ],
+      "matched_skills": [],
+      "missing_skills": [
+        "react",
+        "typescript",
+        "javascript"
+      ],
+      "sub_scores": {
+        "skills": 0.0,
+        "experience": 1.0,
+        "education": 1.0,
+        "text_similarity": 0.0
+      }
+    }
+  },
+  {
+    "application_id": "app_cv_05_data_analyst_job_03",
+    "candidate_label": "Candidate 5",
+    "job_title": "Data Analyst",
+    "source_cv": "cv_05_data_analyst.txt",
+    "result": {
+      "job_id": "job_03",
+      "score": 97.6,
+      "recommendation": "strong",
+      "reasons": [
+        "Matches 4 of 4 required skills.",
+        "Also has nice-to-have skills: python, tableau, statistics.",
+        "Has 5.8 years of experience, which meets the 3 year(s) asked for.",
+        "Education meets the requirement."
+      ],
+      "evidence": [
+        {
+          "criterion": "skill: sql",
+          "cv_snippet": "Wrote SQL queries and Excel models for monthly reporting"
+        },
+        {
+          "criterion": "skill: excel",
+          "cv_snippet": "Wrote SQL queries and Excel models for monthly reporting"
+        },
+        {
+          "criterion": "skill: power bi",
+          "cv_snippet": "Built Power BI dashboards for sales and operations"
+        },
+        {
+          "criterion": "skill: data analysis",
+          "cv_snippet": "Data analysis of churn with Python and pandas"
+        },
+        {
+          "criterion": "skill: python",
+          "cv_snippet": "Data analysis of churn with Python and pandas"
+        },
+        {
+          "criterion": "skill: tableau",
+          "cv_snippet": "Created Tableau reports for managers"
+        },
+        {
+          "criterion": "skill: statistics",
+          "cv_snippet": "Ran statistics on customer behavior"
+        },
+        {
+          "criterion": "experience",
+          "cv_snippet": "Senior Data Analyst Misr Retail (Feb 2023 - Dec 2025)"
+        },
+        {
+          "criterion": "education",
+          "cv_snippet": "BSc in Statistics"
+        }
+      ],
+      "matched_skills": [
+        "sql",
+        "excel",
+        "power bi",
+        "data analysis",
+        "python",
+        "tableau",
+        "statistics"
+      ],
+      "missing_skills": [],
+      "sub_scores": {
+        "skills": 1.0,
+        "experience": 1.0,
+        "education": 1.0,
+        "text_similarity": 0.838
+      }
+    }
+  },
+  {
+    "application_id": "app_cv_05_data_analyst_job_04",
+    "candidate_label": "Candidate 5",
+    "job_title": "Backend Engineer",
+    "source_cv": "cv_05_data_analyst.txt",
+    "result": {
+      "job_id": "job_04",
+      "score": 41.7,
+      "recommendation": "weak",
+      "reasons": [
+        "Matches 1 of 4 required skills.",
+        "Missing required skills: fastapi, postgresql, docker.",
+        "Has 5.8 years of experience, which meets the 3 year(s) asked for.",
+        "Education meets the requirement."
+      ],
+      "evidence": [
+        {
+          "criterion": "skill: python",
+          "cv_snippet": "Data analysis of churn with Python and pandas"
+        },
+        {
+          "criterion": "experience",
+          "cv_snippet": "Senior Data Analyst Misr Retail (Feb 2023 - Dec 2025)"
+        },
+        {
+          "criterion": "education",
+          "cv_snippet": "BSc in Statistics"
+        }
+      ],
+      "matched_skills": [
+        "python"
+      ],
+      "missing_skills": [
+        "fastapi",
+        "postgresql",
+        "docker"
+      ],
+      "sub_scores": {
+        "skills": 0.188,
+        "experience": 1.0,
+        "education": 1.0,
+        "text_similarity": 0.093
+      }
+    }
+  },
+  {
+    "application_id": "app_cv_06_junior_data_scientist_job_01",
+    "candidate_label": "Candidate 6",
+    "job_title": "Machine Learning Engineer",
+    "source_cv": "cv_06_junior_data_scientist.txt",
+    "result": {
+      "job_id": "job_01",
+      "score": 66.6,
+      "recommendation": "possible",
+      "reasons": [
+        "Matches 3 of 4 required skills.",
+        "Missing required skills: docker.",
+        "Has 1.6 years of experience, which is below the 2 year(s) asked for.",
+        "Education meets the requirement."
+      ],
+      "evidence": [
+        {
+          "criterion": "skill: python",
+          "cv_snippet": "Built an NLP pipeline in Python for Arabic text"
+        },
+        {
+          "criterion": "skill: machine learning",
+          "cv_snippet": "Trained machine learning models with scikit-learn and pandas"
+        },
+        {
+          "criterion": "skill: nlp",
+          "cv_snippet": "Built an NLP pipeline in Python for Arabic text"
+        },
+        {
+          "criterion": "experience",
+          "cv_snippet": "Junior Data Scientist Nile Labs (Jul 2024 - Dec 2025)"
+        },
+        {
+          "criterion": "education",
+          "cv_snippet": "BSc in Computer Science"
+        }
+      ],
+      "matched_skills": [
+        "python",
+        "machine learning",
+        "nlp"
+      ],
+      "missing_skills": [
+        "docker"
+      ],
+      "sub_scores": {
+        "skills": 0.562,
+        "experience": 0.8,
+        "education": 1.0,
+        "text_similarity": 0.647
+      }
+    }
+  },
+  {
+    "application_id": "app_cv_06_junior_data_scientist_job_02",
+    "candidate_label": "Candidate 6",
+    "job_title": "Frontend Developer",
+    "source_cv": "cv_06_junior_data_scientist.txt",
+    "result": {
+      "job_id": "job_02",
+      "score": 36.9,
+      "recommendation": "weak",
+      "reasons": [
+        "Matches 0 of 3 required skills.",
+        "Missing required skills: react, typescript, javascript.",
+        "Also has nice-to-have skills: git.",
+        "Has 1.6 years of experience, which meets the 1 year(s) asked for.",
+        "Education meets the requirement."
+      ],
+      "evidence": [
+        {
+          "criterion": "skill: git",
+          "cv_snippet": "Used SQL and Git for experiments"
+        },
+        {
+          "criterion": "experience",
+          "cv_snippet": "Junior Data Scientist Nile Labs (Jul 2024 - Dec 2025)"
+        },
+        {
+          "criterion": "education",
+          "cv_snippet": "BSc in Computer Science"
+        }
+      ],
+      "matched_skills": [
+        "git"
+      ],
+      "missing_skills": [
+        "react",
+        "typescript",
+        "javascript"
+      ],
+      "sub_scores": {
+        "skills": 0.125,
+        "experience": 1.0,
+        "education": 1.0,
+        "text_similarity": 0.0
+      }
+    }
+  },
+  {
+    "application_id": "app_cv_06_junior_data_scientist_job_03",
+    "candidate_label": "Candidate 6",
+    "job_title": "Data Analyst",
+    "source_cv": "cv_06_junior_data_scientist.txt",
+    "result": {
+      "job_id": "job_03",
+      "score": 62.6,
+      "recommendation": "possible",
+      "reasons": [
+        "Matches 3 of 4 required skills.",
+        "Missing required skills: power bi.",
+        "Also has nice-to-have skills: python.",
+        "Has 1.6 years of experience, which is below the 3 year(s) asked for.",
+        "Education meets the requirement."
+      ],
+      "evidence": [
+        {
+          "criterion": "skill: sql",
+          "cv_snippet": "Used SQL and Git for experiments"
+        },
+        {
+          "criterion": "skill: excel",
+          "cv_snippet": "Prepared Excel reports and data analysis for the team"
+        },
+        {
+          "criterion": "skill: data analysis",
+          "cv_snippet": "Prepared Excel reports and data analysis for the team"
+        },
+        {
+          "criterion": "skill: python",
+          "cv_snippet": "Built an NLP pipeline in Python for Arabic text"
+        },
+        {
+          "criterion": "experience",
+          "cv_snippet": "Junior Data Scientist Nile Labs (Jul 2024 - Dec 2025)"
+        },
+        {
+          "criterion": "education",
+          "cv_snippet": "BSc in Computer Science"
+        }
+      ],
+      "matched_skills": [
+        "sql",
+        "excel",
+        "data analysis",
+        "python"
+      ],
+      "missing_skills": [
+        "power bi"
+      ],
+      "sub_scores": {
+        "skills": 0.646,
+        "experience": 0.533,
+        "education": 1.0,
+        "text_similarity": 0.428
+      }
+    }
+  },
+  {
+    "application_id": "app_cv_06_junior_data_scientist_job_04",
+    "candidate_label": "Candidate 6",
+    "job_title": "Backend Engineer",
+    "source_cv": "cv_06_junior_data_scientist.txt",
+    "result": {
+      "job_id": "job_04",
+      "score": 32.6,
+      "recommendation": "weak",
+      "reasons": [
+        "Matches 1 of 4 required skills.",
+        "Missing required skills: fastapi, postgresql, docker.",
+        "Has 1.6 years of experience, which is below the 3 year(s) asked for.",
+        "Education meets the requirement."
+      ],
+      "evidence": [
+        {
+          "criterion": "skill: python",
+          "cv_snippet": "Built an NLP pipeline in Python for Arabic text"
+        },
+        {
+          "criterion": "experience",
+          "cv_snippet": "Junior Data Scientist Nile Labs (Jul 2024 - Dec 2025)"
+        },
+        {
+          "criterion": "education",
+          "cv_snippet": "BSc in Computer Science"
+        }
+      ],
+      "matched_skills": [
+        "python"
+      ],
+      "missing_skills": [
+        "fastapi",
+        "postgresql",
+        "docker"
+      ],
+      "sub_scores": {
+        "skills": 0.188,
+        "experience": 0.533,
+        "education": 1.0,
+        "text_similarity": 0.105
+      }
+    }
+  },
+  {
+    "application_id": "app_cv_07_frontend_developer_job_01",
+    "candidate_label": "Candidate 7",
+    "job_title": "Machine Learning Engineer",
+    "source_cv": "cv_07_frontend_developer.txt",
+    "result": {
+      "job_id": "job_01",
+      "score": 25.0,
+      "recommendation": "weak",
+      "reasons": [
+        "Matches 0 of 4 required skills.",
+        "Missing required skills: python, machine learning, nlp, docker.",
+        "Has 4.5 years of experience, which meets the 2 year(s) asked for.",
+        "Education is below the requirement."
+      ],
+      "evidence": [
+        {
+          "criterion": "experience",
+          "cv_snippet": "Frontend Developer PixelWorks (Sep 2021 - Aug 2024)"
+        },
+        {
+          "criterion": "education",
+          "cv_snippet": "Diploma in Web Development"
+        }
+      ],
+      "matched_skills": [],
+      "missing_skills": [
+        "python",
+        "machine learning",
+        "nlp",
+        "docker"
+      ],
+      "sub_scores": {
+        "skills": 0.0,
+        "experience": 1.0,
+        "education": 0.5,
+        "text_similarity": 0.0
+      }
+    }
+  },
+  {
+    "application_id": "app_cv_07_frontend_developer_job_02",
+    "candidate_label": "Candidate 7",
+    "job_title": "Frontend Developer",
+    "source_cv": "cv_07_frontend_developer.txt",
+    "result": {
+      "job_id": "job_02",
+      "score": 98.9,
+      "recommendation": "strong",
+      "reasons": [
+        "Matches 3 of 3 required skills.",
+        "Also has nice-to-have skills: css, git.",
+        "Has 4.5 years of experience, which meets the 1 year(s) asked for.",
+        "Education meets the requirement."
+      ],
+      "evidence": [
+        {
+          "criterion": "skill: react",
+          "cv_snippet": "Built interfaces with React and TypeScript"
+        },
+        {
+          "criterion": "skill: typescript",
+          "cv_snippet": "Built interfaces with React and TypeScript"
+        },
+        {
+          "criterion": "skill: javascript",
+          "cv_snippet": "Developed websites using JavaScript and Git"
+        },
+        {
+          "criterion": "skill: css",
+          "cv_snippet": "Styled pages with HTML and CSS"
+        },
+        {
+          "criterion": "skill: git",
+          "cv_snippet": "Developed websites using JavaScript and Git"
+        },
+        {
+          "criterion": "experience",
+          "cv_snippet": "Frontend Developer PixelWorks (Sep 2021 - Aug 2024)"
+        },
+        {
+          "criterion": "education",
+          "cv_snippet": "Diploma in Web Development"
+        }
+      ],
+      "matched_skills": [
+        "react",
+        "typescript",
+        "javascript",
+        "css",
+        "git"
+      ],
+      "missing_skills": [],
+      "sub_scores": {
+        "skills": 1.0,
+        "experience": 1.0,
+        "education": 1.0,
+        "text_similarity": 0.93
+      }
+    }
+  },
+  {
+    "application_id": "app_cv_07_frontend_developer_job_03",
+    "candidate_label": "Candidate 7",
+    "job_title": "Data Analyst",
+    "source_cv": "cv_07_frontend_developer.txt",
+    "result": {
+      "job_id": "job_03",
+      "score": 25.0,
+      "recommendation": "weak",
+      "reasons": [
+        "Matches 0 of 4 required skills.",
+        "Missing required skills: sql, excel, power bi, data analysis.",
+        "Has 4.5 years of experience, which meets the 3 year(s) asked for.",
+        "Education is below the requirement."
+      ],
+      "evidence": [
+        {
+          "criterion": "experience",
+          "cv_snippet": "Frontend Developer PixelWorks (Sep 2021 - Aug 2024)"
+        },
+        {
+          "criterion": "education",
+          "cv_snippet": "Diploma in Web Development"
+        }
+      ],
+      "matched_skills": [],
+      "missing_skills": [
+        "sql",
+        "excel",
+        "power bi",
+        "data analysis"
+      ],
+      "sub_scores": {
+        "skills": 0.0,
+        "experience": 1.0,
+        "education": 0.5,
+        "text_similarity": 0.0
+      }
+    }
+  },
+  {
+    "application_id": "app_cv_07_frontend_developer_job_04",
+    "candidate_label": "Candidate 7",
+    "job_title": "Backend Engineer",
+    "source_cv": "cv_07_frontend_developer.txt",
+    "result": {
+      "job_id": "job_04",
+      "score": 25.0,
+      "recommendation": "weak",
+      "reasons": [
+        "Matches 0 of 4 required skills.",
+        "Missing required skills: python, fastapi, postgresql, docker.",
+        "Has 4.5 years of experience, which meets the 3 year(s) asked for.",
+        "Education is below the requirement."
+      ],
+      "evidence": [
+        {
+          "criterion": "experience",
+          "cv_snippet": "Frontend Developer PixelWorks (Sep 2021 - Aug 2024)"
+        },
+        {
+          "criterion": "education",
+          "cv_snippet": "Diploma in Web Development"
+        }
+      ],
+      "matched_skills": [],
+      "missing_skills": [
+        "python",
+        "fastapi",
+        "postgresql",
+        "docker"
+      ],
+      "sub_scores": {
+        "skills": 0.0,
+        "experience": 1.0,
+        "education": 0.5,
+        "text_similarity": 0.0
+      }
+    }
+  },
+  {
+    "application_id": "app_cv_08_senior_ml_engineer_job_01",
+    "candidate_label": "Candidate 8",
+    "job_title": "Machine Learning Engineer",
+    "source_cv": "cv_08_senior_ml_engineer.txt",
+    "result": {
+      "job_id": "job_01",
+      "score": 100.0,
+      "recommendation": "strong",
+      "reasons": [
+        "Matches 4 of 4 required skills.",
+        "Also has nice-to-have skills: fastapi, aws.",
+        "Has 8.2 years of experience, which meets the 2 year(s) asked for.",
+        "Education meets the requirement."
+      ],
+      "evidence": [
+        {
+          "criterion": "skill: python",
+          "cv_snippet": "Trained models in Python for ranking and search"
+        },
+        {
+          "criterion": "skill: machine learning",
+          "cv_snippet": "Lead Machine Learning Engineer - Vector Labs"
+        },
+        {
+          "criterion": "skill: nlp",
+          "cv_snippet": "Senior engineer shipping NLP and LLM systems."
+        },
+        {
+          "criterion": "skill: docker",
+          "cv_snippet": "Deployed LLM services with FastAPI, Docker and Kubernetes on AWS"
+        },
+        {
+          "criterion": "skill: fastapi",
+          "cv_snippet": "Deployed LLM services with FastAPI, Docker and Kubernetes on AWS"
+        },
+        {
+          "criterion": "skill: aws",
+          "cv_snippet": "Deployed LLM services with FastAPI, Docker and Kubernetes on AWS"
+        },
+        {
+          "criterion": "experience",
+          "cv_snippet": "Lead Machine Learning Engineer Vector Labs (Jan 2021 - Dec 2025)"
+        },
+        {
+          "criterion": "education",
+          "cv_snippet": "MSc in Artificial Intelligence"
+        }
+      ],
+      "matched_skills": [
+        "python",
+        "machine learning",
+        "nlp",
+        "docker",
+        "fastapi",
+        "aws"
+      ],
+      "missing_skills": [],
+      "sub_scores": {
+        "skills": 1.0,
+        "experience": 1.0,
+        "education": 1.0,
+        "text_similarity": 1.0
+      }
+    }
+  },
+  {
+    "application_id": "app_cv_08_senior_ml_engineer_job_02",
+    "candidate_label": "Candidate 8",
+    "job_title": "Frontend Developer",
+    "source_cv": "cv_08_senior_ml_engineer.txt",
+    "result": {
+      "job_id": "job_02",
+      "score": 30.0,
+      "recommendation": "weak",
+      "reasons": [
+        "Matches 0 of 3 required skills.",
+        "Missing required skills: react, typescript, javascript.",
+        "Has 8.2 years of experience, which meets the 1 year(s) asked for.",
+        "Education meets the requirement."
+      ],
+      "evidence": [
+        {
+          "criterion": "experience",
+          "cv_snippet": "Lead Machine Learning Engineer Vector Labs (Jan 2021 - Dec 2025)"
+        },
+        {
+          "criterion": "education",
+          "cv_snippet": "MSc in Artificial Intelligence"
+        }
+      ],
+      "matched_skills": [],
+      "missing_skills": [
+        "react",
+        "typescript",
+        "javascript"
+      ],
+      "sub_scores": {
+        "skills": 0.0,
+        "experience": 1.0,
+        "education": 1.0,
+        "text_similarity": 0.0
+      }
+    }
+  },
+  {
+    "application_id": "app_cv_08_senior_ml_engineer_job_03",
+    "candidate_label": "Candidate 8",
+    "job_title": "Data Analyst",
+    "source_cv": "cv_08_senior_ml_engineer.txt",
+    "result": {
+      "job_id": "job_03",
+      "score": 34.6,
+      "recommendation": "weak",
+      "reasons": [
+        "Matches 0 of 4 required skills.",
+        "Missing required skills: sql, excel, power bi, data analysis.",
+        "Also has nice-to-have skills: python.",
+        "Has 8.2 years of experience, which meets the 3 year(s) asked for.",
+        "Education meets the requirement."
+      ],
+      "evidence": [
+        {
+          "criterion": "skill: python",
+          "cv_snippet": "Trained models in Python for ranking and search"
+        },
+        {
+          "criterion": "experience",
+          "cv_snippet": "Lead Machine Learning Engineer Vector Labs (Jan 2021 - Dec 2025)"
+        },
+        {
+          "criterion": "education",
+          "cv_snippet": "MSc in Artificial Intelligence"
+        }
+      ],
+      "matched_skills": [
+        "python"
+      ],
+      "missing_skills": [
+        "sql",
+        "excel",
+        "power bi",
+        "data analysis"
+      ],
+      "sub_scores": {
+        "skills": 0.083,
+        "experience": 1.0,
+        "education": 1.0,
+        "text_similarity": 0.0
+      }
+    }
+  },
+  {
+    "application_id": "app_cv_08_senior_ml_engineer_job_04",
+    "candidate_label": "Candidate 8",
+    "job_title": "Backend Engineer",
+    "source_cv": "cv_08_senior_ml_engineer.txt",
+    "result": {
+      "job_id": "job_04",
+      "score": 71.0,
+      "recommendation": "possible",
+      "reasons": [
+        "Matches 3 of 4 required skills.",
+        "Missing required skills: postgresql.",
+        "Also has nice-to-have skills: aws.",
+        "Has 8.2 years of experience, which meets the 3 year(s) asked for.",
+        "Education meets the requirement."
+      ],
+      "evidence": [
+        {
+          "criterion": "skill: python",
+          "cv_snippet": "Trained models in Python for ranking and search"
+        },
+        {
+          "criterion": "skill: fastapi",
+          "cv_snippet": "Deployed LLM services with FastAPI, Docker and Kubernetes on AWS"
+        },
+        {
+          "criterion": "skill: docker",
+          "cv_snippet": "Deployed LLM services with FastAPI, Docker and Kubernetes on AWS"
+        },
+        {
+          "criterion": "skill: aws",
+          "cv_snippet": "Deployed LLM services with FastAPI, Docker and Kubernetes on AWS"
+        },
+        {
+          "criterion": "experience",
+          "cv_snippet": "Lead Machine Learning Engineer Vector Labs (Jan 2021 - Dec 2025)"
+        },
+        {
+          "criterion": "education",
+          "cv_snippet": "MSc in Artificial Intelligence"
+        }
+      ],
+      "matched_skills": [
+        "python",
+        "fastapi",
+        "docker",
+        "aws"
+      ],
+      "missing_skills": [
+        "postgresql"
+      ],
+      "sub_scores": {
+        "skills": 0.646,
+        "experience": 1.0,
+        "education": 1.0,
+        "text_similarity": 0.362
+      }
+    }
+  },
+  {
+    "application_id": "app_cv_09_fresh_graduate_job_01",
+    "candidate_label": "Candidate 9",
+    "job_title": "Machine Learning Engineer",
+    "source_cv": "cv_09_fresh_graduate.txt",
+    "result": {
+      "job_id": "job_01",
+      "score": 43.9,
+      "recommendation": "weak",
+      "reasons": [
+        "Matches 2 of 4 required skills.",
+        "Missing required skills: nlp, docker.",
+        "Has 0.3 years of experience, which is below the 2 year(s) asked for.",
+        "Education meets the requirement."
+      ],
+      "evidence": [
+        {
+          "criterion": "skill: python",
+          "cv_snippet": "Assisted with Python labs for first-year students"
+        },
+        {
+          "criterion": "skill: machine learning",
+          "cv_snippet": "Computer science graduate with machine learning coursework."
+        },
+        {
+          "criterion": "experience",
+          "cv_snippet": "Teaching Assistant Mansoura University (Sep 2025 - Jan 2026)"
+        },
+        {
+          "criterion": "education",
+          "cv_snippet": "BSc in Computer Science"
+        }
+      ],
+      "matched_skills": [
+        "python",
+        "machine learning"
+      ],
+      "missing_skills": [
+        "nlp",
+        "docker"
+      ],
+      "sub_scores": {
+        "skills": 0.375,
+        "experience": 0.15,
+        "education": 1.0,
+        "text_similarity": 0.686
+      }
+    }
+  },
+  {
+    "application_id": "app_cv_09_fresh_graduate_job_02",
+    "candidate_label": "Candidate 9",
+    "job_title": "Frontend Developer",
+    "source_cv": "cv_09_fresh_graduate.txt",
+    "result": {
+      "job_id": "job_02",
+      "score": 16.0,
+      "recommendation": "weak",
+      "reasons": [
+        "Matches 0 of 3 required skills.",
+        "Missing required skills: react, typescript, javascript.",
+        "Has 0.3 years of experience, which is below the 1 year(s) asked for.",
+        "Education meets the requirement."
+      ],
+      "evidence": [
+        {
+          "criterion": "experience",
+          "cv_snippet": "Teaching Assistant Mansoura University (Sep 2025 - Jan 2026)"
+        },
+        {
+          "criterion": "education",
+          "cv_snippet": "BSc in Computer Science"
+        }
+      ],
+      "matched_skills": [],
+      "missing_skills": [
+        "react",
+        "typescript",
+        "javascript"
+      ],
+      "sub_scores": {
+        "skills": 0.0,
+        "experience": 0.3,
+        "education": 1.0,
+        "text_similarity": 0.0
+      }
+    }
+  },
+  {
+    "application_id": "app_cv_09_fresh_graduate_job_03",
+    "candidate_label": "Candidate 9",
+    "job_title": "Data Analyst",
+    "source_cv": "cv_09_fresh_graduate.txt",
+    "result": {
+      "job_id": "job_03",
+      "score": 26.9,
+      "recommendation": "weak",
+      "reasons": [
+        "Matches 1 of 4 required skills.",
+        "Missing required skills: excel, power bi, data analysis.",
+        "Also has nice-to-have skills: python.",
+        "Has 0.3 years of experience, which is below the 3 year(s) asked for.",
+        "Education meets the requirement."
+      ],
+      "evidence": [
+        {
+          "criterion": "skill: sql",
+          "cv_snippet": "Python, SQL"
+        },
+        {
+          "criterion": "skill: python",
+          "cv_snippet": "Assisted with Python labs for first-year students"
+        },
+        {
+          "criterion": "experience",
+          "cv_snippet": "Teaching Assistant Mansoura University (Sep 2025 - Jan 2026)"
+        },
+        {
+          "criterion": "education",
+          "cv_snippet": "BSc in Computer Science"
+        }
+      ],
+      "matched_skills": [
+        "sql",
+        "python"
+      ],
+      "missing_skills": [
+        "excel",
+        "power bi",
+        "data analysis"
+      ],
+      "sub_scores": {
+        "skills": 0.271,
+        "experience": 0.1,
+        "education": 1.0,
+        "text_similarity": 0.0
+      }
+    }
+  },
+  {
+    "application_id": "app_cv_09_fresh_graduate_job_04",
+    "candidate_label": "Candidate 9",
+    "job_title": "Backend Engineer",
+    "source_cv": "cv_09_fresh_graduate.txt",
+    "result": {
+      "job_id": "job_04",
+      "score": 24.3,
+      "recommendation": "weak",
+      "reasons": [
+        "Matches 1 of 4 required skills.",
+        "Missing required skills: fastapi, postgresql, docker.",
+        "Has 0.3 years of experience, which is below the 3 year(s) asked for.",
+        "Education meets the requirement."
+      ],
+      "evidence": [
+        {
+          "criterion": "skill: python",
+          "cv_snippet": "Assisted with Python labs for first-year students"
+        },
+        {
+          "criterion": "experience",
+          "cv_snippet": "Teaching Assistant Mansoura University (Sep 2025 - Jan 2026)"
+        },
+        {
+          "criterion": "education",
+          "cv_snippet": "BSc in Computer Science"
+        }
+      ],
+      "matched_skills": [
+        "python"
+      ],
+      "missing_skills": [
+        "fastapi",
+        "postgresql",
+        "docker"
+      ],
+      "sub_scores": {
+        "skills": 0.188,
+        "experience": 0.1,
+        "education": 1.0,
+        "text_similarity": 0.133
+      }
+    }
+  },
+  {
+    "application_id": "app_cv_10_business_analyst_job_01",
+    "candidate_label": "Candidate 10",
+    "job_title": "Machine Learning Engineer",
+    "source_cv": "cv_10_business_analyst.txt",
+    "result": {
+      "job_id": "job_01",
+      "score": 30.0,
+      "recommendation": "weak",
+      "reasons": [
+        "Matches 0 of 4 required skills.",
+        "Missing required skills: python, machine learning, nlp, docker.",
+        "Has 4.2 years of experience, which meets the 2 year(s) asked for.",
+        "Education meets the requirement."
+      ],
+      "evidence": [
+        {
+          "criterion": "experience",
+          "cv_snippet": "Business Analyst Orange Egypt (Apr 2022 - Oct 2025)"
+        },
+        {
+          "criterion": "education",
+          "cv_snippet": "Bachelor of Commerce in Accounting"
+        }
+      ],
+      "matched_skills": [],
+      "missing_skills": [
+        "python",
+        "machine learning",
+        "nlp",
+        "docker"
+      ],
+      "sub_scores": {
+        "skills": 0.0,
+        "experience": 1.0,
+        "education": 1.0,
+        "text_similarity": 0.0
+      }
+    }
+  },
+  {
+    "application_id": "app_cv_10_business_analyst_job_02",
+    "candidate_label": "Candidate 10",
+    "job_title": "Frontend Developer",
+    "source_cv": "cv_10_business_analyst.txt",
+    "result": {
+      "job_id": "job_02",
+      "score": 30.0,
+      "recommendation": "weak",
+      "reasons": [
+        "Matches 0 of 3 required skills.",
+        "Missing required skills: react, typescript, javascript.",
+        "Has 4.2 years of experience, which meets the 1 year(s) asked for.",
+        "Education meets the requirement."
+      ],
+      "evidence": [
+        {
+          "criterion": "experience",
+          "cv_snippet": "Business Analyst Orange Egypt (Apr 2022 - Oct 2025)"
+        },
+        {
+          "criterion": "education",
+          "cv_snippet": "Bachelor of Commerce in Accounting"
+        }
+      ],
+      "matched_skills": [],
+      "missing_skills": [
+        "react",
+        "typescript",
+        "javascript"
+      ],
+      "sub_scores": {
+        "skills": 0.0,
+        "experience": 1.0,
+        "education": 1.0,
+        "text_similarity": 0.0
+      }
+    }
+  },
+  {
+    "application_id": "app_cv_10_business_analyst_job_03",
+    "candidate_label": "Candidate 10",
+    "job_title": "Data Analyst",
+    "source_cv": "cv_10_business_analyst.txt",
+    "result": {
+      "job_id": "job_03",
+      "score": 84.3,
+      "recommendation": "strong",
+      "reasons": [
+        "Matches 4 of 4 required skills.",
+        "Also has nice-to-have skills: tableau.",
+        "Has 4.2 years of experience, which meets the 3 year(s) asked for.",
+        "Education meets the requirement."
+      ],
+      "evidence": [
+        {
+          "criterion": "skill: sql",
+          "cv_snippet": "Performed data analysis with SQL and Excel"
+        },
+        {
+          "criterion": "skill: excel",
+          "cv_snippet": "Performed data analysis with SQL and Excel"
+        },
+        {
+          "criterion": "skill: power bi",
+          "cv_snippet": "Built Power BI and Tableau dashboards"
+        },
+        {
+          "criterion": "skill: data analysis",
+          "cv_snippet": "Performed data analysis with SQL and Excel"
+        },
+        {
+          "criterion": "skill: tableau",
+          "cv_snippet": "Built Power BI and Tableau dashboards"
+        },
+        {
+          "criterion": "experience",
+          "cv_snippet": "Business Analyst Orange Egypt (Apr 2022 - Oct 2025)"
+        },
+        {
+          "criterion": "education",
+          "cv_snippet": "Bachelor of Commerce in Accounting"
+        }
+      ],
+      "matched_skills": [
+        "sql",
+        "excel",
+        "power bi",
+        "data analysis",
+        "tableau"
+      ],
+      "missing_skills": [],
+      "sub_scores": {
+        "skills": 0.833,
+        "experience": 1.0,
+        "education": 1.0,
+        "text_similarity": 0.564
+      }
+    }
+  },
+  {
+    "application_id": "app_cv_10_business_analyst_job_04",
+    "candidate_label": "Candidate 10",
+    "job_title": "Backend Engineer",
+    "source_cv": "cv_10_business_analyst.txt",
+    "result": {
+      "job_id": "job_04",
+      "score": 30.0,
+      "recommendation": "weak",
+      "reasons": [
+        "Matches 0 of 4 required skills.",
+        "Missing required skills: python, fastapi, postgresql, docker.",
+        "Has 4.2 years of experience, which meets the 3 year(s) asked for.",
+        "Education meets the requirement."
+      ],
+      "evidence": [
+        {
+          "criterion": "experience",
+          "cv_snippet": "Business Analyst Orange Egypt (Apr 2022 - Oct 2025)"
+        },
+        {
+          "criterion": "education",
+          "cv_snippet": "Bachelor of Commerce in Accounting"
+        }
+      ],
+      "matched_skills": [],
+      "missing_skills": [
+        "python",
+        "fastapi",
+        "postgresql",
+        "docker"
+      ],
+      "sub_scores": {
+        "skills": 0.0,
+        "experience": 1.0,
+        "education": 1.0,
+        "text_similarity": 0.0
+      }
+    }
+  },
+  {
+    "application_id": "app_cv_11_cloud_software_engineer_job_01",
+    "candidate_label": "Candidate 11",
+    "job_title": "Machine Learning Engineer",
+    "source_cv": "cv_11_cloud_software_engineer.txt",
+    "result": {
+      "job_id": "job_01",
+      "score": 61.2,
+      "recommendation": "possible",
+      "reasons": [
+        "Matches 2 of 4 required skills.",
+        "Missing required skills: machine learning, nlp.",
+        "Also has nice-to-have skills: aws.",
+        "Has 5.1 years of experience, which meets the 2 year(s) asked for.",
+        "Education meets the requirement."
+      ],
+      "evidence": [
+        {
+          "criterion": "skill: python",
+          "cv_snippet": "Wrote Python scripts on Linux with Git"
+        },
+        {
+          "criterion": "skill: docker",
+          "cv_snippet": "Ran Kubernetes and Docker on AWS with CI/CD pipelines"
+        },
+        {
+          "criterion": "skill: aws",
+          "cv_snippet": "Ran Kubernetes and Docker on AWS with CI/CD pipelines"
+        },
+        {
+          "criterion": "experience",
+          "cv_snippet": "Software Engineer Cloudly (Oct 2021 - Sep 2025)"
+        },
+        {
+          "criterion": "education",
+          "cv_snippet": "BSc in Computer Science"
+        }
+      ],
+      "matched_skills": [
+        "python",
+        "docker",
+        "aws"
+      ],
+      "missing_skills": [
+        "machine learning",
+        "nlp"
+      ],
+      "sub_scores": {
+        "skills": 0.5,
+        "experience": 1.0,
+        "education": 1.0,
+        "text_similarity": 0.248
+      }
+    }
+  },
+  {
+    "application_id": "app_cv_11_cloud_software_engineer_job_02",
+    "candidate_label": "Candidate 11",
+    "job_title": "Frontend Developer",
+    "source_cv": "cv_11_cloud_software_engineer.txt",
+    "result": {
+      "job_id": "job_02",
+      "score": 38.2,
+      "recommendation": "weak",
+      "reasons": [
+        "Matches 0 of 3 required skills.",
+        "Missing required skills: react, typescript, javascript.",
+        "Also has nice-to-have skills: git.",
+        "Has 5.1 years of experience, which meets the 1 year(s) asked for.",
+        "Education meets the requirement."
+      ],
+      "evidence": [
+        {
+          "criterion": "skill: git",
+          "cv_snippet": "Wrote Python scripts on Linux with Git"
+        },
+        {
+          "criterion": "experience",
+          "cv_snippet": "Software Engineer Cloudly (Oct 2021 - Sep 2025)"
+        },
+        {
+          "criterion": "education",
+          "cv_snippet": "BSc in Computer Science"
+        }
+      ],
+      "matched_skills": [
+        "git"
+      ],
+      "missing_skills": [
+        "react",
+        "typescript",
+        "javascript"
+      ],
+      "sub_scores": {
+        "skills": 0.125,
+        "experience": 1.0,
+        "education": 1.0,
+        "text_similarity": 0.091
+      }
+    }
+  },
+  {
+    "application_id": "app_cv_11_cloud_software_engineer_job_03",
+    "candidate_label": "Candidate 11",
+    "job_title": "Data Analyst",
+    "source_cv": "cv_11_cloud_software_engineer.txt",
+    "result": {
+      "job_id": "job_03",
+      "score": 34.6,
+      "recommendation": "weak",
+      "reasons": [
+        "Matches 0 of 4 required skills.",
+        "Missing required skills: sql, excel, power bi, data analysis.",
+        "Also has nice-to-have skills: python.",
+        "Has 5.1 years of experience, which meets the 3 year(s) asked for.",
+        "Education meets the requirement."
+      ],
+      "evidence": [
+        {
+          "criterion": "skill: python",
+          "cv_snippet": "Wrote Python scripts on Linux with Git"
+        },
+        {
+          "criterion": "experience",
+          "cv_snippet": "Software Engineer Cloudly (Oct 2021 - Sep 2025)"
+        },
+        {
+          "criterion": "education",
+          "cv_snippet": "BSc in Computer Science"
+        }
+      ],
+      "matched_skills": [
+        "python"
+      ],
+      "missing_skills": [
+        "sql",
+        "excel",
+        "power bi",
+        "data analysis"
+      ],
+      "sub_scores": {
+        "skills": 0.083,
+        "experience": 1.0,
+        "education": 1.0,
+        "text_similarity": 0.0
+      }
+    }
+  },
+  {
+    "application_id": "app_cv_11_cloud_software_engineer_job_04",
+    "candidate_label": "Candidate 11",
+    "job_title": "Backend Engineer",
+    "source_cv": "cv_11_cloud_software_engineer.txt",
+    "result": {
+      "job_id": "job_04",
+      "score": 76.4,
+      "recommendation": "strong",
+      "reasons": [
+        "Matches 3 of 4 required skills.",
+        "Missing required skills: fastapi.",
+        "Also has nice-to-have skills: aws, ci/cd.",
+        "Has 5.1 years of experience, which meets the 3 year(s) asked for.",
+        "Education meets the requirement."
+      ],
+      "evidence": [
+        {
+          "criterion": "skill: python",
+          "cv_snippet": "Wrote Python scripts on Linux with Git"
+        },
+        {
+          "criterion": "skill: postgresql",
+          "cv_snippet": "Built Django services on PostgreSQL"
+        },
+        {
+          "criterion": "skill: docker",
+          "cv_snippet": "Ran Kubernetes and Docker on AWS with CI/CD pipelines"
+        },
+        {
+          "criterion": "skill: aws",
+          "cv_snippet": "Ran Kubernetes and Docker on AWS with CI/CD pipelines"
+        },
+        {
+          "criterion": "skill: ci/cd",
+          "cv_snippet": "Ran Kubernetes and Docker on AWS with CI/CD pipelines"
+        },
+        {
+          "criterion": "experience",
+          "cv_snippet": "Software Engineer Cloudly (Oct 2021 - Sep 2025)"
+        },
+        {
+          "criterion": "education",
+          "cv_snippet": "BSc in Computer Science"
+        }
+      ],
+      "matched_skills": [
+        "python",
+        "postgresql",
+        "docker",
+        "aws",
+        "ci/cd"
+      ],
+      "missing_skills": [
+        "fastapi"
+      ],
+      "sub_scores": {
+        "skills": 0.729,
+        "experience": 1.0,
+        "education": 1.0,
+        "text_similarity": 0.423
+      }
+    }
+  }
+]

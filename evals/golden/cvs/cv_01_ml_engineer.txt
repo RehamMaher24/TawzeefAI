@@ -1,0 +1,23 @@
+Sara Hassan
+sara.hassan@example.com | +20 100 123 4567 | linkedin.com/in/sarahassan
+
+SUMMARY
+Machine learning engineer focused on NLP and information retrieval.
+
+EXPERIENCE
+Machine Learning Engineer - DataWave
+Jan 2021 - Present
+- Built NLP pipelines with Python, PyTorch and Hugging Face
+- Deployed models with Docker and FastAPI on AWS
+
+Junior Data Scientist at Insight Labs
+Jun 2019 - Dec 2020
+- Feature engineering and machine learning models with scikit-learn and pandas
+
+EDUCATION
+BSc in Computer Science
+Cairo University
+2019
+
+SKILLS
+Python, SQL, Git, Docker

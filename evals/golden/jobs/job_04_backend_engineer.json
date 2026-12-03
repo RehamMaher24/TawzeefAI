@@ -1,0 +1,18 @@
+{
+  "job_id": "job_04",
+  "title": "Backend Engineer",
+  "description": "Design and build backend services and REST APIs for our recruitment platform. 3+ years of experience with Python and databases, and comfortable shipping containerized services.",
+  "required_skills": [
+    "python",
+    "fastapi",
+    "postgresql",
+    "docker"
+  ],
+  "nice_to_have_skills": [
+    "redis",
+    "aws",
+    "ci/cd"
+  ],
+  "min_years_experience": 3,
+  "min_education_level": "bachelor"
+}

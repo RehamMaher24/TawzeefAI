@@ -14,5 +14,17 @@ docker compose --env-file .env up --build -d
 
 4. Open the API documentation at `http://localhost:8001/api/v1/docs` and the employee policy chat at `http://localhost:8502`.
 
-Detailed architecture, contracts, validation, security, and deployment notes are retained in the adjacent project reference archive.
+## Team Members
 
+1. Reham Maher
+2. Samaa Hossam
+3. Loai Serag
+4. Mahetab Mohamed
+5. Bassant Fekry
+6. Fatma Wael
+
+## Team 2 evaluation
+
+Team 2 provides the golden CV/job dataset, parser and matcher evaluations, bias checks, and HR screening results UI. Run `python -m evals.eval_tools` and `python -m evals.bias_eval` from the project root.
+
+Detailed architecture, contracts, validation, security, and deployment notes are retained in the adjacent project reference archive.
