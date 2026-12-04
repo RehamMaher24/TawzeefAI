@@ -84,4 +84,4 @@ Measured against the hand-written answers in `evals/golden/`.
 | cv_07_frontend_developer.txt | weak | weak | 25.0 |
 | cv_09_fresh_graduate.txt | weak | weak | 24.3 |
 
-_Generated 2026-12-03 00:06._
+_Generated 2026-12-04 12:48._

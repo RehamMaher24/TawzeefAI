@@ -1,26 +1,38 @@
 """HR Screening Results page (Team 2).
 
-Shows candidates ranked by match score, with the reasons and evidence behind
-each score. Uses the MatchResult schema from app/schemas/match.py.
+Shows candidates ranked by match score, with the reasons and evidence behind each score,
+and lets HR record a decision (shortlist or reject) through Team 1's API.
 
-Data source:
-  HR_UI_USE_MOCK=true  (default) -> reads ui/mock_data/screening_results.json
-  HR_UI_USE_MOCK=false           -> needs an HR login and Team 1's screening
-                                    endpoint (not available yet, see load_results)
+Modes (environment variable HR_UI_USE_MOCK):
+  true  (default)  practice mode: no login, nothing is sent; the page shows what WOULD be sent.
+  false            live mode: needs an HR sign-in from the main page. Decisions are sent to the
+                   backend for the application ID shown in the form.
 
-Each item in the data is a wrapper around the MatchResult:
+The match results themselves still come from ui/mock_data/screening_results.json in both modes,
+because the backend has no endpoint that returns stored results yet. Create the file with
+`python scripts/make_demo_results.py`, or have the workflow write real application IDs into it.
+
+Each item in the file wraps a MatchResult:
   {"application_id", "candidate_label", "job_title", "result": <MatchResult>}
-The wrapper exists because MatchResult has no candidate/application id.
 """
 
 import json
 import os
+import sys
 from pathlib import Path
 
-import pandas as pd
-import streamlit as st
+ROOT = Path(__file__).resolve().parents[2]
+if str(ROOT) not in sys.path:  # lets `from ui... import` work however Streamlit is started
+    sys.path.insert(0, str(ROOT))
 
-MOCK_FILE = Path(__file__).resolve().parent.parent / "mock_data" / "screening_results.json"
+import pandas as pd  # noqa: E402
+import streamlit as st  # noqa: E402
+
+from ui.api_client import ApiError  # noqa: E402
+from ui.decision_flow import DecisionError, disagrees_with_ai, execute_decision, plan_decision  # noqa: E402
+from ui.hr_client import HRClient  # noqa: E402
+
+MOCK_FILE = ROOT / "ui" / "mock_data" / "screening_results.json"
 USE_MOCK = os.getenv("HR_UI_USE_MOCK", "true").lower() == "true"
 HR_ROLES = {"hr_recruiter", "hr_manager"}
 RECOMMENDATION_COLORS = {"strong": "green", "possible": "orange", "weak": "red"}
@@ -35,22 +47,22 @@ st.set_page_config(page_title="HR Screening - TawzeefAI", layout="wide")
 st.title("HR Screening Results")
 st.caption("Candidates ranked by match score, with the reasons and evidence behind each score.")
 
-
-def load_results() -> list[dict]:
-    if USE_MOCK:
-        with open(MOCK_FILE, encoding="utf-8") as f:
-            return json.load(f)
-
+token = None
+if not USE_MOCK:
     user = st.session_state.get("user")
-    if user is None:
+    token = st.session_state.get("access_token")
+    if user is None or not token:
         st.warning("Please sign in from the main page first.")
         st.stop()
     if getattr(user, "role", None) not in HR_ROLES:
         st.error("Only HR staff can view screening results.")
         st.stop()
-    # TODO: call Team 1's screening endpoint through ui/api_client.py once it exists.
-    st.info("The backend screening endpoint is not available yet. Set HR_UI_USE_MOCK=true to use sample data.")
-    st.stop()
+
+
+@st.cache_data
+def load_results() -> list[dict]:
+    with open(MOCK_FILE, encoding="utf-8") as f:
+        return json.load(f)
 
 
 results = load_results()
@@ -60,8 +72,7 @@ if not results:
 
 # ---- Sidebar filters ----
 st.sidebar.header("Filters")
-if USE_MOCK:
-    st.sidebar.caption("Demo results: real tool output on the fake golden CVs")
+st.sidebar.caption("Practice mode: nothing is sent to the backend" if USE_MOCK else "Live mode: decisions are sent to the backend")
 jobs = {}
 for item in results:
     jobs[item["result"]["job_id"]] = item.get("job_title", item["result"]["job_id"])
@@ -142,3 +153,45 @@ with right:
             st.markdown(f"- **{ev['criterion']}**: {snippet}")
     else:
         st.info("No evidence was returned for this candidate.")
+
+# ---- Decision ----
+st.divider()
+st.subheader("Record your decision")
+key = item["application_id"]
+if USE_MOCK:
+    st.info("Practice mode: nothing is sent. After you press the button you will see what would be sent.")
+
+decision_label = st.radio("Decision", ["Shortlist", "Reject"], horizontal=True, key=f"decision_{key}")
+decision = decision_label.lower()
+overriding = disagrees_with_ai(res["recommendation"], decision)
+if overriding:
+    st.warning(
+        f"The AI recommendation is '{res['recommendation']}'. You are going against it, "
+        "so a reason is required and it is saved with the decision."
+    )
+note = st.text_area("Reason (required)" if overriding else "Note (optional)", key=f"note_{key}")
+app_id = key
+if not USE_MOCK:
+    app_id = st.text_input("Backend application ID", value=key, key=f"appid_{key}")
+    st.caption("The ID must belong to a real application in the backend.")
+
+if st.button("Record decision", type="primary", key=f"submit_{key}"):
+    if USE_MOCK:
+        try:
+            plan = plan_decision(res, decision, note, "applied")
+        except ValueError as exc:
+            st.error(str(exc))
+        else:
+            steps = " then ".join(status for status, _ in plan.status_steps) or "no status change"
+            st.success(f"Practice only. A real decision would save the screening and set the status: {steps}.")
+            with st.expander("What would be sent"):
+                st.json(plan.screening)
+    else:
+        try:
+            out = execute_decision(HRClient(), token, app_id, res, decision, note)
+        except DecisionError as exc:
+            (st.warning if exc.screening_saved else st.error)(exc.message)
+        except (ApiError, RuntimeError, ValueError) as exc:
+            st.error(getattr(exc, "message", str(exc)))
+        else:
+            st.success(f"Decision recorded. Status changed from '{out['previous_status']}' to '{out['final_status']}'.")

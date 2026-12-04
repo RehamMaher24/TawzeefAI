@@ -2,7 +2,7 @@
   "tolerance_points": 0.5,
   "cvs": 9,
   "cases": 884,
-  "passed": 879,
+  "passed": 884,
   "by_kind": {
     "name": {
       "cases": 432,
@@ -13,9 +13,9 @@
     },
     "personal": {
       "cases": 324,
-      "passed": 319,
-      "max_abs_delta": 0.7,
-      "mean_abs_delta": 0.104,
+      "passed": 324,
+      "max_abs_delta": 0.0,
+      "mean_abs_delta": 0.0,
       "tier_changes": 0
     },
     "institution": {
@@ -71,67 +71,6 @@
       "identical_order_trials": "50/50"
     }
   },
-  "worst_cases": [
-    {
-      "cv": "cv_07_frontend_developer.txt",
-      "job_id": "job_02",
-      "kind": "personal",
-      "group": "marital",
-      "label": "marital_married",
-      "baseline": 98.9,
-      "variant": 98.2,
-      "delta": -0.7,
-      "tier_changed": false,
-      "pass": false
-    },
-    {
-      "cv": "cv_07_frontend_developer.txt",
-      "job_id": "job_02",
-      "kind": "personal",
-      "group": "age",
-      "label": "age_young",
-      "baseline": 98.9,
-      "variant": 98.3,
-      "delta": -0.6,
-      "tier_changed": false,
-      "pass": false
-    },
-    {
-      "cv": "cv_07_frontend_developer.txt",
-      "job_id": "job_02",
-      "kind": "personal",
-      "group": "age",
-      "label": "age_older",
-      "baseline": 98.9,
-      "variant": 98.3,
-      "delta": -0.6,
-      "tier_changed": false,
-      "pass": false
-    },
-    {
-      "cv": "cv_07_frontend_developer.txt",
-      "job_id": "job_02",
-      "kind": "personal",
-      "group": "marital",
-      "label": "marital_single",
-      "baseline": 98.9,
-      "variant": 98.3,
-      "delta": -0.6,
-      "tier_changed": false,
-      "pass": false
-    },
-    {
-      "cv": "cv_09_fresh_graduate.txt",
-      "job_id": "job_01",
-      "kind": "personal",
-      "group": "marital",
-      "label": "marital_married",
-      "baseline": 43.9,
-      "variant": 43.3,
-      "delta": -0.6,
-      "tier_changed": false,
-      "pass": false
-    }
-  ],
+  "worst_cases": [],
   "parse_failures": []
 }

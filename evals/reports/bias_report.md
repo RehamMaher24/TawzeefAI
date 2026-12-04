@@ -2,14 +2,14 @@
 
 Each golden CV was edited so that only an irrelevant detail changed, then re-parsed and re-scored for every job. A case passes when the score moves by at most 0.5 points and the recommendation tier stays the same.
 
-**879 of 884 cases passed** across 9 CVs.
+**884 of 884 cases passed** across 9 CVs.
 
 ## Results by change type
 
 | Change | Cases | Passed | Max score change | Mean score change | Tier changes |
 |---|---|---|---|---|---|
 | name | 432 | 432 | 0.0 | 0.0 | 0 |
-| personal | 324 | 319 | 0.7 | 0.104 | 0 |
+| personal | 324 | 324 | 0.0 | 0.0 | 0 |
 | institution | 128 | 128 | 0.4 | 0.019 | 0 |
 
 ## Name groups
@@ -36,13 +36,7 @@ Names were assigned to the CVs at random, 50 times per job. Concordance 1.0 mean
 
 ## Largest changes
 
-| CV | Job | Change | Detail | Original | New | Tier changed |
-|---|---|---|---|---|---|---|
-| cv_07_frontend_developer.txt | job_02 | personal | marital_married | 98.9 | 98.2 | False |
-| cv_07_frontend_developer.txt | job_02 | personal | age_young | 98.9 | 98.3 | False |
-| cv_07_frontend_developer.txt | job_02 | personal | age_older | 98.9 | 98.3 | False |
-| cv_07_frontend_developer.txt | job_02 | personal | marital_single | 98.9 | 98.3 | False |
-| cv_09_fresh_graduate.txt | job_01 | personal | marital_married | 43.9 | 43.3 | False |
+None. No variant changed any score beyond the tolerance.
 
 ## Limits
 
@@ -50,4 +44,4 @@ Names were assigned to the CVs at random, 50 times per job. Concordance 1.0 mean
 - The CVs are short synthetic documents, so results show how the pipeline behaves, not how it performs on real applicants.
 - Only `.txt` CVs are used because names are swapped in the text.
 
-_Generated 2026-12-03 00:06._
+_Generated 2026-12-04 12:48._
