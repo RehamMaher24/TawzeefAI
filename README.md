@@ -16,3 +16,40 @@ docker compose --env-file .env up --build -d
 
 Detailed architecture, contracts, validation, security, and deployment notes are retained in the adjacent project reference archive.
 
+## Recruitment demo
+
+The candidate portal and HR screening page are available from the Streamlit page navigation. Candidate accounts can be created from the candidate portal. The first HR manager is created from the API container:
+
+```powershell
+docker compose exec api python scripts/bootstrap_admin.py
+docker compose exec api python scripts/seed_demo.py --manager-email manager@example.com --approve-demo
+```
+
+The seed command imports explicitly labelled historical demo roles and the approved sample knowledge corpus. Do not treat these roles or policies as live employer data. Sign in as the manager on **HR Screening** to review applicants, explanations, evidence, pipeline metrics, and interview offers. Candidates can register, apply with a PDF or DOCX resume, check status, ask questions about a selected public job description, and respond to interview offers. **Employee policy chat** remains restricted to employees and HR roles.
+
+For local development, install the project and start the API and Streamlit app separately:
+
+```powershell
+python -m pip install -e ".[dev]"
+$env:DATABASE_URL = "postgresql+psycopg://tawzeefai_app:YOUR_PASSWORD@localhost:5432/tawzeefai"
+$env:JWT_SECRET = "YOUR_RANDOM_SECRET_WITH_AT_LEAST_32_CHARACTERS"
+uvicorn app.main:app --reload
+streamlit run ui/streamlit_app.py
+```
+
+`ANSWER_MODE=extractive` is the offline, source-grounded default. Set `ANSWER_MODE=llm`, `LLM_MODEL`, and `OPENAI_API_KEY` (or an OpenAI-compatible `LLM_API_KEY`/`LLM_BASE_URL`) to enable generated policy answers. `AGENT_WORKFLOWS_ENABLED=false` disables HR screening workflows; deterministic resume parsing and scoring need no provider key. PII masking is always applied to scoring text.
+
+Run the unit/API suite and matching bias checks with:
+
+```powershell
+pytest -m "not postgres and not integration" -q
+python scripts/evaluate_matching.py
+```
+
+The real RAG evaluation uses the configured multilingual embedding model and may need network access on first run:
+
+```powershell
+$env:RUN_RAG_INTEGRATION = "1"
+pytest tests/test_rag_integration.py -q
+```
+

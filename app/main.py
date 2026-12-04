@@ -47,9 +47,10 @@ def create_app() -> FastAPI:
         metrics,
         resumes,
         scheduling,
+        workflows,
     )
 
-    for module in (auth, jobs, applications, scheduling, audit, knowledge, chat, resumes, metrics):
+    for module in (auth, jobs, applications, scheduling, audit, knowledge, chat, resumes, workflows, metrics):
         application.include_router(module.router, prefix="/api/v1")
 
     @application.get("/health", tags=["Health"])

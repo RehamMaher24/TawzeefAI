@@ -1,0 +1,9 @@
+{
+  "job_id": "job_03",
+  "title": "Data Analyst",
+  "description": "Analyze business data, build reports and dashboards, identify trends, and communicate insights to support business decisions. Work with databases and data visualization tools.",
+  "required_skills": ["sql", "excel", "power bi", "data analysis"],
+  "nice_to_have_skills": ["python", "tableau", "statistics"],
+  "min_years_experience": 3,
+  "min_education_level": "bachelor"
+}

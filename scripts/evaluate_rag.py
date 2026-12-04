@@ -17,6 +17,7 @@ def evaluate(threshold=0.55, cache_dir=None):
 
     from app.core.database import Base
     from app.models import User
+    from app.rag.answers import grounded_answer
     from app.rag.embeddings import DEFAULT_MODEL, MultilingualE5Embeddings
     from app.rag.ingestion import ingest_document
     from app.rag.retrieval import KnowledgeRetriever
@@ -60,19 +61,29 @@ def evaluate(threshold=0.55, cache_dir=None):
             for question, expected, anchor in cases:
                 started = time.perf_counter()
                 result = retriever.retrieve_policy(question, db=db)
+                answer = grounded_answer(result, question, settings)
                 matching = [item for item in result.evidence if item.title == expected]
                 passed = bool(matching) and (anchor is None or any(anchor.casefold() in item.text.casefold() for item in matching))
                 results.append({"question": question, "expected_source": expected, "expected_anchor": anchor,
                     "passed": passed, "supported": result.supported, "sources": [item.title for item in result.evidence],
-                    "scores": [round(item.score, 4) for item in result.evidence], "latency_seconds": round(time.perf_counter()-started, 4)})
+                    "scores": [round(item.score, 4) for item in result.evidence], "answer": answer,
+                    "answer_grounded": bool(result.evidence) and any(token.casefold() in " ".join(item.text for item in result.evidence).casefold() for token in answer.split() if len(token) > 4),
+                    "latency_seconds": round(time.perf_counter()-started, 4)})
             for question in negatives:
                 result = retriever.retrieve_policy(question, db=db)
                 results.append({"question": question, "expected_source": None, "passed": not result.supported,
                     "supported": result.supported, "sources": [item.title for item in result.evidence],
                     "scores": [round(item.score, 4) for item in result.evidence]})
         engine.dispose()
+    relevant = [row for row in results if row.get("expected_source")]
+    recall = [1.0 if row["expected_source"] in row["sources"] else 0.0 for row in relevant]
+    reciprocal = [1 / (row["sources"].index(row["expected_source"]) + 1) if row["expected_source"] in row["sources"] else 0.0 for row in relevant]
+    grounded = [row["answer_grounded"] for row in relevant]
     return {"embedding_model": DEFAULT_MODEL, "threshold": threshold, "corpus": "16 unchanged Clef demo policy files",
             "evaluation_kind": "Expected-source and quoted-anchor retrieval smoke tests, not an independent HR answer-accuracy study.",
+            "metrics": {"recall_at_4": sum(recall) / len(recall) if recall else 0.0,
+                        "mrr": sum(reciprocal) / len(reciprocal) if reciprocal else 0.0,
+                        "answer_groundedness_proxy": sum(grounded) / len(grounded) if grounded else 0.0},
             "passed": sum(item["passed"] for item in results), "total": len(results), "cases": results}
 
 

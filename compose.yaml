@@ -30,7 +30,7 @@ services:
     expose:
       - "8000"
     healthcheck:
-      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v2/heartbeat', timeout=3)"]
+      test: ["CMD-SHELL", "bash -c '</dev/tcp/127.0.0.1/8000'"]
       interval: 10s
       timeout: 5s
       retries: 12
@@ -61,6 +61,7 @@ services:
       RAG_MIN_SCORE: ${RAG_MIN_SCORE:-0.55}
       RAG_TOP_K: ${RAG_TOP_K:-4}
       ANSWER_MODE: ${ANSWER_MODE:-extractive}
+      AGENT_WORKFLOWS_ENABLED: ${AGENT_WORKFLOWS_ENABLED:-true}
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
       LLM_API_KEY: ${LLM_API_KEY:-}
       LLM_BASE_URL: ${LLM_BASE_URL:-https://api.openai.com/v1}

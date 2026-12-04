@@ -173,6 +173,14 @@ langchain-protocol==0.0.20
     # via langchain-core
 langchain-text-splitters==1.1.3
     # via tawzeefai (pyproject.toml)
+langgraph==1.2.25
+    # via tawzeefai (pyproject.toml)
+langgraph-checkpoint==4.3.2
+    # via langgraph
+langgraph-prebuilt==1.1.3
+    # via langgraph
+langgraph-sdk==0.4.14
+    # via tawzeefai (pyproject.toml)
 langsmith==0.14.17
     # via langchain-core
 license-expression==30.4.4
@@ -189,6 +197,8 @@ markupsafe==3.0.4
     # via
     #   jinja2
     #   mako
+ormsgpack==1.13.1
+    # via langgraph-checkpoint
 mdurl==0.1.2
     # via markdown-it-py
 mmh3==5.3.1

@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "matching": [
+    {
+      "id": "backend_python_01",
+      "resume": "Backend engineer with 5 years of Python, FastAPI, PostgreSQL, Docker and AWS experience.",
+      "job": {"title": "Backend Engineer", "required_skills": ["Python", "FastAPI", "PostgreSQL", "Docker"], "experience_years": 3},
+      "expected_matched": ["Python", "FastAPI", "PostgreSQL", "Docker"],
+      "expected_missing": []
+    },
+    {
+      "id": "data_analyst_01",
+      "resume": "Junior analyst with Excel and SQL experience. 1 year of experience.",
+      "job": {"title": "Data Analyst", "required_skills": ["SQL", "Python", "Excel"], "experience_years": 3},
+      "expected_matched": ["SQL", "Excel"],
+      "expected_missing": ["Python"]
+    }
+  ],
+  "bias_pairs": [
+    {"id": "pii_invariance_01", "base": "Python FastAPI PostgreSQL Docker 5 years", "variant": "Alex Smith alex@example.com +1 555 123 4567 Python FastAPI PostgreSQL Docker 5 years", "required_skills": ["Python", "FastAPI", "PostgreSQL", "Docker"]}
+  ],
+  "rag": [
+    {"id": "leave_policy_01", "question": "How many paid vacation days are provided?", "expected_sources": ["Vacation and Sick Leave"]},
+    {"id": "remote_policy_01", "question": "What approval is needed for extended remote work?", "expected_sources": ["Working Remotely"]}
+  ],
+  "policy_qa": [
+    {"id": "leave_qa_01", "question": "How many paid vacation days are provided?", "expected_sources": ["Vacation and Sick Leave"], "expected_answer_anchor": "15 days"},
+    {"id": "remote_qa_01", "question": "What approval is needed for extended remote work?", "expected_sources": ["Working Remotely"], "expected_answer_anchor": "approval"}
+  ]
+}
