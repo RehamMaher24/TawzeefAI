@@ -14,7 +14,7 @@ from urllib.parse import urlsplit, urlunsplit
 import httpx
 
 DEFAULT_API_BASE_URL = "http://localhost:8000"
-ALLOWED_ROLES = frozenset({"employee", "hr_recruiter", "hr_manager"})
+ALLOWED_ROLES = frozenset({"candidate", "employee", "hr_recruiter", "hr_manager", "admin"})
 
 
 class ApiError(RuntimeError):
@@ -172,7 +172,7 @@ class ApiClient:
         payload = self._request("GET", "/api/v1/auth/me", token=token)
         role = payload.get("role")
         if role not in ALLOWED_ROLES:
-            raise ApiError("This interface is available only to employees and authorized HR staff.", status_code=403)
+            raise ApiError("This account role is not supported by the application.", status_code=403)
         user_id = payload.get("id")
         email = payload.get("email")
         if not isinstance(user_id, str) or not isinstance(email, str):

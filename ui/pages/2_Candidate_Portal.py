@@ -4,33 +4,67 @@ import streamlit as st
 
 from ui.api_client import ApiClient, ApiError
 from ui.recruitment_client import RecruitmentClient
+from ui.session import current_user, render_sidebar, set_authenticated_session
+
+
+def _candidate_login(client: ApiClient, email: str, password: str) -> None:
+    token, token_type = client.login(email, password)
+    user = client.current_user(token)
+    if user.role != "candidate":
+        st.error("Only candidate accounts can use the Candidate Portal.")
+        return
+    set_authenticated_session(token, token_type, user)
+    st.rerun()
+
+
+def _render_auth() -> None:
+    st.subheader("Sign in or create a candidate account")
+    login_tab, signup_tab = st.tabs(["Sign In", "Sign Up"])
+    with login_tab:
+        with st.form("candidate_login", clear_on_submit=False):
+            email = st.text_input("Email", key="candidate_login_email", autocomplete="email")
+            password = st.text_input("Password", type="password", key="candidate_login_password", autocomplete="current-password")
+            submit = st.form_submit_button("Sign in", type="primary")
+        if submit:
+            try:
+                _candidate_login(ApiClient(), email, password)
+            except (ApiError, RuntimeError, ValueError) as exc:
+                st.error(str(exc))
+    with signup_tab:
+        with st.form("candidate_signup", clear_on_submit=False):
+            email = st.text_input("Email", key="candidate_signup_email", autocomplete="email")
+            password = st.text_input("Password", key="candidate_signup_password", type="password", autocomplete="new-password")
+            confirm = st.text_input("Confirm password", type="password", key="candidate_signup_confirm", autocomplete="new-password")
+            submit = st.form_submit_button("Create candidate account", type="primary")
+        if submit:
+            if not email.strip() or not password or not confirm:
+                st.error("Enter your email and both password fields.")
+            elif password != confirm:
+                st.error("Passwords do not match.")
+            elif len(password) < 10:
+                st.error("Password must contain at least 10 characters.")
+            else:
+                try:
+                    client = ApiClient()
+                    client.register(email, password)
+                    _candidate_login(client, email, password)
+                except (ApiError, RuntimeError, ValueError) as exc:
+                    st.error(str(exc))
 
 
 def main() -> None:
     st.set_page_config(page_title="Candidate Portal", layout="wide")
     st.title("Candidate portal")
     st.caption("Apply for an open role, track your application, and respond to interview offers.")
-    if "candidate_token" not in st.session_state:
-        with st.form("candidate_login"):
-            email = st.text_input("Email")
-            password = st.text_input("Password", type="password")
-            register = st.checkbox("Create a candidate account")
-            submit = st.form_submit_button("Continue", type="primary")
-        if submit:
-            try:
-                client = ApiClient()
-                if register:
-                    client.register(email, password)
-                token, _ = client.login(email, password)
-                st.session_state.candidate_token = token
-                st.rerun()
-            except (ApiError, RuntimeError, ValueError) as exc:
-                st.error(str(exc))
+    user = current_user()
+    if user is None:
+        _render_auth()
         return
-    api = RecruitmentClient(st.session_state.candidate_token)
-    if st.button("Sign out"):
-        st.session_state.pop("candidate_token", None)
-        st.rerun()
+    render_sidebar(user)
+    if user.role != "candidate":
+        st.error("Access denied. Only candidate accounts can use the Candidate Portal.")
+        return
+    api = RecruitmentClient(st.session_state["access_token"])
     try:
         jobs = api.get("/jobs?open_only=true")
         applications = api.get("/applications")

@@ -29,15 +29,24 @@ def test_login_uses_oauth2_username_form_and_me_allows_employee():
     assert user.role == "employee"
 
 
-def test_candidate_is_denied_from_employee_ui():
+def test_candidate_role_is_accepted_for_candidate_portal_session():
     client = make_client(
         lambda request: httpx.Response(
             200,
             json={"id": "u1", "email": "candidate@example.com", "role": "candidate"},
         )
     )
-    with pytest.raises(ApiError, match="available only"):
-        client.current_user("token")
+    assert client.current_user("token").role == "candidate"
+
+
+def test_admin_role_is_recognized_as_hr():
+    client = make_client(
+        lambda request: httpx.Response(
+            200,
+            json={"id": "u2", "email": "admin@example.com", "role": "admin"},
+        )
+    )
+    assert client.current_user("token").role == "admin"
 
 
 def test_chat_parses_contract_and_source_fields():

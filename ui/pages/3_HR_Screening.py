@@ -2,34 +2,28 @@
 
 import streamlit as st
 
-from ui.api_client import ApiClient, ApiError
 from ui.recruitment_client import RecruitmentClient
+from ui.session import HR_ROLES, current_user, render_sidebar, render_sign_in
 
 
 def main() -> None:
     st.set_page_config(page_title="HR Screening", layout="wide")
     st.title("HR screening")
     st.caption("Evidence-backed decision support. Scores are advisory; HR owns each decision.")
-    if "hr_token" not in st.session_state:
-        with st.form("hr_login"):
-            email, password = st.text_input("HR email"), st.text_input("Password", type="password")
-            submitted = st.form_submit_button("Sign in", type="primary")
-        if submitted:
-            try:
-                api = ApiClient()
-                token, _ = api.login(email, password)
-                user = api.current_user(token)
-                if user.role not in {"hr_recruiter", "hr_manager"}:
-                    raise ApiError("HR access is required.")
-                st.session_state.hr_token = token
-                st.rerun()
-            except (ApiError, RuntimeError, ValueError) as exc:
-                st.error(str(exc))
+    user = current_user()
+    if user is None:
+        render_sign_in(
+            title="HR screening sign in",
+            description="Sign in with an HR recruiter or manager account.",
+            allowed_roles=HR_ROLES,
+            form_key="hr_login",
+        )
         return
-    api = RecruitmentClient(st.session_state.hr_token)
-    if st.button("Sign out"):
-        st.session_state.pop("hr_token", None)
-        st.rerun()
+    render_sidebar(user)
+    if user.role not in HR_ROLES:
+        st.error("Access denied. HR Screening is available to HR recruiters and managers only.")
+        return
+    api = RecruitmentClient(st.session_state["access_token"])
     try:
         jobs = api.get("/jobs")
         job = st.selectbox("Role", jobs, format_func=lambda item: item["title"], index=None)

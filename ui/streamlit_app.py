@@ -5,8 +5,7 @@ from __future__ import annotations
 import streamlit as st
 
 from ui.api_client import ApiClient, ApiError, AuthenticatedUser, ChatReply, Source
-
-_SESSION_KEYS = ("access_token", "token_type", "user", "messages")
+from ui.session import POLICY_ROLES, clear_session, current_user, render_sidebar, render_sign_in
 
 
 def _client() -> ApiClient:
@@ -14,82 +13,16 @@ def _client() -> ApiClient:
 
 
 def _clear_session() -> None:
-    for key in _SESSION_KEYS:
-        st.session_state.pop(key, None)
+    clear_session()
 
-
-def _render_register() -> None:
-    st.caption("Create a candidate account.")
-    with st.form("register_form", clear_on_submit=False):
-        email = st.text_input("Work email", key="register_email", autocomplete="email")
-        password = st.text_input(
-            "Password",
-            type="password",
-            key="register_password",
-            autocomplete="new-password",
-        )
-        confirm = st.text_input(
-            "Confirm password",
-            type="password",
-            key="register_confirm",
-            autocomplete="new-password",
-        )
-        submitted = st.form_submit_button("Create account", type="primary", use_container_width=True)
-    if not submitted:
-        return
-    if not email.strip() or not password or not confirm:
-        st.error("Enter your email and both password fields.")
-        return
-    if password != confirm:
-        st.error("Passwords do not match.")
-        return
-    if len(password) < 10:
-        st.error("Password must be at least 10 characters.")
-        return
-    try:
-        user = _client().register(email, password)
-    except (ApiError, RuntimeError, ValueError) as exc:
-        st.error(str(exc))
-        return
-    st.success(f"Account created for {user.email}. You can now sign in.")
 
 def _render_login() -> None:
-    st.title("TawzeefAI policy chat")
-    st.caption("Sign in with an employee or authorized HR account to ask about company policy.")
-    login_tab, register_tab = st.tabs(["Log In", "Sign Up"])
-    with login_tab:
-        with st.form("login_form", clear_on_submit=False):
-            email = st.text_input("Work email", autocomplete="email")
-            password = st.text_input("Password", type="password", autocomplete="current-password")
-            submitted = st.form_submit_button("Sign in", type="primary", use_container_width=True)
-        if submitted:
-            if not email.strip() or not password:
-                st.error("Enter your work email and password.")
-                return
-            try:
-                token, token_type = _client().login(email, password)
-                user = _client().current_user(token)
-            except (ApiError, RuntimeError, ValueError) as exc:
-                st.error(str(exc))
-                return
-            st.session_state.access_token = token
-            st.session_state.token_type = token_type
-            st.session_state.user = user
-            st.session_state.messages = []
-            st.rerun()
-    with register_tab:
-        _render_register()
-
-
-def _render_header(user: AuthenticatedUser) -> None:
-    left, right = st.columns([5, 1])
-    with left:
-        st.title("Employee policy chat")
-        st.caption(f"Signed in as {user.email} · {user.role.replace('_', ' ').title()}")
-    with right:
-        if st.button("Log out", use_container_width=True):
-            _clear_session()
-            st.rerun()
+    render_sign_in(
+        title="TawzeefAI policy chat",
+        description="Sign in with an employee or authorized HR account to ask about company policy.",
+        allowed_roles=POLICY_ROLES,
+        form_key="policy_login",
+    )
 
 
 def _render_source(source: Source, index: int) -> None:
@@ -138,7 +71,8 @@ def _render_history() -> None:
 
 
 def _render_chat(user: AuthenticatedUser) -> None:
-    _render_header(user)
+    st.title("Employee policy chat")
+    st.caption(f"Signed in as {user.email} · {user.role.replace('_', ' ').title()}")
     st.write("Ask about leave, benefits, working hours, or another policy covered by the approved documents.")
     _render_history()
     question = st.chat_input("Ask an HR policy question")
@@ -171,10 +105,16 @@ def main() -> None:
         """,
         unsafe_allow_html=True,
     )
-    if "access_token" not in st.session_state or "user" not in st.session_state:
+    user = current_user()
+    if user is None:
         _render_login()
         return
-    _render_chat(st.session_state.user)
+    render_sidebar(user)
+    if user.role not in POLICY_ROLES:
+        st.title("Employee policy chat")
+        st.error("Access denied. Candidate accounts can use the Candidate Portal only.")
+        return
+    _render_chat(user)
 
 
 if __name__ == "__main__":
