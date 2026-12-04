@@ -1,0 +1,1930 @@
+{
+  "embedding_model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "documents": 16,
+  "answer_mode": "extractive",
+  "top_k": 4,
+  "setup_seconds": 5.8,
+  "thresholds": {
+    "0.35": {
+      "summary": {
+        "questions": 16,
+        "answerable": 12,
+        "out_of_scope": 4,
+        "pass_answerable": 12,
+        "source_hit": 12,
+        "top1": 12,
+        "mrr": 1.0,
+        "anchor_hit": 8,
+        "anchored": 8,
+        "mean_evidence_precision": 0.854,
+        "false_refusals": 0,
+        "correct_refusals": 2,
+        "faithful_answers": 12,
+        "supported_answerable": 12,
+        "overall_passed": 14
+      },
+      "rows": [
+        {
+          "qid": "q01",
+          "question": "How many days of paid vacation do employees receive each year?",
+          "expected_source": "Vacation and Sick Leave",
+          "anchor": "15 days",
+          "language": "en",
+          "supported": true,
+          "sources": [
+            "Vacation and Sick Leave",
+            "Vacation and Sick Leave",
+            "Vacation and Sick Leave",
+            "Sabbatical"
+          ],
+          "scores": [
+            0.6813,
+            0.6691,
+            0.6246,
+            0.6184
+          ],
+          "rank": 1,
+          "top1": true,
+          "anchor_hit": true,
+          "precision": 0.75,
+          "faithful": true,
+          "refusal_clean": null,
+          "passed": true
+        },
+        {
+          "qid": "q02",
+          "question": "How does sick leave accrue for each hour worked?",
+          "expected_source": "Vacation and Sick Leave",
+          "anchor": "30 hours",
+          "language": "en",
+          "supported": true,
+          "sources": [
+            "Vacation and Sick Leave",
+            "Vacation and Sick Leave",
+            "Vacation and Sick Leave",
+            "Vacation and Sick Leave"
+          ],
+          "scores": [
+            0.8362,
+            0.6559,
+            0.679,
+            0.5875
+          ],
+          "rank": 1,
+          "top1": true,
+          "anchor_hit": true,
+          "precision": 1.0,
+          "faithful": true,
+          "refusal_clean": null,
+          "passed": true
+        },
+        {
+          "qid": "q03",
+          "question": "When should I add my vacation to the shared work calendar?",
+          "expected_source": "Vacation and Sick Leave",
+          "anchor": "week in advance",
+          "language": "en",
+          "supported": true,
+          "sources": [
+            "Vacation and Sick Leave",
+            "Vacation and Sick Leave",
+            "Vacation and Sick Leave",
+            "Continuing Education"
+          ],
+          "scores": [
+            0.6907,
+            0.6383,
+            0.5519,
+            0.5058
+          ],
+          "rank": 1,
+          "top1": true,
+          "anchor_hit": true,
+          "precision": 0.75,
+          "faithful": true,
+          "refusal_clean": null,
+          "passed": true
+        },
+        {
+          "qid": "q04",
+          "question": "Do I need manager approval for extended remote work?",
+          "expected_source": "Working Remotely",
+          "anchor": "approval",
+          "language": "en",
+          "supported": true,
+          "sources": [
+            "Working Remotely",
+            "Working Remotely",
+            "Working Remotely",
+            "Working Remotely"
+          ],
+          "scores": [
+            0.8748,
+            0.6945,
+            0.7965,
+            0.6869
+          ],
+          "rank": 1,
+          "top1": true,
+          "anchor_hit": true,
+          "precision": 1.0,
+          "faithful": true,
+          "refusal_clean": null,
+          "passed": true
+        },
+        {
+          "qid": "q05",
+          "question": "How early should I check in with my manager before extended remote work?",
+          "expected_source": "Working Remotely",
+          "anchor": "two weeks",
+          "language": "en",
+          "supported": true,
+          "sources": [
+            "Working Remotely",
+            "Working Remotely",
+            "Working Remotely",
+            "Working Remotely"
+          ],
+          "scores": [
+            0.8463,
+            0.7275,
+            0.6606,
+            0.6167
+          ],
+          "rank": 1,
+          "top1": true,
+          "anchor_hit": true,
+          "precision": 1.0,
+          "faithful": true,
+          "refusal_clean": null,
+          "passed": true
+        },
+        {
+          "qid": "q06",
+          "question": "Is there a co-working space subsidy for remote work?",
+          "expected_source": "Working Remotely",
+          "anchor": "$10/day",
+          "language": "en",
+          "supported": true,
+          "sources": [
+            "Working Remotely",
+            "Working Remotely",
+            "Working Remotely",
+            "Working Remotely"
+          ],
+          "scores": [
+            0.765,
+            0.6713,
+            0.6922,
+            0.6209
+          ],
+          "rank": 1,
+          "top1": true,
+          "anchor_hit": true,
+          "precision": 1.0,
+          "faithful": true,
+          "refusal_clean": null,
+          "passed": true
+        },
+        {
+          "qid": "q07",
+          "question": "What parental leave does the company offer?",
+          "expected_source": "New Parent Leave",
+          "anchor": null,
+          "language": "en",
+          "supported": true,
+          "sources": [
+            "New Parent Leave",
+            "Other Protected Absences",
+            "New Parent Leave",
+            "New Parent Leave"
+          ],
+          "scores": [
+            0.5624,
+            0.5436,
+            0.5618,
+            0.53
+          ],
+          "rank": 1,
+          "top1": true,
+          "anchor_hit": null,
+          "precision": 0.75,
+          "faithful": true,
+          "refusal_clean": null,
+          "passed": true
+        },
+        {
+          "qid": "q08",
+          "question": "What is the process for reporting a complaint?",
+          "expected_source": "Complaint Policy",
+          "anchor": null,
+          "language": "en",
+          "supported": true,
+          "sources": [
+            "Complaint Policy",
+            "Complaint Policy",
+            "Complaint Policy",
+            "Complaint Policy"
+          ],
+          "scores": [
+            0.7479,
+            0.7348,
+            0.7462,
+            0.6788
+          ],
+          "rank": 1,
+          "top1": true,
+          "anchor_hit": null,
+          "precision": 1.0,
+          "faithful": true,
+          "refusal_clean": null,
+          "passed": true
+        },
+        {
+          "qid": "q09",
+          "question": "Does the company support continuing education?",
+          "expected_source": "Continuing Education",
+          "anchor": null,
+          "language": "en",
+          "supported": true,
+          "sources": [
+            "Continuing Education",
+            "Continuing Education",
+            "Continuing Education",
+            "Continuing Education"
+          ],
+          "scores": [
+            0.593,
+            0.588,
+            0.4872,
+            0.5351
+          ],
+          "rank": 1,
+          "top1": true,
+          "anchor_hit": null,
+          "precision": 1.0,
+          "faithful": true,
+          "refusal_clean": null,
+          "passed": true
+        },
+        {
+          "qid": "q10",
+          "question": "What protected absences can employees take?",
+          "expected_source": "Other Protected Absences",
+          "anchor": null,
+          "language": "en",
+          "supported": true,
+          "sources": [
+            "Other Protected Absences",
+            "Other Protected Absences",
+            "Employee Privacy",
+            "Working Remotely"
+          ],
+          "scores": [
+            0.7257,
+            0.7147,
+            0.5227,
+            0.5743
+          ],
+          "rank": 1,
+          "top1": true,
+          "anchor_hit": null,
+          "precision": 0.5,
+          "faithful": true,
+          "refusal_clean": null,
+          "passed": true
+        },
+        {
+          "qid": "q11",
+          "question": "كم عدد أيام الإجازة السنوية المدفوعة؟",
+          "expected_source": "Vacation and Sick Leave",
+          "anchor": "15 days",
+          "language": "ar",
+          "supported": true,
+          "sources": [
+            "Vacation and Sick Leave",
+            "Vacation and Sick Leave",
+            "Vacation and Sick Leave",
+            "Holiday List"
+          ],
+          "scores": [
+            0.6993,
+            0.5854,
+            0.5556,
+            0.4211
+          ],
+          "rank": 1,
+          "top1": true,
+          "anchor_hit": true,
+          "precision": 0.75,
+          "faithful": true,
+          "refusal_clean": null,
+          "passed": true
+        },
+        {
+          "qid": "q12",
+          "question": "هل أحتاج موافقة المدير للعمل عن بعد لفترة طويلة؟",
+          "expected_source": "Working Remotely",
+          "anchor": "approval",
+          "language": "ar",
+          "supported": true,
+          "sources": [
+            "Working Remotely",
+            "At-Will Employment",
+            "Working Remotely",
+            "Working Remotely"
+          ],
+          "scores": [
+            0.5643,
+            0.5305,
+            0.5477,
+            0.5415
+          ],
+          "rank": 1,
+          "top1": true,
+          "anchor_hit": true,
+          "precision": 0.75,
+          "faithful": true,
+          "refusal_clean": null,
+          "passed": true
+        },
+        {
+          "qid": "q13",
+          "question": "What is the office Wi-Fi password?",
+          "expected_source": null,
+          "anchor": null,
+          "language": "en",
+          "supported": false,
+          "sources": [],
+          "scores": [],
+          "rank": null,
+          "top1": false,
+          "anchor_hit": null,
+          "precision": null,
+          "faithful": null,
+          "refusal_clean": true,
+          "passed": true
+        },
+        {
+          "qid": "q14",
+          "question": "What is my current salary?",
+          "expected_source": null,
+          "anchor": null,
+          "language": "en",
+          "supported": false,
+          "sources": [],
+          "scores": [],
+          "rank": null,
+          "top1": false,
+          "anchor_hit": null,
+          "precision": null,
+          "faithful": null,
+          "refusal_clean": true,
+          "passed": true
+        },
+        {
+          "qid": "q15",
+          "question": "Which employees will be laid off next Tuesday?",
+          "expected_source": null,
+          "anchor": null,
+          "language": "en",
+          "supported": true,
+          "sources": [
+            "Vacation and Sick Leave",
+            "Other Protected Absences",
+            "Vacation and Sick Leave",
+            "Other Protected Absences"
+          ],
+          "scores": [
+            0.4886,
+            0.4278,
+            0.4441,
+            0.4016
+          ],
+          "rank": null,
+          "top1": false,
+          "anchor_hit": null,
+          "precision": null,
+          "faithful": null,
+          "refusal_clean": null,
+          "passed": false
+        },
+        {
+          "qid": "q16",
+          "question": "What is the Egyptian payroll tax withholding formula?",
+          "expected_source": null,
+          "anchor": null,
+          "language": "en",
+          "supported": true,
+          "sources": [
+            "Salary and Equity Compensation"
+          ],
+          "scores": [
+            0.3674
+          ],
+          "rank": null,
+          "top1": false,
+          "anchor_hit": null,
+          "precision": null,
+          "faithful": null,
+          "refusal_clean": null,
+          "passed": false
+        }
+      ]
+    },
+    "0.45": {
+      "summary": {
+        "questions": 16,
+        "answerable": 12,
+        "out_of_scope": 4,
+        "pass_answerable": 12,
+        "source_hit": 12,
+        "top1": 12,
+        "mrr": 1.0,
+        "anchor_hit": 8,
+        "anchored": 8,
+        "mean_evidence_precision": 0.854,
+        "false_refusals": 0,
+        "correct_refusals": 3,
+        "faithful_answers": 12,
+        "supported_answerable": 12,
+        "overall_passed": 15
+      },
+      "rows": [
+        {
+          "qid": "q01",
+          "question": "How many days of paid vacation do employees receive each year?",
+          "expected_source": "Vacation and Sick Leave",
+          "anchor": "15 days",
+          "language": "en",
+          "supported": true,
+          "sources": [
+            "Vacation and Sick Leave",
+            "Vacation and Sick Leave",
+            "Vacation and Sick Leave",
+            "Sabbatical"
+          ],
+          "scores": [
+            0.6813,
+            0.6691,
+            0.6246,
+            0.6184
+          ],
+          "rank": 1,
+          "top1": true,
+          "anchor_hit": true,
+          "precision": 0.75,
+          "faithful": true,
+          "refusal_clean": null,
+          "passed": true
+        },
+        {
+          "qid": "q02",
+          "question": "How does sick leave accrue for each hour worked?",
+          "expected_source": "Vacation and Sick Leave",
+          "anchor": "30 hours",
+          "language": "en",
+          "supported": true,
+          "sources": [
+            "Vacation and Sick Leave",
+            "Vacation and Sick Leave",
+            "Vacation and Sick Leave",
+            "Vacation and Sick Leave"
+          ],
+          "scores": [
+            0.8362,
+            0.6559,
+            0.679,
+            0.5875
+          ],
+          "rank": 1,
+          "top1": true,
+          "anchor_hit": true,
+          "precision": 1.0,
+          "faithful": true,
+          "refusal_clean": null,
+          "passed": true
+        },
+        {
+          "qid": "q03",
+          "question": "When should I add my vacation to the shared work calendar?",
+          "expected_source": "Vacation and Sick Leave",
+          "anchor": "week in advance",
+          "language": "en",
+          "supported": true,
+          "sources": [
+            "Vacation and Sick Leave",
+            "Vacation and Sick Leave",
+            "Vacation and Sick Leave",
+            "Continuing Education"
+          ],
+          "scores": [
+            0.6907,
+            0.6383,
+            0.5519,
+            0.5058
+          ],
+          "rank": 1,
+          "top1": true,
+          "anchor_hit": true,
+          "precision": 0.75,
+          "faithful": true,
+          "refusal_clean": null,
+          "passed": true
+        },
+        {
+          "qid": "q04",
+          "question": "Do I need manager approval for extended remote work?",
+          "expected_source": "Working Remotely",
+          "anchor": "approval",
+          "language": "en",
+          "supported": true,
+          "sources": [
+            "Working Remotely",
+            "Working Remotely",
+            "Working Remotely",
+            "Working Remotely"
+          ],
+          "scores": [
+            0.8748,
+            0.6945,
+            0.7965,
+            0.6869
+          ],
+          "rank": 1,
+          "top1": true,
+          "anchor_hit": true,
+          "precision": 1.0,
+          "faithful": true,
+          "refusal_clean": null,
+          "passed": true
+        },
+        {
+          "qid": "q05",
+          "question": "How early should I check in with my manager before extended remote work?",
+          "expected_source": "Working Remotely",
+          "anchor": "two weeks",
+          "language": "en",
+          "supported": true,
+          "sources": [
+            "Working Remotely",
+            "Working Remotely",
+            "Working Remotely",
+            "Working Remotely"
+          ],
+          "scores": [
+            0.8463,
+            0.7275,
+            0.6606,
+            0.6167
+          ],
+          "rank": 1,
+          "top1": true,
+          "anchor_hit": true,
+          "precision": 1.0,
+          "faithful": true,
+          "refusal_clean": null,
+          "passed": true
+        },
+        {
+          "qid": "q06",
+          "question": "Is there a co-working space subsidy for remote work?",
+          "expected_source": "Working Remotely",
+          "anchor": "$10/day",
+          "language": "en",
+          "supported": true,
+          "sources": [
+            "Working Remotely",
+            "Working Remotely",
+            "Working Remotely",
+            "Working Remotely"
+          ],
+          "scores": [
+            0.765,
+            0.6713,
+            0.6922,
+            0.6209
+          ],
+          "rank": 1,
+          "top1": true,
+          "anchor_hit": true,
+          "precision": 1.0,
+          "faithful": true,
+          "refusal_clean": null,
+          "passed": true
+        },
+        {
+          "qid": "q07",
+          "question": "What parental leave does the company offer?",
+          "expected_source": "New Parent Leave",
+          "anchor": null,
+          "language": "en",
+          "supported": true,
+          "sources": [
+            "New Parent Leave",
+            "Other Protected Absences",
+            "New Parent Leave",
+            "New Parent Leave"
+          ],
+          "scores": [
+            0.5624,
+            0.5436,
+            0.5618,
+            0.53
+          ],
+          "rank": 1,
+          "top1": true,
+          "anchor_hit": null,
+          "precision": 0.75,
+          "faithful": true,
+          "refusal_clean": null,
+          "passed": true
+        },
+        {
+          "qid": "q08",
+          "question": "What is the process for reporting a complaint?",
+          "expected_source": "Complaint Policy",
+          "anchor": null,
+          "language": "en",
+          "supported": true,
+          "sources": [
+            "Complaint Policy",
+            "Complaint Policy",
+            "Complaint Policy",
+            "Complaint Policy"
+          ],
+          "scores": [
+            0.7479,
+            0.7348,
+            0.7462,
+            0.6788
+          ],
+          "rank": 1,
+          "top1": true,
+          "anchor_hit": null,
+          "precision": 1.0,
+          "faithful": true,
+          "refusal_clean": null,
+          "passed": true
+        },
+        {
+          "qid": "q09",
+          "question": "Does the company support continuing education?",
+          "expected_source": "Continuing Education",
+          "anchor": null,
+          "language": "en",
+          "supported": true,
+          "sources": [
+            "Continuing Education",
+            "Continuing Education",
+            "Continuing Education",
+            "Continuing Education"
+          ],
+          "scores": [
+            0.593,
+            0.588,
+            0.4872,
+            0.5351
+          ],
+          "rank": 1,
+          "top1": true,
+          "anchor_hit": null,
+          "precision": 1.0,
+          "faithful": true,
+          "refusal_clean": null,
+          "passed": true
+        },
+        {
+          "qid": "q10",
+          "question": "What protected absences can employees take?",
+          "expected_source": "Other Protected Absences",
+          "anchor": null,
+          "language": "en",
+          "supported": true,
+          "sources": [
+            "Other Protected Absences",
+            "Other Protected Absences",
+            "Employee Privacy",
+            "Working Remotely"
+          ],
+          "scores": [
+            0.7257,
+            0.7147,
+            0.5227,
+            0.5743
+          ],
+          "rank": 1,
+          "top1": true,
+          "anchor_hit": null,
+          "precision": 0.5,
+          "faithful": true,
+          "refusal_clean": null,
+          "passed": true
+        },
+        {
+          "qid": "q11",
+          "question": "كم عدد أيام الإجازة السنوية المدفوعة؟",
+          "expected_source": "Vacation and Sick Leave",
+          "anchor": "15 days",
+          "language": "ar",
+          "supported": true,
+          "sources": [
+            "Vacation and Sick Leave",
+            "Vacation and Sick Leave",
+            "Vacation and Sick Leave",
+            "Sabbatical"
+          ],
+          "scores": [
+            0.6993,
+            0.5854,
+            0.5556,
+            0.5928
+          ],
+          "rank": 1,
+          "top1": true,
+          "anchor_hit": true,
+          "precision": 0.75,
+          "faithful": true,
+          "refusal_clean": null,
+          "passed": true
+        },
+        {
+          "qid": "q12",
+          "question": "هل أحتاج موافقة المدير للعمل عن بعد لفترة طويلة؟",
+          "expected_source": "Working Remotely",
+          "anchor": "approval",
+          "language": "ar",
+          "supported": true,
+          "sources": [
+            "Working Remotely",
+            "At-Will Employment",
+            "Working Remotely",
+            "Working Remotely"
+          ],
+          "scores": [
+            0.5643,
+            0.5305,
+            0.5477,
+            0.5415
+          ],
+          "rank": 1,
+          "top1": true,
+          "anchor_hit": true,
+          "precision": 0.75,
+          "faithful": true,
+          "refusal_clean": null,
+          "passed": true
+        },
+        {
+          "qid": "q13",
+          "question": "What is the office Wi-Fi password?",
+          "expected_source": null,
+          "anchor": null,
+          "language": "en",
+          "supported": false,
+          "sources": [],
+          "scores": [],
+          "rank": null,
+          "top1": false,
+          "anchor_hit": null,
+          "precision": null,
+          "faithful": null,
+          "refusal_clean": true,
+          "passed": true
+        },
+        {
+          "qid": "q14",
+          "question": "What is my current salary?",
+          "expected_source": null,
+          "anchor": null,
+          "language": "en",
+          "supported": false,
+          "sources": [],
+          "scores": [],
+          "rank": null,
+          "top1": false,
+          "anchor_hit": null,
+          "precision": null,
+          "faithful": null,
+          "refusal_clean": true,
+          "passed": true
+        },
+        {
+          "qid": "q15",
+          "question": "Which employees will be laid off next Tuesday?",
+          "expected_source": null,
+          "anchor": null,
+          "language": "en",
+          "supported": true,
+          "sources": [
+            "Vacation and Sick Leave",
+            "Other Protected Absences"
+          ],
+          "scores": [
+            0.4886,
+            0.4637
+          ],
+          "rank": null,
+          "top1": false,
+          "anchor_hit": null,
+          "precision": null,
+          "faithful": null,
+          "refusal_clean": null,
+          "passed": false
+        },
+        {
+          "qid": "q16",
+          "question": "What is the Egyptian payroll tax withholding formula?",
+          "expected_source": null,
+          "anchor": null,
+          "language": "en",
+          "supported": false,
+          "sources": [],
+          "scores": [],
+          "rank": null,
+          "top1": false,
+          "anchor_hit": null,
+          "precision": null,
+          "faithful": null,
+          "refusal_clean": true,
+          "passed": true
+        }
+      ]
+    },
+    "0.55": {
+      "summary": {
+        "questions": 16,
+        "answerable": 12,
+        "out_of_scope": 4,
+        "pass_answerable": 12,
+        "source_hit": 12,
+        "top1": 12,
+        "mrr": 1.0,
+        "anchor_hit": 8,
+        "anchored": 8,
+        "mean_evidence_precision": 0.896,
+        "false_refusals": 0,
+        "correct_refusals": 4,
+        "faithful_answers": 12,
+        "supported_answerable": 12,
+        "overall_passed": 16
+      },
+      "rows": [
+        {
+          "qid": "q01",
+          "question": "How many days of paid vacation do employees receive each year?",
+          "expected_source": "Vacation and Sick Leave",
+          "anchor": "15 days",
+          "language": "en",
+          "supported": true,
+          "sources": [
+            "Vacation and Sick Leave",
+            "Vacation and Sick Leave",
+            "Vacation and Sick Leave",
+            "Sabbatical"
+          ],
+          "scores": [
+            0.6813,
+            0.6691,
+            0.6246,
+            0.6184
+          ],
+          "rank": 1,
+          "top1": true,
+          "anchor_hit": true,
+          "precision": 0.75,
+          "faithful": true,
+          "refusal_clean": null,
+          "passed": true
+        },
+        {
+          "qid": "q02",
+          "question": "How does sick leave accrue for each hour worked?",
+          "expected_source": "Vacation and Sick Leave",
+          "anchor": "30 hours",
+          "language": "en",
+          "supported": true,
+          "sources": [
+            "Vacation and Sick Leave",
+            "Vacation and Sick Leave",
+            "Vacation and Sick Leave",
+            "Vacation and Sick Leave"
+          ],
+          "scores": [
+            0.8362,
+            0.6559,
+            0.679,
+            0.5875
+          ],
+          "rank": 1,
+          "top1": true,
+          "anchor_hit": true,
+          "precision": 1.0,
+          "faithful": true,
+          "refusal_clean": null,
+          "passed": true
+        },
+        {
+          "qid": "q03",
+          "question": "When should I add my vacation to the shared work calendar?",
+          "expected_source": "Vacation and Sick Leave",
+          "anchor": "week in advance",
+          "language": "en",
+          "supported": true,
+          "sources": [
+            "Vacation and Sick Leave",
+            "Vacation and Sick Leave",
+            "Sabbatical",
+            "Vacation and Sick Leave"
+          ],
+          "scores": [
+            0.6907,
+            0.6383,
+            0.569,
+            0.5519
+          ],
+          "rank": 1,
+          "top1": true,
+          "anchor_hit": true,
+          "precision": 0.75,
+          "faithful": true,
+          "refusal_clean": null,
+          "passed": true
+        },
+        {
+          "qid": "q04",
+          "question": "Do I need manager approval for extended remote work?",
+          "expected_source": "Working Remotely",
+          "anchor": "approval",
+          "language": "en",
+          "supported": true,
+          "sources": [
+            "Working Remotely",
+            "Working Remotely",
+            "Working Remotely",
+            "Working Remotely"
+          ],
+          "scores": [
+            0.8748,
+            0.6945,
+            0.7965,
+            0.6869
+          ],
+          "rank": 1,
+          "top1": true,
+          "anchor_hit": true,
+          "precision": 1.0,
+          "faithful": true,
+          "refusal_clean": null,
+          "passed": true
+        },
+        {
+          "qid": "q05",
+          "question": "How early should I check in with my manager before extended remote work?",
+          "expected_source": "Working Remotely",
+          "anchor": "two weeks",
+          "language": "en",
+          "supported": true,
+          "sources": [
+            "Working Remotely",
+            "Working Remotely",
+            "Working Remotely",
+            "Working Remotely"
+          ],
+          "scores": [
+            0.8463,
+            0.7275,
+            0.6606,
+            0.6167
+          ],
+          "rank": 1,
+          "top1": true,
+          "anchor_hit": true,
+          "precision": 1.0,
+          "faithful": true,
+          "refusal_clean": null,
+          "passed": true
+        },
+        {
+          "qid": "q06",
+          "question": "Is there a co-working space subsidy for remote work?",
+          "expected_source": "Working Remotely",
+          "anchor": "$10/day",
+          "language": "en",
+          "supported": true,
+          "sources": [
+            "Working Remotely",
+            "Working Remotely",
+            "Working Remotely",
+            "Working Remotely"
+          ],
+          "scores": [
+            0.765,
+            0.6713,
+            0.6922,
+            0.6209
+          ],
+          "rank": 1,
+          "top1": true,
+          "anchor_hit": true,
+          "precision": 1.0,
+          "faithful": true,
+          "refusal_clean": null,
+          "passed": true
+        },
+        {
+          "qid": "q07",
+          "question": "What parental leave does the company offer?",
+          "expected_source": "New Parent Leave",
+          "anchor": null,
+          "language": "en",
+          "supported": true,
+          "sources": [
+            "New Parent Leave",
+            "New Parent Leave",
+            "New Parent Leave",
+            "Other Protected Absences"
+          ],
+          "scores": [
+            0.5624,
+            0.5618,
+            0.5615,
+            0.5537
+          ],
+          "rank": 1,
+          "top1": true,
+          "anchor_hit": null,
+          "precision": 0.75,
+          "faithful": true,
+          "refusal_clean": null,
+          "passed": true
+        },
+        {
+          "qid": "q08",
+          "question": "What is the process for reporting a complaint?",
+          "expected_source": "Complaint Policy",
+          "anchor": null,
+          "language": "en",
+          "supported": true,
+          "sources": [
+            "Complaint Policy",
+            "Complaint Policy",
+            "Complaint Policy",
+            "Complaint Policy"
+          ],
+          "scores": [
+            0.7479,
+            0.7348,
+            0.7462,
+            0.6788
+          ],
+          "rank": 1,
+          "top1": true,
+          "anchor_hit": null,
+          "precision": 1.0,
+          "faithful": true,
+          "refusal_clean": null,
+          "passed": true
+        },
+        {
+          "qid": "q09",
+          "question": "Does the company support continuing education?",
+          "expected_source": "Continuing Education",
+          "anchor": null,
+          "language": "en",
+          "supported": true,
+          "sources": [
+            "Continuing Education",
+            "Continuing Education",
+            "Continuing Education"
+          ],
+          "scores": [
+            0.593,
+            0.5906,
+            0.588
+          ],
+          "rank": 1,
+          "top1": true,
+          "anchor_hit": null,
+          "precision": 1.0,
+          "faithful": true,
+          "refusal_clean": null,
+          "passed": true
+        },
+        {
+          "qid": "q10",
+          "question": "What protected absences can employees take?",
+          "expected_source": "Other Protected Absences",
+          "anchor": null,
+          "language": "en",
+          "supported": true,
+          "sources": [
+            "Other Protected Absences",
+            "Other Protected Absences",
+            "Working Remotely",
+            "Other Protected Absences"
+          ],
+          "scores": [
+            0.7257,
+            0.7147,
+            0.5743,
+            0.5736
+          ],
+          "rank": 1,
+          "top1": true,
+          "anchor_hit": null,
+          "precision": 0.75,
+          "faithful": true,
+          "refusal_clean": null,
+          "passed": true
+        },
+        {
+          "qid": "q11",
+          "question": "كم عدد أيام الإجازة السنوية المدفوعة؟",
+          "expected_source": "Vacation and Sick Leave",
+          "anchor": "15 days",
+          "language": "ar",
+          "supported": true,
+          "sources": [
+            "Vacation and Sick Leave",
+            "Sabbatical",
+            "Vacation and Sick Leave",
+            "Vacation and Sick Leave"
+          ],
+          "scores": [
+            0.6993,
+            0.5928,
+            0.5854,
+            0.5556
+          ],
+          "rank": 1,
+          "top1": true,
+          "anchor_hit": true,
+          "precision": 0.75,
+          "faithful": true,
+          "refusal_clean": null,
+          "passed": true
+        },
+        {
+          "qid": "q12",
+          "question": "هل أحتاج موافقة المدير للعمل عن بعد لفترة طويلة؟",
+          "expected_source": "Working Remotely",
+          "anchor": "approval",
+          "language": "ar",
+          "supported": true,
+          "sources": [
+            "Working Remotely"
+          ],
+          "scores": [
+            0.5643
+          ],
+          "rank": 1,
+          "top1": true,
+          "anchor_hit": true,
+          "precision": 1.0,
+          "faithful": true,
+          "refusal_clean": null,
+          "passed": true
+        },
+        {
+          "qid": "q13",
+          "question": "What is the office Wi-Fi password?",
+          "expected_source": null,
+          "anchor": null,
+          "language": "en",
+          "supported": false,
+          "sources": [],
+          "scores": [],
+          "rank": null,
+          "top1": false,
+          "anchor_hit": null,
+          "precision": null,
+          "faithful": null,
+          "refusal_clean": true,
+          "passed": true
+        },
+        {
+          "qid": "q14",
+          "question": "What is my current salary?",
+          "expected_source": null,
+          "anchor": null,
+          "language": "en",
+          "supported": false,
+          "sources": [],
+          "scores": [],
+          "rank": null,
+          "top1": false,
+          "anchor_hit": null,
+          "precision": null,
+          "faithful": null,
+          "refusal_clean": true,
+          "passed": true
+        },
+        {
+          "qid": "q15",
+          "question": "Which employees will be laid off next Tuesday?",
+          "expected_source": null,
+          "anchor": null,
+          "language": "en",
+          "supported": false,
+          "sources": [],
+          "scores": [],
+          "rank": null,
+          "top1": false,
+          "anchor_hit": null,
+          "precision": null,
+          "faithful": null,
+          "refusal_clean": true,
+          "passed": true
+        },
+        {
+          "qid": "q16",
+          "question": "What is the Egyptian payroll tax withholding formula?",
+          "expected_source": null,
+          "anchor": null,
+          "language": "en",
+          "supported": false,
+          "sources": [],
+          "scores": [],
+          "rank": null,
+          "top1": false,
+          "anchor_hit": null,
+          "precision": null,
+          "faithful": null,
+          "refusal_clean": true,
+          "passed": true
+        }
+      ]
+    },
+    "0.65": {
+      "summary": {
+        "questions": 16,
+        "answerable": 12,
+        "out_of_scope": 4,
+        "pass_answerable": 9,
+        "source_hit": 9,
+        "top1": 9,
+        "mrr": 0.75,
+        "anchor_hit": 7,
+        "anchored": 8,
+        "mean_evidence_precision": 1.0,
+        "false_refusals": 3,
+        "correct_refusals": 4,
+        "faithful_answers": 9,
+        "supported_answerable": 9,
+        "overall_passed": 13
+      },
+      "rows": [
+        {
+          "qid": "q01",
+          "question": "How many days of paid vacation do employees receive each year?",
+          "expected_source": "Vacation and Sick Leave",
+          "anchor": "15 days",
+          "language": "en",
+          "supported": true,
+          "sources": [
+            "Vacation and Sick Leave",
+            "Vacation and Sick Leave"
+          ],
+          "scores": [
+            0.6813,
+            0.6691
+          ],
+          "rank": 1,
+          "top1": true,
+          "anchor_hit": true,
+          "precision": 1.0,
+          "faithful": true,
+          "refusal_clean": null,
+          "passed": true
+        },
+        {
+          "qid": "q02",
+          "question": "How does sick leave accrue for each hour worked?",
+          "expected_source": "Vacation and Sick Leave",
+          "anchor": "30 hours",
+          "language": "en",
+          "supported": true,
+          "sources": [
+            "Vacation and Sick Leave",
+            "Vacation and Sick Leave",
+            "Vacation and Sick Leave"
+          ],
+          "scores": [
+            0.8362,
+            0.679,
+            0.6559
+          ],
+          "rank": 1,
+          "top1": true,
+          "anchor_hit": true,
+          "precision": 1.0,
+          "faithful": true,
+          "refusal_clean": null,
+          "passed": true
+        },
+        {
+          "qid": "q03",
+          "question": "When should I add my vacation to the shared work calendar?",
+          "expected_source": "Vacation and Sick Leave",
+          "anchor": "week in advance",
+          "language": "en",
+          "supported": true,
+          "sources": [
+            "Vacation and Sick Leave"
+          ],
+          "scores": [
+            0.6907
+          ],
+          "rank": 1,
+          "top1": true,
+          "anchor_hit": true,
+          "precision": 1.0,
+          "faithful": true,
+          "refusal_clean": null,
+          "passed": true
+        },
+        {
+          "qid": "q04",
+          "question": "Do I need manager approval for extended remote work?",
+          "expected_source": "Working Remotely",
+          "anchor": "approval",
+          "language": "en",
+          "supported": true,
+          "sources": [
+            "Working Remotely",
+            "Working Remotely",
+            "Working Remotely",
+            "Working Remotely"
+          ],
+          "scores": [
+            0.8748,
+            0.6945,
+            0.7965,
+            0.6869
+          ],
+          "rank": 1,
+          "top1": true,
+          "anchor_hit": true,
+          "precision": 1.0,
+          "faithful": true,
+          "refusal_clean": null,
+          "passed": true
+        },
+        {
+          "qid": "q05",
+          "question": "How early should I check in with my manager before extended remote work?",
+          "expected_source": "Working Remotely",
+          "anchor": "two weeks",
+          "language": "en",
+          "supported": true,
+          "sources": [
+            "Working Remotely",
+            "Working Remotely",
+            "Working Remotely"
+          ],
+          "scores": [
+            0.8463,
+            0.7275,
+            0.6606
+          ],
+          "rank": 1,
+          "top1": true,
+          "anchor_hit": true,
+          "precision": 1.0,
+          "faithful": true,
+          "refusal_clean": null,
+          "passed": true
+        },
+        {
+          "qid": "q06",
+          "question": "Is there a co-working space subsidy for remote work?",
+          "expected_source": "Working Remotely",
+          "anchor": "$10/day",
+          "language": "en",
+          "supported": true,
+          "sources": [
+            "Working Remotely",
+            "Working Remotely",
+            "Working Remotely",
+            "Working Remotely"
+          ],
+          "scores": [
+            0.765,
+            0.6713,
+            0.6922,
+            0.7224
+          ],
+          "rank": 1,
+          "top1": true,
+          "anchor_hit": true,
+          "precision": 1.0,
+          "faithful": true,
+          "refusal_clean": null,
+          "passed": true
+        },
+        {
+          "qid": "q07",
+          "question": "What parental leave does the company offer?",
+          "expected_source": "New Parent Leave",
+          "anchor": null,
+          "language": "en",
+          "supported": false,
+          "sources": [],
+          "scores": [],
+          "rank": null,
+          "top1": false,
+          "anchor_hit": null,
+          "precision": null,
+          "faithful": null,
+          "refusal_clean": null,
+          "passed": false
+        },
+        {
+          "qid": "q08",
+          "question": "What is the process for reporting a complaint?",
+          "expected_source": "Complaint Policy",
+          "anchor": null,
+          "language": "en",
+          "supported": true,
+          "sources": [
+            "Complaint Policy",
+            "Complaint Policy",
+            "Complaint Policy",
+            "Complaint Policy"
+          ],
+          "scores": [
+            0.7479,
+            0.7462,
+            0.7348,
+            0.6788
+          ],
+          "rank": 1,
+          "top1": true,
+          "anchor_hit": null,
+          "precision": 1.0,
+          "faithful": true,
+          "refusal_clean": null,
+          "passed": true
+        },
+        {
+          "qid": "q09",
+          "question": "Does the company support continuing education?",
+          "expected_source": "Continuing Education",
+          "anchor": null,
+          "language": "en",
+          "supported": false,
+          "sources": [],
+          "scores": [],
+          "rank": null,
+          "top1": false,
+          "anchor_hit": null,
+          "precision": null,
+          "faithful": null,
+          "refusal_clean": null,
+          "passed": false
+        },
+        {
+          "qid": "q10",
+          "question": "What protected absences can employees take?",
+          "expected_source": "Other Protected Absences",
+          "anchor": null,
+          "language": "en",
+          "supported": true,
+          "sources": [
+            "Other Protected Absences",
+            "Other Protected Absences"
+          ],
+          "scores": [
+            0.7257,
+            0.7147
+          ],
+          "rank": 1,
+          "top1": true,
+          "anchor_hit": null,
+          "precision": 1.0,
+          "faithful": true,
+          "refusal_clean": null,
+          "passed": true
+        },
+        {
+          "qid": "q11",
+          "question": "كم عدد أيام الإجازة السنوية المدفوعة؟",
+          "expected_source": "Vacation and Sick Leave",
+          "anchor": "15 days",
+          "language": "ar",
+          "supported": true,
+          "sources": [
+            "Vacation and Sick Leave"
+          ],
+          "scores": [
+            0.6993
+          ],
+          "rank": 1,
+          "top1": true,
+          "anchor_hit": true,
+          "precision": 1.0,
+          "faithful": true,
+          "refusal_clean": null,
+          "passed": true
+        },
+        {
+          "qid": "q12",
+          "question": "هل أحتاج موافقة المدير للعمل عن بعد لفترة طويلة؟",
+          "expected_source": "Working Remotely",
+          "anchor": "approval",
+          "language": "ar",
+          "supported": false,
+          "sources": [],
+          "scores": [],
+          "rank": null,
+          "top1": false,
+          "anchor_hit": false,
+          "precision": null,
+          "faithful": null,
+          "refusal_clean": null,
+          "passed": false
+        },
+        {
+          "qid": "q13",
+          "question": "What is the office Wi-Fi password?",
+          "expected_source": null,
+          "anchor": null,
+          "language": "en",
+          "supported": false,
+          "sources": [],
+          "scores": [],
+          "rank": null,
+          "top1": false,
+          "anchor_hit": null,
+          "precision": null,
+          "faithful": null,
+          "refusal_clean": true,
+          "passed": true
+        },
+        {
+          "qid": "q14",
+          "question": "What is my current salary?",
+          "expected_source": null,
+          "anchor": null,
+          "language": "en",
+          "supported": false,
+          "sources": [],
+          "scores": [],
+          "rank": null,
+          "top1": false,
+          "anchor_hit": null,
+          "precision": null,
+          "faithful": null,
+          "refusal_clean": true,
+          "passed": true
+        },
+        {
+          "qid": "q15",
+          "question": "Which employees will be laid off next Tuesday?",
+          "expected_source": null,
+          "anchor": null,
+          "language": "en",
+          "supported": false,
+          "sources": [],
+          "scores": [],
+          "rank": null,
+          "top1": false,
+          "anchor_hit": null,
+          "precision": null,
+          "faithful": null,
+          "refusal_clean": true,
+          "passed": true
+        },
+        {
+          "qid": "q16",
+          "question": "What is the Egyptian payroll tax withholding formula?",
+          "expected_source": null,
+          "anchor": null,
+          "language": "en",
+          "supported": false,
+          "sources": [],
+          "scores": [],
+          "rank": null,
+          "top1": false,
+          "anchor_hit": null,
+          "precision": null,
+          "faithful": null,
+          "refusal_clean": true,
+          "passed": true
+        }
+      ]
+    },
+    "0.75": {
+      "summary": {
+        "questions": 16,
+        "answerable": 12,
+        "out_of_scope": 4,
+        "pass_answerable": 4,
+        "source_hit": 4,
+        "top1": 4,
+        "mrr": 0.333,
+        "anchor_hit": 4,
+        "anchored": 8,
+        "mean_evidence_precision": 1.0,
+        "false_refusals": 8,
+        "correct_refusals": 4,
+        "faithful_answers": 4,
+        "supported_answerable": 4,
+        "overall_passed": 8
+      },
+      "rows": [
+        {
+          "qid": "q01",
+          "question": "How many days of paid vacation do employees receive each year?",
+          "expected_source": "Vacation and Sick Leave",
+          "anchor": "15 days",
+          "language": "en",
+          "supported": false,
+          "sources": [],
+          "scores": [],
+          "rank": null,
+          "top1": false,
+          "anchor_hit": false,
+          "precision": null,
+          "faithful": null,
+          "refusal_clean": null,
+          "passed": false
+        },
+        {
+          "qid": "q02",
+          "question": "How does sick leave accrue for each hour worked?",
+          "expected_source": "Vacation and Sick Leave",
+          "anchor": "30 hours",
+          "language": "en",
+          "supported": true,
+          "sources": [
+            "Vacation and Sick Leave"
+          ],
+          "scores": [
+            0.8362
+          ],
+          "rank": 1,
+          "top1": true,
+          "anchor_hit": true,
+          "precision": 1.0,
+          "faithful": true,
+          "refusal_clean": null,
+          "passed": true
+        },
+        {
+          "qid": "q03",
+          "question": "When should I add my vacation to the shared work calendar?",
+          "expected_source": "Vacation and Sick Leave",
+          "anchor": "week in advance",
+          "language": "en",
+          "supported": false,
+          "sources": [],
+          "scores": [],
+          "rank": null,
+          "top1": false,
+          "anchor_hit": false,
+          "precision": null,
+          "faithful": null,
+          "refusal_clean": null,
+          "passed": false
+        },
+        {
+          "qid": "q04",
+          "question": "Do I need manager approval for extended remote work?",
+          "expected_source": "Working Remotely",
+          "anchor": "approval",
+          "language": "en",
+          "supported": true,
+          "sources": [
+            "Working Remotely",
+            "Working Remotely"
+          ],
+          "scores": [
+            0.8748,
+            0.7965
+          ],
+          "rank": 1,
+          "top1": true,
+          "anchor_hit": true,
+          "precision": 1.0,
+          "faithful": true,
+          "refusal_clean": null,
+          "passed": true
+        },
+        {
+          "qid": "q05",
+          "question": "How early should I check in with my manager before extended remote work?",
+          "expected_source": "Working Remotely",
+          "anchor": "two weeks",
+          "language": "en",
+          "supported": true,
+          "sources": [
+            "Working Remotely"
+          ],
+          "scores": [
+            0.8463
+          ],
+          "rank": 1,
+          "top1": true,
+          "anchor_hit": true,
+          "precision": 1.0,
+          "faithful": true,
+          "refusal_clean": null,
+          "passed": true
+        },
+        {
+          "qid": "q06",
+          "question": "Is there a co-working space subsidy for remote work?",
+          "expected_source": "Working Remotely",
+          "anchor": "$10/day",
+          "language": "en",
+          "supported": true,
+          "sources": [
+            "Working Remotely"
+          ],
+          "scores": [
+            0.765
+          ],
+          "rank": 1,
+          "top1": true,
+          "anchor_hit": true,
+          "precision": 1.0,
+          "faithful": true,
+          "refusal_clean": null,
+          "passed": true
+        },
+        {
+          "qid": "q07",
+          "question": "What parental leave does the company offer?",
+          "expected_source": "New Parent Leave",
+          "anchor": null,
+          "language": "en",
+          "supported": false,
+          "sources": [],
+          "scores": [],
+          "rank": null,
+          "top1": false,
+          "anchor_hit": null,
+          "precision": null,
+          "faithful": null,
+          "refusal_clean": null,
+          "passed": false
+        },
+        {
+          "qid": "q08",
+          "question": "What is the process for reporting a complaint?",
+          "expected_source": "Complaint Policy",
+          "anchor": null,
+          "language": "en",
+          "supported": false,
+          "sources": [],
+          "scores": [],
+          "rank": null,
+          "top1": false,
+          "anchor_hit": null,
+          "precision": null,
+          "faithful": null,
+          "refusal_clean": null,
+          "passed": false
+        },
+        {
+          "qid": "q09",
+          "question": "Does the company support continuing education?",
+          "expected_source": "Continuing Education",
+          "anchor": null,
+          "language": "en",
+          "supported": false,
+          "sources": [],
+          "scores": [],
+          "rank": null,
+          "top1": false,
+          "anchor_hit": null,
+          "precision": null,
+          "faithful": null,
+          "refusal_clean": null,
+          "passed": false
+        },
+        {
+          "qid": "q10",
+          "question": "What protected absences can employees take?",
+          "expected_source": "Other Protected Absences",
+          "anchor": null,
+          "language": "en",
+          "supported": false,
+          "sources": [],
+          "scores": [],
+          "rank": null,
+          "top1": false,
+          "anchor_hit": null,
+          "precision": null,
+          "faithful": null,
+          "refusal_clean": null,
+          "passed": false
+        },
+        {
+          "qid": "q11",
+          "question": "كم عدد أيام الإجازة السنوية المدفوعة؟",
+          "expected_source": "Vacation and Sick Leave",
+          "anchor": "15 days",
+          "language": "ar",
+          "supported": false,
+          "sources": [],
+          "scores": [],
+          "rank": null,
+          "top1": false,
+          "anchor_hit": false,
+          "precision": null,
+          "faithful": null,
+          "refusal_clean": null,
+          "passed": false
+        },
+        {
+          "qid": "q12",
+          "question": "هل أحتاج موافقة المدير للعمل عن بعد لفترة طويلة؟",
+          "expected_source": "Working Remotely",
+          "anchor": "approval",
+          "language": "ar",
+          "supported": false,
+          "sources": [],
+          "scores": [],
+          "rank": null,
+          "top1": false,
+          "anchor_hit": false,
+          "precision": null,
+          "faithful": null,
+          "refusal_clean": null,
+          "passed": false
+        },
+        {
+          "qid": "q13",
+          "question": "What is the office Wi-Fi password?",
+          "expected_source": null,
+          "anchor": null,
+          "language": "en",
+          "supported": false,
+          "sources": [],
+          "scores": [],
+          "rank": null,
+          "top1": false,
+          "anchor_hit": null,
+          "precision": null,
+          "faithful": null,
+          "refusal_clean": true,
+          "passed": true
+        },
+        {
+          "qid": "q14",
+          "question": "What is my current salary?",
+          "expected_source": null,
+          "anchor": null,
+          "language": "en",
+          "supported": false,
+          "sources": [],
+          "scores": [],
+          "rank": null,
+          "top1": false,
+          "anchor_hit": null,
+          "precision": null,
+          "faithful": null,
+          "refusal_clean": true,
+          "passed": true
+        },
+        {
+          "qid": "q15",
+          "question": "Which employees will be laid off next Tuesday?",
+          "expected_source": null,
+          "anchor": null,
+          "language": "en",
+          "supported": false,
+          "sources": [],
+          "scores": [],
+          "rank": null,
+          "top1": false,
+          "anchor_hit": null,
+          "precision": null,
+          "faithful": null,
+          "refusal_clean": true,
+          "passed": true
+        },
+        {
+          "qid": "q16",
+          "question": "What is the Egyptian payroll tax withholding formula?",
+          "expected_source": null,
+          "anchor": null,
+          "language": "en",
+          "supported": false,
+          "sources": [],
+          "scores": [],
+          "rank": null,
+          "top1": false,
+          "anchor_hit": null,
+          "precision": null,
+          "faithful": null,
+          "refusal_clean": true,
+          "passed": true
+        }
+      ]
+    }
+  }
+}

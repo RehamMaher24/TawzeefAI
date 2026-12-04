@@ -1,21 +1,21 @@
 {
   "summary": {
-    "cvs_evaluated": 9,
+    "cvs_evaluated": 11,
     "cvs_failed_to_parse": 0,
-    "name_ok": 9,
-    "email_ok": 9,
-    "phone_ok": 9,
-    "years_ok": 9,
-    "education_level_ok": 9,
+    "name_ok": 11,
+    "email_ok": 11,
+    "phone_ok": 11,
+    "years_ok": 11,
+    "education_level_ok": 11,
     "cvs_with_pii_leak": 0,
     "mean_skill_precision": 1.0,
     "mean_skill_recall": 1.0,
     "mean_skill_f1": 1.0,
-    "match_pairs": 27,
-    "tier_correct": 24,
-    "missing_skills_correct": 27,
-    "ranking_pairs_correct": 62,
-    "ranking_pairs_total": 63
+    "match_pairs": 35,
+    "tier_correct": 32,
+    "missing_skills_correct": 35,
+    "ranking_pairs_correct": 89,
+    "ranking_pairs_total": 90
   },
   "parse": {
     "cv_01_ml_engineer.txt": {
@@ -31,6 +31,50 @@
       },
       "years_expected": 7.42,
       "years_parsed": 7.4,
+      "years_ok": true,
+      "experience_count_ok": true,
+      "companies_found": 2,
+      "titles_found": 2,
+      "experience_total": 2,
+      "education_level_ok": true,
+      "institution_ok": true,
+      "pii_leaks": []
+    },
+    "cv_02_web_developer.docx": {
+      "name_ok": true,
+      "email_ok": true,
+      "phone_ok": true,
+      "skills": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "missing": [],
+        "extra": []
+      },
+      "years_expected": 2.92,
+      "years_parsed": 2.9,
+      "years_ok": true,
+      "experience_count_ok": true,
+      "companies_found": 1,
+      "titles_found": 1,
+      "experience_total": 1,
+      "education_level_ok": true,
+      "institution_ok": true,
+      "pii_leaks": []
+    },
+    "cv_03_data_analyst.pdf": {
+      "name_ok": true,
+      "email_ok": true,
+      "phone_ok": true,
+      "skills": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "missing": [],
+        "extra": []
+      },
+      "years_expected": 3.33,
+      "years_parsed": 3.3,
       "years_ok": true,
       "experience_count_ok": true,
       "companies_found": 2,
@@ -262,6 +306,156 @@
       ],
       "got_missing": [
         "postgresql"
+      ]
+    },
+    {
+      "cv": "cv_02_web_developer.docx",
+      "job_id": "job_01",
+      "expected_tier": "weak",
+      "got_tier": "weak",
+      "score": 25.0,
+      "tier_ok": true,
+      "missing_ok": true,
+      "expected_missing": [
+        "python",
+        "machine learning",
+        "nlp",
+        "docker"
+      ],
+      "got_missing": [
+        "python",
+        "machine learning",
+        "nlp",
+        "docker"
+      ]
+    },
+    {
+      "cv": "cv_02_web_developer.docx",
+      "job_id": "job_02",
+      "expected_tier": "strong",
+      "got_tier": "strong",
+      "score": 94.5,
+      "tier_ok": true,
+      "missing_ok": true,
+      "expected_missing": [],
+      "got_missing": []
+    },
+    {
+      "cv": "cv_02_web_developer.docx",
+      "job_id": "job_03",
+      "expected_tier": "weak",
+      "got_tier": "weak",
+      "score": 24.3,
+      "tier_ok": true,
+      "missing_ok": true,
+      "expected_missing": [
+        "sql",
+        "excel",
+        "power bi",
+        "data analysis"
+      ],
+      "got_missing": [
+        "sql",
+        "excel",
+        "power bi",
+        "data analysis"
+      ]
+    },
+    {
+      "cv": "cv_02_web_developer.docx",
+      "job_id": "job_04",
+      "expected_tier": "weak",
+      "got_tier": "weak",
+      "score": 25.4,
+      "tier_ok": true,
+      "missing_ok": true,
+      "expected_missing": [
+        "python",
+        "fastapi",
+        "postgresql",
+        "docker"
+      ],
+      "got_missing": [
+        "python",
+        "fastapi",
+        "postgresql",
+        "docker"
+      ]
+    },
+    {
+      "cv": "cv_03_data_analyst.pdf",
+      "job_id": "job_01",
+      "expected_tier": "weak",
+      "got_tier": "weak",
+      "score": 30.0,
+      "tier_ok": true,
+      "missing_ok": true,
+      "expected_missing": [
+        "python",
+        "machine learning",
+        "nlp",
+        "docker"
+      ],
+      "got_missing": [
+        "python",
+        "machine learning",
+        "nlp",
+        "docker"
+      ]
+    },
+    {
+      "cv": "cv_03_data_analyst.pdf",
+      "job_id": "job_02",
+      "expected_tier": "weak",
+      "got_tier": "weak",
+      "score": 30.0,
+      "tier_ok": true,
+      "missing_ok": true,
+      "expected_missing": [
+        "react",
+        "typescript",
+        "javascript"
+      ],
+      "got_missing": [
+        "react",
+        "typescript",
+        "javascript"
+      ]
+    },
+    {
+      "cv": "cv_03_data_analyst.pdf",
+      "job_id": "job_03",
+      "expected_tier": "possible",
+      "got_tier": "possible",
+      "score": 74.5,
+      "tier_ok": true,
+      "missing_ok": true,
+      "expected_missing": [
+        "power bi"
+      ],
+      "got_missing": [
+        "power bi"
+      ]
+    },
+    {
+      "cv": "cv_03_data_analyst.pdf",
+      "job_id": "job_04",
+      "expected_tier": "weak",
+      "got_tier": "weak",
+      "score": 30.6,
+      "tier_ok": true,
+      "missing_ok": true,
+      "expected_missing": [
+        "python",
+        "fastapi",
+        "postgresql",
+        "docker"
+      ],
+      "got_missing": [
+        "python",
+        "fastapi",
+        "postgresql",
+        "docker"
       ]
     },
     {
@@ -685,16 +879,20 @@
   ],
   "ranking": {
     "job_01": {
-      "correct_pairs": 19,
-      "total_pairs": 20
+      "correct_pairs": 25,
+      "total_pairs": 26
     },
     "job_03": {
-      "correct_pairs": 20,
-      "total_pairs": 20
+      "correct_pairs": 32,
+      "total_pairs": 32
     },
     "job_04": {
-      "correct_pairs": 23,
-      "total_pairs": 23
+      "correct_pairs": 31,
+      "total_pairs": 31
+    },
+    "job_02": {
+      "correct_pairs": 1,
+      "total_pairs": 1
     }
   }
 }

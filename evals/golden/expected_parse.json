@@ -40,6 +40,64 @@
       }
     ]
   },
+  "cv_02_web_developer.docx": {
+    "full_name": "Omar Khaled",
+    "email": "omar.khaled@example.com",
+    "phone": "01012345678",
+    "skills": [
+      "css",
+      "git",
+      "html",
+      "javascript",
+      "react",
+      "rest api",
+      "typescript"
+    ],
+    "experience": [
+      {
+        "title": "Web Developer",
+        "company": "PixelHouse",
+        "start": "2022-01",
+        "end": "2024-12"
+      }
+    ],
+    "education": [
+      {
+        "degree_level": "diploma",
+        "institution": "Information Technology Institute"
+      }
+    ]
+  },
+  "cv_03_data_analyst.pdf": {
+    "full_name": "Mariam Adel",
+    "email": "mariam.adel@example.com",
+    "phone": "+20 102 456 7890",
+    "skills": [
+      "data analysis",
+      "excel",
+      "sql"
+    ],
+    "experience": [
+      {
+        "title": "Reporting Assistant",
+        "company": "Nile Business Solutions",
+        "start": "2024-01",
+        "end": "present"
+      },
+      {
+        "title": "Administrative Assistant",
+        "company": "Future Services",
+        "start": "2023-07",
+        "end": "2023-12"
+      }
+    ],
+    "education": [
+      {
+        "degree_level": "bachelor",
+        "institution": "Cairo University"
+      }
+    ]
+  },
   "cv_04_backend_engineer.txt": {
     "full_name": "Ahmed Khaled",
     "email": "ahmed.khaled@example.com",

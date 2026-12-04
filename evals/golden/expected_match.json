@@ -24,6 +24,85 @@
     ]
   },
   {
+    "cv": "cv_02_web_developer.docx",
+    "job_id": "job_01",
+    "tier": "weak",
+    "missing_required": [
+      "python",
+      "machine learning",
+      "nlp",
+      "docker"
+    ]
+  },
+  {
+    "cv": "cv_02_web_developer.docx",
+    "job_id": "job_02",
+    "tier": "strong",
+    "missing_required": []
+  },
+  {
+    "cv": "cv_02_web_developer.docx",
+    "job_id": "job_03",
+    "tier": "weak",
+    "missing_required": [
+      "sql",
+      "excel",
+      "power bi",
+      "data analysis"
+    ]
+  },
+  {
+    "cv": "cv_02_web_developer.docx",
+    "job_id": "job_04",
+    "tier": "weak",
+    "missing_required": [
+      "python",
+      "fastapi",
+      "postgresql",
+      "docker"
+    ]
+  },
+  {
+    "cv": "cv_03_data_analyst.pdf",
+    "job_id": "job_01",
+    "tier": "weak",
+    "missing_required": [
+      "python",
+      "machine learning",
+      "nlp",
+      "docker"
+    ]
+  },
+  {
+    "cv": "cv_03_data_analyst.pdf",
+    "job_id": "job_02",
+    "tier": "weak",
+    "missing_required": [
+      "react",
+      "typescript",
+      "javascript"
+    ]
+  },
+  {
+    "cv": "cv_03_data_analyst.pdf",
+    "job_id": "job_03",
+    "tier": "possible",
+    "missing_required": [
+      "power bi"
+    ]
+  },
+  {
+    "cv": "cv_03_data_analyst.pdf",
+    "job_id": "job_04",
+    "tier": "weak",
+    "missing_required": [
+      "python",
+      "fastapi",
+      "postgresql",
+      "docker"
+    ]
+  },
+  {
     "cv": "cv_04_backend_engineer.txt",
     "job_id": "job_01",
     "tier": "weak",
