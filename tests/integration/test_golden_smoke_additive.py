@@ -13,7 +13,7 @@ def test_golden_resume_parses_and_scores_across_roles():
     jobs = [JobDescription.model_validate_json(path.read_text(encoding="utf-8"))
             for path in sorted((GOLDEN / "jobs").glob("*.json"))]
     results = [match_resume_to_role(resume, job) for job in jobs]
-    assert len(results) == 3
+    assert len(results) == len(jobs)
     assert all(0 <= result.score <= 100 for result in results)
     ml = next(result for result in results if result.job_id == "job_01")
     frontend = next(result for result in results if result.job_id == "job_02")

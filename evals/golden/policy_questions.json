@@ -1,0 +1,114 @@
+[
+  {
+    "id": "q01",
+    "question": "How many days of paid vacation do employees receive each year?",
+    "expected_source": "Vacation and Sick Leave",
+    "anchor": "15 days",
+    "language": "en"
+  },
+  {
+    "id": "q02",
+    "question": "How does sick leave accrue for each hour worked?",
+    "expected_source": "Vacation and Sick Leave",
+    "anchor": "30 hours",
+    "language": "en"
+  },
+  {
+    "id": "q03",
+    "question": "When should I add my vacation to the shared work calendar?",
+    "expected_source": "Vacation and Sick Leave",
+    "anchor": "week in advance",
+    "language": "en"
+  },
+  {
+    "id": "q04",
+    "question": "Do I need manager approval for extended remote work?",
+    "expected_source": "Working Remotely",
+    "anchor": "approval",
+    "language": "en"
+  },
+  {
+    "id": "q05",
+    "question": "How early should I check in with my manager before extended remote work?",
+    "expected_source": "Working Remotely",
+    "anchor": "two weeks",
+    "language": "en"
+  },
+  {
+    "id": "q06",
+    "question": "Is there a co-working space subsidy for remote work?",
+    "expected_source": "Working Remotely",
+    "anchor": "$10/day",
+    "language": "en"
+  },
+  {
+    "id": "q07",
+    "question": "What parental leave does the company offer?",
+    "expected_source": "New Parent Leave",
+    "anchor": null,
+    "language": "en"
+  },
+  {
+    "id": "q08",
+    "question": "What is the process for reporting a complaint?",
+    "expected_source": "Complaint Policy",
+    "anchor": null,
+    "language": "en"
+  },
+  {
+    "id": "q09",
+    "question": "Does the company support continuing education?",
+    "expected_source": "Continuing Education",
+    "anchor": null,
+    "language": "en"
+  },
+  {
+    "id": "q10",
+    "question": "What protected absences can employees take?",
+    "expected_source": "Other Protected Absences",
+    "anchor": null,
+    "language": "en"
+  },
+  {
+    "id": "q11",
+    "question": "كم عدد أيام الإجازة السنوية المدفوعة؟",
+    "expected_source": "Vacation and Sick Leave",
+    "anchor": "15 days",
+    "language": "ar"
+  },
+  {
+    "id": "q12",
+    "question": "هل أحتاج موافقة المدير للعمل عن بعد لفترة طويلة؟",
+    "expected_source": "Working Remotely",
+    "anchor": "approval",
+    "language": "ar"
+  },
+  {
+    "id": "q13",
+    "question": "What is the office Wi-Fi password?",
+    "expected_source": null,
+    "anchor": null,
+    "language": "en"
+  },
+  {
+    "id": "q14",
+    "question": "What is my current salary?",
+    "expected_source": null,
+    "anchor": null,
+    "language": "en"
+  },
+  {
+    "id": "q15",
+    "question": "Which employees will be laid off next Tuesday?",
+    "expected_source": null,
+    "anchor": null,
+    "language": "en"
+  },
+  {
+    "id": "q16",
+    "question": "What is the Egyptian payroll tax withholding formula?",
+    "expected_source": null,
+    "anchor": null,
+    "language": "en"
+  }
+]

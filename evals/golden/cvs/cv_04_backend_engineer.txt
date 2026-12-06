@@ -1,0 +1,25 @@
+Ahmed Khaled
+ahmed.khaled@example.com | +20 101 234 5678 | linkedin.com/in/ahmedkhaled
+
+SUMMARY
+Backend engineer building APIs and data services.
+
+EXPERIENCE
+Senior Backend Engineer - Giza Systems
+Mar 2022 - Jun 2025
+- Designed REST APIs with FastAPI and PostgreSQL
+- Containerized services with Docker and cached data with Redis
+- Set up CI/CD pipelines and deployed on AWS
+
+Backend Developer at Delta Soft
+Mar 2020 - Feb 2022
+- Built services in Python
+- Used Git and Linux for daily development
+
+EDUCATION
+BSc in Computer Engineering
+Ain Shams University
+2019
+
+SKILLS
+Python, FastAPI, PostgreSQL, Docker, Redis, Git

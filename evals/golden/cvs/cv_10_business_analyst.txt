@@ -1,0 +1,23 @@
+Karim Nabil
+karim.nabil@example.com | +20 107 890 1234 | linkedin.com/in/karimnabil
+
+SUMMARY
+Business analyst focused on reporting and dashboards.
+
+EXPERIENCE
+Business Analyst - Orange Egypt
+Apr 2022 - Oct 2025
+- Built Power BI and Tableau dashboards
+- Performed data analysis with SQL and Excel
+
+Reporting Analyst at Mobica
+Jun 2021 - Mar 2022
+- Prepared weekly reports in Excel
+
+EDUCATION
+Bachelor of Commerce in Accounting
+Ain Shams University
+2020
+
+SKILLS
+Power BI, Tableau, SQL, Excel

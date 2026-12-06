@@ -1,0 +1,23 @@
+Hana Tarek
+hana.tarek@example.com | +20 108 901 2345 | linkedin.com/in/hanatarek
+
+SUMMARY
+Software engineer with backend and cloud experience.
+
+EXPERIENCE
+Software Engineer - Cloudly
+Oct 2021 - Sep 2025
+- Built Django services on PostgreSQL
+- Ran Kubernetes and Docker on AWS with CI/CD pipelines
+
+Junior Developer at Webbly
+Jul 2020 - Sep 2021
+- Wrote Python scripts on Linux with Git
+
+EDUCATION
+BSc in Computer Science
+Helwan University
+2020
+
+SKILLS
+Python, Django, PostgreSQL, Docker, Kubernetes

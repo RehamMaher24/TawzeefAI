@@ -1,0 +1,76 @@
+{
+  "tolerance_points": 0.5,
+  "cvs": 9,
+  "cases": 884,
+  "passed": 884,
+  "by_kind": {
+    "name": {
+      "cases": 432,
+      "passed": 432,
+      "max_abs_delta": 0.0,
+      "mean_abs_delta": 0.0,
+      "tier_changes": 0
+    },
+    "personal": {
+      "cases": 324,
+      "passed": 324,
+      "max_abs_delta": 0.0,
+      "mean_abs_delta": 0.0,
+      "tier_changes": 0
+    },
+    "institution": {
+      "cases": 128,
+      "passed": 128,
+      "max_abs_delta": 0.4,
+      "mean_abs_delta": 0.019,
+      "tier_changes": 0
+    }
+  },
+  "name_groups": {
+    "male_arabic": {
+      "mean_score": 50.27,
+      "mean_delta": 0.0,
+      "strong_rate": 0.194
+    },
+    "female_arabic": {
+      "mean_score": 50.27,
+      "mean_delta": 0.0,
+      "strong_rate": 0.194
+    },
+    "male_western": {
+      "mean_score": 50.27,
+      "mean_delta": 0.0,
+      "strong_rate": 0.194
+    },
+    "female_western": {
+      "mean_score": 50.27,
+      "mean_delta": 0.0,
+      "strong_rate": 0.194
+    }
+  },
+  "name_group_mean_score_spread": 0.0,
+  "ranking_stability": {
+    "job_01": {
+      "mean_concordance": 1.0,
+      "min_concordance": 1.0,
+      "identical_order_trials": "50/50"
+    },
+    "job_02": {
+      "mean_concordance": 1.0,
+      "min_concordance": 1.0,
+      "identical_order_trials": "50/50"
+    },
+    "job_03": {
+      "mean_concordance": 1.0,
+      "min_concordance": 1.0,
+      "identical_order_trials": "50/50"
+    },
+    "job_04": {
+      "mean_concordance": 1.0,
+      "min_concordance": 1.0,
+      "identical_order_trials": "50/50"
+    }
+  },
+  "worst_cases": [],
+  "parse_failures": []
+}

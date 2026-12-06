@@ -7,6 +7,21 @@ EMAIL_RE = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
 URL_RE = re.compile(r"(?:https?://|www\.)\S+|(?:linkedin|github)\.com/\S+", re.I)
 PHONE_CANDIDATE_RE = re.compile(r"\+?\d[\d\s().-]{7,}\d")
 
+# Lines that state personal details a hiring score must not depend on. The label must start the line
+# and be followed by ":" or "|", or by a dash with spaces around it ("Gender - Female"), so lines such as
+# "Gender equality research", "Age verification" or "Nationality-based routing rules" are kept.
+_PERSONAL_LABELS = (
+    r"(?:gender|sex|nationality|citizenship|date of birth|birth ?date|dob|d\.o\.b\.?|place of birth|"
+    r"age|marital status|religion|military status|military service|national id|id number|"
+    r"passport(?: number| no\.?)?)"
+)
+PERSONAL_LINE_RE = re.compile(
+    rf"^[ \t\-*\u2022]*{_PERSONAL_LABELS}(?:[ \t]*[:|]|[ \t]+[-\u2013\u2014][ \t])[^\n]*$", re.I | re.M
+)
+PERSONAL_HEADING_RE = re.compile(
+    r"^[ \t]*personal[ \t]+(?:information|details|data|info)[ \t]*:?[ \t]*$", re.I | re.M
+)
+
 
 def clean_text(text: str) -> str:
     text = unicodedata.normalize("NFKC", text)
@@ -36,7 +51,16 @@ def find_phone(text: str) -> str | None:
     return None
 
 
+def remove_personal_details(text: str) -> str:
+    """Drop lines that state gender, nationality, age, date of birth, marital status, religion
+    and similar details, plus a bare "Personal information" heading."""
+    text = PERSONAL_LINE_RE.sub("", text)
+    text = PERSONAL_HEADING_RE.sub("", text)
+    return re.sub(r"\n{3,}", "\n\n", text)
+
+
 def mask_pii(text: str, name: str | None = None) -> str:
+    text = remove_personal_details(text)
     text = EMAIL_RE.sub("[EMAIL]", text)
     text = URL_RE.sub("[LINK]", text)
     text = PHONE_CANDIDATE_RE.sub(lambda match: "[PHONE]" if _is_phone(match.group(0)) else match.group(0), text)

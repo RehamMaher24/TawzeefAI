@@ -1,0 +1,25 @@
+Omar Fathy
+omar.fathy@example.com | +20 103 456 7890 | linkedin.com/in/omarfathy
+
+SUMMARY
+Junior data scientist working on text classification.
+
+EXPERIENCE
+Junior Data Scientist - Nile Labs
+Jul 2024 - Dec 2025
+- Trained machine learning models with scikit-learn and pandas
+- Built an NLP pipeline in Python for Arabic text
+- Prepared Excel reports and data analysis for the team
+
+Machine Learning Intern at Cairo AI Club
+Jun 2023 - Aug 2023
+- Prototyped a recommender system
+- Used SQL and Git for experiments
+
+EDUCATION
+BSc in Computer Science
+Alexandria University
+2023
+
+SKILLS
+Python, SQL, Git

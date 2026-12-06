@@ -1,0 +1,25 @@
+Mariam Adel
+mariam.adel@example.com | +20 102 345 6789 | linkedin.com/in/mariamadel
+
+SUMMARY
+Data analyst turning business data into dashboards.
+
+EXPERIENCE
+Senior Data Analyst - Misr Retail
+Feb 2023 - Dec 2025
+- Built Power BI dashboards for sales and operations
+- Wrote SQL queries and Excel models for monthly reporting
+- Ran statistics on customer behavior
+
+Data Analyst at Cairo Telecom
+Jan 2020 - Jan 2023
+- Data analysis of churn with Python and pandas
+- Created Tableau reports for managers
+
+EDUCATION
+BSc in Statistics
+Cairo University
+2019
+
+SKILLS
+SQL, Excel, Power BI, Tableau, Python
