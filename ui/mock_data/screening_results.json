@@ -582,13 +582,14 @@
     "result": {
       "job_id": "job_01",
       "score": 67.5,
-      "recommendation": "possible",
+      "recommendation": "weak",
       "reasons": [
         "Matches 2 of 4 required skills.",
         "Missing required skills: machine learning, nlp.",
         "Also has nice-to-have skills: fastapi, aws.",
         "Has 5.2 years of experience, which meets the 2 year(s) asked for.",
-        "Education meets the requirement."
+        "Education meets the requirement.",
+        "Rated weak because fewer than 75% of the required skills are present."
       ],
       "evidence": [
         {
@@ -1965,13 +1966,14 @@
     "result": {
       "job_id": "job_01",
       "score": 61.2,
-      "recommendation": "possible",
+      "recommendation": "weak",
       "reasons": [
         "Matches 2 of 4 required skills.",
         "Missing required skills: machine learning, nlp.",
         "Also has nice-to-have skills: aws.",
         "Has 5.1 years of experience, which meets the 2 year(s) asked for.",
-        "Education meets the requirement."
+        "Education meets the requirement.",
+        "Rated weak because fewer than 75% of the required skills are present."
       ],
       "evidence": [
         {
@@ -2113,13 +2115,14 @@
     "result": {
       "job_id": "job_04",
       "score": 76.4,
-      "recommendation": "strong",
+      "recommendation": "possible",
       "reasons": [
         "Matches 3 of 4 required skills.",
         "Missing required skills: fastapi.",
         "Also has nice-to-have skills: aws, ci/cd.",
         "Has 5.1 years of experience, which meets the 3 year(s) asked for.",
-        "Education meets the requirement."
+        "Education meets the requirement.",
+        "Rated possible, not strong, because a required skill is missing."
       ],
       "evidence": [
         {

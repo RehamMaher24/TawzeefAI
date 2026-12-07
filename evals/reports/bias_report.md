@@ -44,4 +44,4 @@ None. No variant changed any score beyond the tolerance.
 - The CVs are short synthetic documents, so results show how the pipeline behaves, not how it performs on real applicants.
 - Only `.txt` CVs are used because names are swapped in the text.
 
-_Generated 2026-12-04 12:48._
+_Generated 2026-12-07 22:25._

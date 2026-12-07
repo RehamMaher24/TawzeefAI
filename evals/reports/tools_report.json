@@ -12,7 +12,7 @@
     "mean_skill_recall": 1.0,
     "mean_skill_f1": 1.0,
     "match_pairs": 35,
-    "tier_correct": 32,
+    "tier_correct": 35,
     "missing_skills_correct": 35,
     "ranking_pairs_correct": 89,
     "ranking_pairs_total": 90
@@ -462,9 +462,9 @@
       "cv": "cv_04_backend_engineer.txt",
       "job_id": "job_01",
       "expected_tier": "weak",
-      "got_tier": "possible",
+      "got_tier": "weak",
       "score": 67.5,
-      "tier_ok": false,
+      "tier_ok": true,
       "missing_ok": true,
       "expected_missing": [
         "machine learning",
@@ -827,9 +827,9 @@
       "cv": "cv_11_cloud_software_engineer.txt",
       "job_id": "job_01",
       "expected_tier": "weak",
-      "got_tier": "possible",
+      "got_tier": "weak",
       "score": 61.2,
-      "tier_ok": false,
+      "tier_ok": true,
       "missing_ok": true,
       "expected_missing": [
         "machine learning",
@@ -865,9 +865,9 @@
       "cv": "cv_11_cloud_software_engineer.txt",
       "job_id": "job_04",
       "expected_tier": "possible",
-      "got_tier": "strong",
+      "got_tier": "possible",
       "score": 76.4,
-      "tier_ok": false,
+      "tier_ok": true,
       "missing_ok": true,
       "expected_missing": [
         "fastapi"

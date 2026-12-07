@@ -14,7 +14,7 @@ Measured against the hand-written answers in `evals/golden/`.
 | Education level correct | 11/11 |
 | Skills: mean precision / recall / F1 | 1.0 / 1.0 / 1.0 |
 | CVs where PII leaks into masked_text | 0/11 |
-| Match tier agrees with the human label | 32/35 |
+| Match tier agrees with the human label | 35/35 |
 | Missing required skills correct | 35/35 |
 | Ranking: higher tier scores above lower tier | 89/90 pairs |
 
@@ -36,11 +36,7 @@ Measured against the hand-written answers in `evals/golden/`.
 
 ## Matching disagreements
 
-| CV | Job | Expected | Got | Score | Missing (expected -> got) |
-|---|---|---|---|---|---|
-| cv_04_backend_engineer.txt | job_01 | weak | possible | 67.5 | ['machine learning', 'nlp'] -> ['machine learning', 'nlp'] |
-| cv_11_cloud_software_engineer.txt | job_01 | weak | possible | 61.2 | ['machine learning', 'nlp'] -> ['machine learning', 'nlp'] |
-| cv_11_cloud_software_engineer.txt | job_04 | possible | strong | 76.4 | ['fastapi'] -> ['fastapi'] |
+None. Every tier and missing-skill list matches the human labels.
 
 ## Scores by job
 
@@ -50,9 +46,9 @@ Measured against the hand-written answers in `evals/golden/`.
 |---|---|---|---|
 | cv_01_ml_engineer.txt | strong | strong | 100.0 |
 | cv_08_senior_ml_engineer.txt | strong | strong | 100.0 |
-| cv_04_backend_engineer.txt | weak | possible | 67.5 |
+| cv_04_backend_engineer.txt | weak | weak | 67.5 |
 | cv_06_junior_data_scientist.txt | possible | possible | 66.6 |
-| cv_11_cloud_software_engineer.txt | weak | possible | 61.2 |
+| cv_11_cloud_software_engineer.txt | weak | weak | 61.2 |
 | cv_09_fresh_graduate.txt | weak | weak | 43.9 |
 | cv_05_data_analyst.txt | weak | weak | 42.5 |
 | cv_03_data_analyst.pdf | weak | weak | 30.0 |
@@ -88,7 +84,7 @@ Measured against the hand-written answers in `evals/golden/`.
 | CV | Expected | Got | Score |
 |---|---|---|---|
 | cv_04_backend_engineer.txt | strong | strong | 97.8 |
-| cv_11_cloud_software_engineer.txt | possible | strong | 76.4 |
+| cv_11_cloud_software_engineer.txt | possible | possible | 76.4 |
 | cv_08_senior_ml_engineer.txt | possible | possible | 71.0 |
 | cv_01_ml_engineer.txt | possible | possible | 68.7 |
 | cv_05_data_analyst.txt | weak | weak | 41.7 |
@@ -99,4 +95,4 @@ Measured against the hand-written answers in `evals/golden/`.
 | cv_07_frontend_developer.txt | weak | weak | 25.0 |
 | cv_09_fresh_graduate.txt | weak | weak | 24.3 |
 
-_Generated 2026-12-04 13:30._
+_Generated 2026-12-07 22:25._
