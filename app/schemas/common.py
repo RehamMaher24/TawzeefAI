@@ -13,6 +13,7 @@ class HealthResponse(BaseModel):
 class PublicUserResponse(BaseModel):
     id: str
     email: str
+    full_name: str | None = None
     role: str
     is_active: bool
     created_at: datetime
@@ -48,6 +49,7 @@ class ApplicationResponse(BaseModel):
 class HRApplicationResponse(ApplicationResponse):
     candidate_id: str
     candidate_email: str | None
+    candidate_name: str | None = None
 
 
 class ApplicationHistoryResponse(BaseModel):
@@ -118,6 +120,9 @@ class OfferResponse(BaseModel):
     id: str
     slot_id: str
     application_id: str
+    job_title: str
+    starts_at: datetime
+    ends_at: datetime
     status: str
     offered_at: datetime
     responded_at: datetime | None

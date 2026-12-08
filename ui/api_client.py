@@ -31,6 +31,7 @@ class AuthenticatedUser:
     id: str
     email: str
     role: str
+    full_name: str | None = None
 
 
 @dataclass(frozen=True)
@@ -69,7 +70,7 @@ def _safe_error_for_status(status_code: int) -> str:
     if status_code == 401:
         return "Your session has expired. Please sign in again."
     if status_code == 403:
-        return "This account is not permitted to use the employee policy chat."
+        return "This account is not permitted to use this service."
     if status_code == 503:
         return "The policy service is temporarily unavailable. Please try again shortly."
     if 400 <= status_code < 500:
@@ -151,22 +152,28 @@ class ApiClient:
             raise ApiError("Sign-in did not return a valid session. Please try again.")
         return token, token_type
 
-    def register(self, email: str, password: str) -> AuthenticatedUser:
+    def register(self, full_name: str, email: str, password: str) -> AuthenticatedUser:
         """Create a candidate account through the public registration endpoint."""
 
         payload = self._request(
             "POST",
             "/api/v1/auth/register",
-            json={"email": email.strip(), "password": password},
+            json={"full_name": full_name.strip(), "email": email.strip(), "password": password},
         )
-        role = payload.get("role")
         user_id = payload.get("id")
         registered_email = payload.get("email")
+        role = payload.get("role")
         if not isinstance(user_id, str) or not isinstance(registered_email, str):
             raise ApiError("The policy service returned an invalid registration response.")
-        if not isinstance(role, str):
+        if role != "candidate":
             raise ApiError("The policy service returned an invalid account role.")
-        return AuthenticatedUser(id=user_id, email=registered_email, role=role)
+        registered_name = payload.get("full_name")
+        return AuthenticatedUser(
+            id=user_id,
+            email=registered_email,
+            role=role,
+            full_name=registered_name if isinstance(registered_name, str) else None,
+        )
 
     def current_user(self, token: str) -> AuthenticatedUser:
         payload = self._request("GET", "/api/v1/auth/me", token=token)
@@ -177,7 +184,13 @@ class ApiClient:
         email = payload.get("email")
         if not isinstance(user_id, str) or not isinstance(email, str):
             raise ApiError("The policy service returned an invalid user profile.")
-        return AuthenticatedUser(id=user_id, email=email, role=role)
+        full_name = payload.get("full_name")
+        return AuthenticatedUser(
+            id=user_id,
+            email=email,
+            role=role,
+            full_name=full_name if isinstance(full_name, str) else None,
+        )
 
     def chat(self, token: str, question: str) -> ChatReply:
         question = question.strip()

@@ -7,7 +7,7 @@ from sqlalchemy.orm import Session
 
 from app.core.database import get_db
 from app.core.security import CurrentUser, require_roles
-from app.models import Application, ApplicationStatusHistory, User, UserRole
+from app.models import Application, ApplicationStatusHistory, ScreeningDecision, User, UserRole
 from app.repositories.applications import get, list_all, list_for_candidate
 from app.repositories.jobs import get_job
 from app.schemas.common import (
@@ -17,6 +17,8 @@ from app.schemas.common import (
     ScreeningResponse,
 )
 from app.services.applications import change_status, create_application, record_screening
+from app.services.screening import ScreeningInputError, run_application_screening
+from app.tools.resume_parser import ResumeParseError
 
 router = APIRouter(prefix="/applications", tags=["Applications"])
 HR = Depends(require_roles(UserRole.HR_RECRUITER.value, UserRole.HR_MANAGER.value))
@@ -55,6 +57,7 @@ def hr_view(app: Application) -> dict:
     data = candidate_view(app)
     data["candidate_id"] = app.candidate_id
     data["candidate_email"] = app.candidate.email if app.candidate else None
+    data["candidate_name"] = app.candidate.full_name if app.candidate else None
     return data
 
 
@@ -163,3 +166,70 @@ def screening(application_id: str, payload: ScreeningCreate, user: CurrentUser, 
     except ValueError as exc:
         db.rollback()
         raise HTTPException(status_code=422, detail=str(exc)) from None
+
+
+@router.post(
+    "/{application_id}/screening/run",
+    response_model=ScreeningResponse,
+    dependencies=[HR],
+)
+def run_screening(application_id: str, user: CurrentUser, db: Session = Depends(get_db)):
+    try:
+        result = run_application_screening(
+            db,
+            actor_id=user.id,
+            application_id=application_id,
+        )
+        db.commit()
+    except LookupError:
+        db.rollback()
+        raise HTTPException(status_code=404, detail="Application not found") from None
+    except ScreeningInputError as exc:
+        db.rollback()
+        raise HTTPException(status_code=409, detail=str(exc)) from None
+    except ResumeParseError as exc:
+        db.rollback()
+        raise HTTPException(status_code=422, detail=str(exc)) from None
+    except ValueError as exc:
+        db.rollback()
+        raise HTTPException(status_code=422, detail=str(exc)) from None
+    return {
+        "id": result.id,
+        "application_id": result.application_id,
+        "score": result.score,
+        "breakdown": result.breakdown,
+        "explanation": result.explanation,
+        "recommendation": result.recommendation,
+        "override_decision": result.override_decision,
+        "override_reason": result.override_reason,
+        "duration_seconds": result.duration_seconds,
+        "manual_baseline_seconds": result.manual_baseline_seconds,
+        "created_at": result.created_at,
+    }
+
+
+@router.get("/{application_id}/screening", response_model=ScreeningResponse | None, dependencies=[HR])
+def latest_screening(application_id: str, db: Session = Depends(get_db)):
+    if db.get(Application, application_id) is None:
+        raise HTTPException(status_code=404, detail="Application not found")
+    result = db.scalar(
+        select(ScreeningDecision)
+        .where(ScreeningDecision.application_id == application_id)
+        .order_by(ScreeningDecision.created_at.desc())
+        .limit(1)
+    )
+    if result is None:
+        return None
+    return {
+        "id": result.id,
+        "application_id": result.application_id,
+        "score": result.score,
+        "breakdown": result.breakdown,
+        "explanation": result.explanation,
+        "recommendation": result.recommendation,
+        "override_decision": result.override_decision,
+        "override_reason": result.override_reason,
+        "duration_seconds": result.duration_seconds,
+        "manual_baseline_seconds": result.manual_baseline_seconds,
+        "created_at": result.created_at,
+    }

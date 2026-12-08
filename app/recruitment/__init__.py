@@ -1,1 +1,1 @@
-"""Recruitment workflows and business rules."""
+"""Recruitment evaluation and business rules."""

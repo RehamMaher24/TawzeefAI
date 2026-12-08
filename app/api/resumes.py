@@ -68,7 +68,11 @@ async def upload_resume(
 def list_resumes(application_id: str, user: User = Depends(get_current_user), db: Session = Depends(get_db)):
     application = db.get(Application, application_id)
     check_application_access(application, user)
-    rows = db.scalars(select(ResumeFile).where(ResumeFile.application_id == application_id)).all()
+    rows = db.scalars(
+        select(ResumeFile)
+        .where(ResumeFile.application_id == application_id)
+        .order_by(ResumeFile.created_at.desc(), ResumeFile.id.desc())
+    ).all()
     return [{"id": row.id, "filename": row.original_name, "parse_status": row.parse_status,
              "created_at": row.created_at} for row in rows]
 

@@ -61,6 +61,29 @@ def test_retrieval_abstains_on_weak_evidence():
     assert extractive_answer(result)
 
 
+def test_job_retrieval_discards_policy_evidence():
+    store = FakeStore(
+        documents=["Internal employee policy must not be shown to candidates."],
+        metadatas=[{
+            "document_id": "policy-1",
+            "title": "Employee Policy",
+            "section": "Leave",
+            "version": 1,
+            "source_uri": "internal://policy",
+            "doc_type": "policy",
+            "is_demo": False,
+            "job_id": "role-1",
+        }],
+    )
+    result = KnowledgeRetriever(store=store, embedding=FakeEmbedding(), settings=settings()).retrieve_job_description(
+        "Where is this role based?", job_id="role-1"
+    )
+
+    assert store.last_where == {"$and": [{"doc_type": "job_description"}, {"job_id": "role-1"}]}
+    assert not result.supported
+    assert "Internal employee policy" not in extractive_answer(result)
+
+
 def test_e5_prefixes_are_applied_only_to_e5_models(monkeypatch):
     adapter = MultilingualE5Embeddings("intfloat/multilingual-e5-small")
     seen = []

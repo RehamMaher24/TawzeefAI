@@ -1,7 +1,13 @@
 from sqlalchemy import select
-from sqlalchemy.orm import Session
+from sqlalchemy.orm import Session, joinedload
 
-from app.models import InterviewAvailability, InterviewBooking, InterviewOffer, InterviewSlot
+from app.models import (
+    Application,
+    InterviewAvailability,
+    InterviewBooking,
+    InterviewOffer,
+    InterviewSlot,
+)
 
 
 def get_slot(db: Session, slot_id: str, *, lock: bool = False) -> InterviewSlot | None:
@@ -40,7 +46,14 @@ def list_application_offers(
 
 
 def list_offers(db: Session, *, candidate_id: str | None = None) -> list[InterviewOffer]:
-    query = select(InterviewOffer).order_by(InterviewOffer.offered_at.desc())
+    query = (
+        select(InterviewOffer)
+        .options(
+            joinedload(InterviewOffer.slot),
+            joinedload(InterviewOffer.application).joinedload(Application.job),
+        )
+        .order_by(InterviewOffer.offered_at.desc())
+    )
     if candidate_id:
         query = query.where(InterviewOffer.candidate_id == candidate_id)
     return list(db.scalars(query).all())

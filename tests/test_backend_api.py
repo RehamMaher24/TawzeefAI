@@ -148,6 +148,30 @@ def test_candidate_can_request_alternative_or_decline_only_own_offer(client, db,
     assert declined.json()["status"] == OfferStatus.DECLINED.value
 
 
+def test_candidate_offer_list_includes_schedule_and_job_title(client, db, users, auth_headers):
+    application, slot, offer = _offered_application(db, users, suffix="candidate offer details")
+
+    response = client.get(
+        "/api/v1/scheduling/offers",
+        headers=auth_headers["candidate"],
+    )
+
+    assert response.status_code == 200, response.text
+    assert len(response.json()) == 1
+    payload = response.json()[0]
+    assert payload["id"] == offer.id
+    assert payload["application_id"] == application.id
+    assert payload["job_title"] == application.job.title
+    assert datetime.fromisoformat(payload["starts_at"]).replace(tzinfo=UTC) == slot.starts_at.replace(
+        tzinfo=UTC
+    )
+    assert datetime.fromisoformat(payload["ends_at"]).replace(tzinfo=UTC) == slot.ends_at.replace(
+        tzinfo=UTC
+    )
+    assert "candidate_id" not in payload
+    assert "offered_by" not in payload
+
+
 def test_hr_can_apply_on_behalf_of_active_candidate_and_audit_hr_actor(client, db, users, auth_headers):
     job = _job(db, "on behalf role")
     response = client.post(
@@ -173,7 +197,11 @@ def test_registration_disabled_returns_before_user_write(client, db, monkeypatch
     get_settings.cache_clear()
     response = client.post(
         "/api/v1/auth/register",
-        json={"email": "disabled-registration@example.com", "password": "Test-password-2026!"},
+        json={
+            "email": "disabled-registration@example.com",
+            "password": "Test-password-2026!",
+            "full_name": "Disabled Candidate",
+        },
     )
     assert response.status_code == 404, response.text
     assert db.scalar(
@@ -181,6 +209,66 @@ def test_registration_disabled_returns_before_user_write(client, db, monkeypatch
             User.email == "disabled-registration@example.com"
         )
     ) == 0
+
+
+def test_candidate_registration_requires_nonempty_full_name(client, db, monkeypatch):
+    monkeypatch.setenv("ENABLE_REGISTRATION", "true")
+    get_settings.cache_clear()
+
+    missing_name_response = client.post(
+        "/api/v1/auth/register",
+        json={
+            "email": "missing-name@example.com",
+            "password": "Test-password-2026!",
+        },
+    )
+    assert missing_name_response.status_code == 422
+
+    blank_name_response = client.post(
+        "/api/v1/auth/register",
+        json={
+            "email": "blank-name@example.com",
+            "password": "Test-password-2026!",
+            "full_name": "   ",
+        },
+    )
+    assert blank_name_response.status_code == 422
+
+    named_response = client.post(
+        "/api/v1/auth/register",
+        json={
+            "email": "named-candidate@example.com",
+            "password": "Test-password-2026!",
+            "full_name": " Ada Lovelace ",
+        },
+    )
+    assert named_response.status_code == 201, named_response.text
+    assert named_response.json()["full_name"] == "Ada Lovelace"
+    named_user = db.scalar(
+        select(User).where(User.email == "named-candidate@example.com")
+    )
+    assert named_user.full_name == "Ada Lovelace"
+
+
+def test_hr_application_response_includes_candidate_name(client, db, users, auth_headers):
+    users["candidate"].full_name = "Ada Lovelace"
+    job = _job(db, "Named candidate role")
+    application = Application(
+        candidate_id=users["candidate"].id,
+        job_id=job.id,
+        status="applied",
+    )
+    db.add(application)
+    db.commit()
+
+    response = client.get(
+        f"/api/v1/applications?job_id={job.id}",
+        headers=auth_headers["hr_recruiter"],
+    )
+
+    assert response.status_code == 200, response.text
+    assert response.json()[0]["candidate_name"] == "Ada Lovelace"
+    assert response.json()[0]["candidate_email"] == users["candidate"].email
 
 
 def test_successful_reschedule_cancels_old_booking_after_new_booking_is_staged(

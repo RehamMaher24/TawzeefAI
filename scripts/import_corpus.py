@@ -25,6 +25,7 @@ def _job_rows(path):
         raise ValueError("Curated CSV requires source_row_id, job_title and job_description.")
     seen, result = set(), []
     for row in rows:
+        row["job_description"] = row["job_description"].replace("\r\n", "\n").replace("\r", "\n")
         digest = hashlib.sha256(row["job_description"].encode()).hexdigest()
         if row.get("description_sha256") and row["description_sha256"] != digest:
             raise ValueError("The curated job checksum does not match its description.")

@@ -11,11 +11,26 @@ def normalize_email(email: str) -> str:
     return email.strip().lower()
 
 
-def register_candidate(db: Session, *, email: str, password: str) -> User:
+def register_candidate(
+    db: Session,
+    *,
+    email: str,
+    password: str,
+    full_name: str | None = None,
+) -> User:
     email = normalize_email(email)
     if get_by_email(db, email):
         raise ValueError("Unable to create account")
-    return add(db, User(email=email, password_hash=hash_password(password), role=UserRole.CANDIDATE.value))
+    normalized_name = full_name.strip() if full_name and full_name.strip() else None
+    return add(
+        db,
+        User(
+            email=email,
+            full_name=normalized_name,
+            password_hash=hash_password(password),
+            role=UserRole.CANDIDATE.value,
+        ),
+    )
 
 
 def create_privileged_user(db: Session, *, email: str, password: str, role: str) -> User:

@@ -34,7 +34,6 @@ class Settings(BaseSettings):
     llm_base_url: str = "https://api.openai.com/v1"
     llm_model: str = ""
     llm_timeout_seconds: int = Field(default=15, ge=1, le=60)
-    agent_workflows_enabled: bool = True
     data_dir: Path = Path("DATA")
     upload_dir: Path = Path(".runtime/uploads")
     max_upload_bytes: int = Field(default=5 * 1024 * 1024, ge=1024, le=20 * 1024 * 1024)

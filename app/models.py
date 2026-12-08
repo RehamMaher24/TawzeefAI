@@ -115,6 +115,7 @@ class User(Base):
 
     id: Mapped[str] = mapped_column(String(36), primary_key=True, default=uuid_str)
     email: Mapped[str] = mapped_column(String(320), nullable=False, unique=True)
+    full_name: Mapped[str | None] = mapped_column(String(255), nullable=True)
     password_hash: Mapped[str] = mapped_column(String(512), nullable=False)
     role: Mapped[str] = mapped_column(String(32), nullable=False, default=UserRole.CANDIDATE.value)
     is_active: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True)

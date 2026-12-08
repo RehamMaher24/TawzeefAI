@@ -5,7 +5,15 @@ from __future__ import annotations
 import streamlit as st
 
 from ui.api_client import ApiClient, ApiError, AuthenticatedUser, ChatReply, Source
-from ui.session import POLICY_ROLES, clear_session, current_user, render_sidebar, render_sign_in
+from ui.session import (
+    HR_ROLES,
+    POLICY_ROLES,
+    UI_ROLES,
+    clear_session,
+    current_user,
+    render_sidebar,
+    render_sign_in,
+)
 
 
 def _client() -> ApiClient:
@@ -16,13 +24,27 @@ def _clear_session() -> None:
     clear_session()
 
 
-def _render_login() -> None:
+def _render_authentication() -> None:
     render_sign_in(
-        title="TawzeefAI policy chat",
-        description="Sign in with an employee or authorized HR account to ask about company policy.",
-        allowed_roles=POLICY_ROLES,
-        form_key="policy_login",
+        title="Welcome to TawzeefAI",
+        description="Sign in or create an account. Your role determines which workspace is available.",
+        allowed_roles=UI_ROLES,
+        form_key="shared_auth",
+        show_sign_up=True,
     )
+
+
+def _render_policy_page() -> None:
+    user = current_user()
+    if user is None or user.role not in POLICY_ROLES:
+        st.error("Policy chat is available to employees and HR roles only.")
+        return
+    _render_chat(user)
+
+
+def _render_unavailable_workspace() -> None:
+    st.title("TawzeefAI")
+    st.info("There are no workspace options configured for this account role.")
 
 
 def _render_source(source: Source, index: int) -> None:
@@ -96,7 +118,7 @@ def _render_chat(user: AuthenticatedUser) -> None:
 
 
 def main() -> None:
-    st.set_page_config(page_title="TawzeefAI Policy Chat", page_icon=None, layout="centered")
+    st.set_page_config(page_title="TawzeefAI", page_icon=None, layout="wide")
     st.markdown(
         """
         <style>
@@ -107,14 +129,48 @@ def main() -> None:
     )
     user = current_user()
     if user is None:
-        _render_login()
-        return
-    render_sidebar(user)
-    if user.role not in POLICY_ROLES:
-        st.title("Employee policy chat")
-        st.error("Access denied. Candidate accounts can use the Candidate Portal only.")
-        return
-    _render_chat(user)
+        pages = [st.Page(_render_authentication, title="Sign in / Sign up", default=True)]
+    elif user.role == "candidate":
+        pages = [
+            st.Page(
+                "pages/2_Candidate_Portal.py",
+                title="Candidate Portal",
+                icon=":material/work:",
+                default=True,
+            )
+        ]
+    elif user.role in HR_ROLES:
+        pages = [
+            st.Page(_render_policy_page, title="Policy Chat", icon=":material/chat:"),
+            st.Page(
+                "pages/3_HR_Screening.py",
+                title="HR Screening",
+                icon=":material/group:",
+                default=True,
+            ),
+        ]
+    elif user.role == "employee":
+        pages = [
+            st.Page(
+                _render_policy_page,
+                title="Policy Chat",
+                icon=":material/chat:",
+                default=True,
+            )
+        ]
+    else:
+        pages = [
+            st.Page(
+                _render_unavailable_workspace,
+                title="Workspace",
+                default=True,
+            )
+        ]
+
+    navigation = st.navigation(pages, position="sidebar")
+    if user is not None:
+        render_sidebar(user)
+    navigation.run()
 
 
 if __name__ == "__main__":

@@ -29,7 +29,7 @@ def test_login_uses_oauth2_username_form_and_me_allows_employee():
     assert user.role == "employee"
 
 
-def test_candidate_role_is_accepted_for_candidate_portal_session():
+def test_candidate_role_is_accepted_from_auth_api():
     client = make_client(
         lambda request: httpx.Response(
             200,
@@ -37,6 +37,30 @@ def test_candidate_role_is_accepted_for_candidate_portal_session():
         )
     )
     assert client.current_user("token").role == "candidate"
+
+
+def test_register_sends_full_name_and_returns_candidate_profile():
+    def handler(request: httpx.Request) -> httpx.Response:
+        assert request.method == "POST"
+        assert request.url.path.endswith("/auth/register")
+        assert request.read() == (
+            b'{"full_name":"Ada Lovelace","email":"ada@example.com","password":"long-password"}'
+        )
+        return httpx.Response(
+            201,
+            json={
+                "id": "u1",
+                "full_name": "Ada Lovelace",
+                "email": "ada@example.com",
+                "role": "candidate",
+            },
+        )
+
+    user = make_client(handler).register(" Ada Lovelace ", " ada@example.com ", "long-password")
+    assert user.id == "u1"
+    assert user.email == "ada@example.com"
+    assert user.role == "candidate"
+    assert user.full_name == "Ada Lovelace"
 
 
 def test_admin_role_is_recognized_as_hr():

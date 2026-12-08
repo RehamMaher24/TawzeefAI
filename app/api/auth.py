@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from fastapi import APIRouter, Depends, HTTPException, status
 from fastapi.security import OAuth2PasswordRequestForm
-from pydantic import BaseModel, EmailStr, Field
+from pydantic import BaseModel, EmailStr, Field, field_validator
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
@@ -21,20 +21,44 @@ class Credentials(BaseModel):
     password: str = Field(min_length=10, max_length=256)
 
 
+class RegistrationCredentials(Credentials):
+    full_name: str = Field(min_length=1, max_length=255)
+
+    @field_validator("full_name")
+    @classmethod
+    def full_name_must_not_be_blank(cls, value: str) -> str:
+        normalized = value.strip()
+        if not normalized:
+            raise ValueError("Full name must not be blank.")
+        return normalized
+
+
 class PrivilegedCreate(Credentials):
     role: str
 
 
 def public_user(user: User) -> dict:
-    return {"id": user.id, "email": user.email, "role": user.role, "is_active": user.is_active, "created_at": user.created_at}
+    return {
+        "id": user.id,
+        "email": user.email,
+        "full_name": user.full_name,
+        "role": user.role,
+        "is_active": user.is_active,
+        "created_at": user.created_at,
+    }
 
 
 @router.post("/register", response_model=PublicUserResponse, status_code=status.HTTP_201_CREATED)
-def register(payload: Credentials, db: Session = Depends(get_db)):
+def register(payload: RegistrationCredentials, db: Session = Depends(get_db)):
     if not get_settings().enable_registration:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Registration is not available")
     try:
-        user = register_candidate(db, email=payload.email, password=payload.password)
+        user = register_candidate(
+            db,
+            email=payload.email,
+            password=payload.password,
+            full_name=payload.full_name,
+        )
         db.commit()
         return public_user(user)
     except (ValueError, IntegrityError):

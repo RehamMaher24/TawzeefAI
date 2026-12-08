@@ -45,6 +45,10 @@ class ChromaVectorStore:
         except Exception as exc:
             raise VectorStoreError("The vector store is unavailable.") from exc
 
+    def close(self):
+        client = getattr(self, "client", None)
+        if client is not None:
+            client.close()
     def upsert(self, chunks, embeddings):
         if not chunks:
             return

@@ -1,130 +1,247 @@
-"""Candidate application portal backed by Team 1 APIs."""
+"""Candidate workspace for job applications and interview offers."""
 
+from __future__ import annotations
+
+from datetime import UTC, datetime
+
+import httpx
 import streamlit as st
 
-from ui.api_client import ApiClient, ApiError
+from ui.api_client import AuthenticatedUser
 from ui.recruitment_client import RecruitmentClient
-from ui.session import current_user, render_sidebar, set_authenticated_session
+from ui.session import current_user
 
 
-def _candidate_login(client: ApiClient, email: str, password: str) -> None:
-    token, token_type = client.login(email, password)
-    user = client.current_user(token)
-    if user.role != "candidate":
-        st.error("Only candidate accounts can use the Candidate Portal.")
+def _parse_utc_datetime(value: object) -> datetime | None:
+    if not isinstance(value, str):
+        return None
+    try:
+        parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    if parsed.tzinfo is None:
+        parsed = parsed.replace(tzinfo=UTC)
+    return parsed.astimezone(UTC)
+
+
+def _format_utc_datetime(value: object) -> str | None:
+    parsed = _parse_utc_datetime(value)
+    if parsed is None:
+        return None
+    date = parsed.strftime("%A, %B %d, %Y").replace(" 0", " ")
+    time = parsed.strftime("%I:%M %p").lstrip("0")
+    return f"{date} · {time} UTC"
+
+
+def _format_interview_schedule(offer: dict) -> str | None:
+    starts_at = _parse_utc_datetime(offer.get("starts_at"))
+    ends_at = _parse_utc_datetime(offer.get("ends_at"))
+    if starts_at is None or ends_at is None or ends_at <= starts_at:
+        return None
+
+    start_time = starts_at.strftime("%I:%M %p").lstrip("0")
+    end_time = ends_at.strftime("%I:%M %p").lstrip("0")
+    if starts_at.date() == ends_at.date():
+        date = starts_at.strftime("%A, %B %d, %Y").replace(" 0", " ")
+        return f"{date} · {start_time}–{end_time} UTC"
+
+    start = _format_utc_datetime(offer.get("starts_at"))
+    end = _format_utc_datetime(offer.get("ends_at"))
+    return f"{start} – {end}" if start and end else None
+
+
+def _render_jobs(api: RecruitmentClient, jobs: list[dict]) -> None:
+    if not jobs:
+        st.info("There are no open roles at the moment.")
         return
-    set_authenticated_session(token, token_type, user)
-    st.rerun()
 
+    role = st.selectbox(
+        "Open role",
+        jobs,
+        format_func=lambda item: item["title"],
+        index=None,
+        key="candidate_role",
+    )
+    if role is None:
+        return
 
-def _render_auth() -> None:
-    st.subheader("Sign in or create a candidate account")
-    login_tab, signup_tab = st.tabs(["Sign In", "Sign Up"])
-    with login_tab:
-        with st.form("candidate_login", clear_on_submit=False):
-            email = st.text_input("Email", key="candidate_login_email", autocomplete="email")
-            password = st.text_input("Password", type="password", key="candidate_login_password", autocomplete="current-password")
-            submit = st.form_submit_button("Sign in", type="primary")
-        if submit:
+    st.subheader(role["title"])
+    st.write(role.get("description", ""))
+    skills = role.get("required_skills") or []
+    st.caption("Required skills: " + (", ".join(skills) or "See role description"))
+
+    with st.form("candidate_apply", clear_on_submit=False):
+        resume = st.file_uploader("Resume (PDF or DOCX)", type=["pdf", "docx"])
+        submitted = st.form_submit_button("Apply for this role", type="primary")
+    if submitted:
+        if resume is None:
+            st.error("Upload your resume before applying.")
+        else:
             try:
-                _candidate_login(ApiClient(), email, password)
-            except (ApiError, RuntimeError, ValueError) as exc:
-                st.error(str(exc))
-    with signup_tab:
-        with st.form("candidate_signup", clear_on_submit=False):
-            email = st.text_input("Email", key="candidate_signup_email", autocomplete="email")
-            password = st.text_input("Password", key="candidate_signup_password", type="password", autocomplete="new-password")
-            confirm = st.text_input("Confirm password", type="password", key="candidate_signup_confirm", autocomplete="new-password")
-            submit = st.form_submit_button("Create candidate account", type="primary")
-        if submit:
-            if not email.strip() or not password or not confirm:
-                st.error("Enter your email and both password fields.")
-            elif password != confirm:
-                st.error("Passwords do not match.")
-            elif len(password) < 10:
-                st.error("Password must contain at least 10 characters.")
+                application = api.post("/applications", {"job_id": role["id"]})
+            except (RuntimeError, httpx.HTTPError) as exc:
+                st.error(f"Could not submit your application: {exc}")
             else:
                 try:
-                    client = ApiClient()
-                    client.register(email, password)
-                    _candidate_login(client, email, password)
-                except (ApiError, RuntimeError, ValueError) as exc:
-                    st.error(str(exc))
+                    api.request(
+                        "POST",
+                        f"/applications/{application['id']}/resume",
+                        files={
+                            "file": (
+                                resume.name,
+                                resume.getvalue(),
+                                resume.type or "application/octet-stream",
+                            )
+                        },
+                    )
+                except (RuntimeError, httpx.HTTPError) as exc:
+                    st.error(
+                        f"Your application was created, but the resume upload failed: {exc}"
+                    )
+                else:
+                    st.success("Application submitted. HR will review it.")
+                    st.rerun()
+
+    question = st.chat_input("Ask a question about this role")
+    history_key = f"candidate_chat_{role['id']}"
+    if question:
+        history = st.session_state.setdefault(history_key, [])
+        history.append({"role": "user", "content": question})
+        try:
+            answer = api.post(
+                "/retrieval/jobs",
+                {"question": question, "job_id": role["id"]},
+            )
+        except (RuntimeError, httpx.HTTPError) as exc:
+            st.error(f"Could not answer that question: {exc}")
+        else:
+            history.append({"role": "assistant", "answer": answer})
+
+    for message in st.session_state.get(history_key, []):
+        with st.chat_message(message["role"]):
+            if message["role"] == "user":
+                st.write(message["content"])
+            else:
+                st.write(message["answer"].get("answer", "I could not find an answer for this role."))
+                for source in message["answer"].get("sources", []):
+                    st.caption(f"Source: {source.get('title')} · {source.get('section')}")
+
+
+def _render_applications(applications: list[dict]) -> None:
+    st.subheader("My applications")
+    if not applications:
+        st.info("You have not applied for any roles yet.")
+        return
+
+    for application in applications:
+        with st.container(border=True):
+            st.markdown(f"**{application.get('job_title') or 'Job application'}**")
+            status = str(application.get("status", "unknown")).replace("_", " ").title()
+            st.caption(f"Status: {status}")
+            created_at = _format_utc_datetime(application.get("created_at"))
+            if created_at:
+                st.caption(f"Applied: {created_at}")
+
+
+def _render_offers(api: RecruitmentClient, offers: list[dict]) -> None:
+    st.subheader("Interview offers")
+    if not offers:
+        st.info("No interview offers yet.")
+        return
+
+    for offer in offers:
+        with st.container(border=True):
+            job_title = offer.get("job_title")
+            if job_title:
+                st.markdown(f"### {job_title}")
+            else:
+                st.markdown("### Interview")
+                st.warning("The role for this interview could not be loaded.")
+
+            status = offer.get("status", "unknown")
+            if status == "offered":
+                st.warning("Response needed — please review this interview time.")
+            elif status == "confirmed":
+                st.success("Interview confirmed")
+            elif status == "declined":
+                st.info("This offer was declined.")
+            else:
+                st.info(f"Offer status: {str(status).replace('_', ' ').title()}")
+
+            schedule = _format_interview_schedule(offer)
+            if schedule:
+                st.markdown("**Interview time (UTC)**")
+                st.write(schedule)
+            else:
+                st.warning("The interview schedule is unavailable. Please contact HR.")
+
+            responded_at = _format_utc_datetime(offer.get("responded_at"))
+            if responded_at:
+                st.caption(f"Responded: {responded_at}")
+            st.caption(f"Offer reference: {offer['id'][:8]}")
+
+            if status == "offered":
+                confirm, alternative, decline = st.columns([1, 1, 1])
+                actions = (
+                    (confirm, "Confirm interview", "confirm", "primary"),
+                    (alternative, "Request a different time", "request-alternative", "secondary"),
+                    (decline, "Decline offer", "decline", "secondary"),
+                )
+                for column, label, action, button_type in actions:
+                    with column:
+                        if st.button(
+                            label,
+                            key=f"{action}-{offer['id']}",
+                            type=button_type,
+                            use_container_width=True,
+                        ):
+                            try:
+                                api.post(f"/scheduling/offers/{offer['id']}/{action}", {})
+                            except (RuntimeError, httpx.HTTPError) as exc:
+                                st.error(f"Could not update the offer: {exc}")
+                            else:
+                                st.success("Your response was saved.")
+                                st.rerun()
 
 
 def main() -> None:
-    st.set_page_config(page_title="Candidate Portal", layout="wide")
-    st.title("Candidate portal")
-    st.caption("Apply for an open role, track your application, and respond to interview offers.")
-    user = current_user()
+    user: AuthenticatedUser | None = current_user()
     if user is None:
-        _render_auth()
+        st.info("Sign in from the TawzeefAI home page to access your workspace.")
         return
-    render_sidebar(user)
     if user.role != "candidate":
-        st.error("Access denied. Only candidate accounts can use the Candidate Portal.")
+        st.error("Access denied. The Candidate Portal is for candidate accounts only.")
         return
+
+    st.title("Candidate portal")
+    st.caption("Find open roles, track your applications, and respond to interview offers.")
     api = RecruitmentClient(st.session_state["access_token"])
     try:
         jobs = api.get("/jobs?open_only=true")
         applications = api.get("/applications")
         offers = api.get("/scheduling/offers")
-    except Exception as exc:
-        st.error(str(exc))
+    except (RuntimeError, httpx.HTTPError) as exc:
+        st.error(f"Could not load your candidate workspace: {exc}")
         return
-    with st.form("apply"):
-        role = st.selectbox("Open role", jobs, format_func=lambda item: item["title"], key="role", index=None)
-        resume = st.file_uploader("Resume (PDF or DOCX)", type=["pdf", "docx"])
-        submit = st.form_submit_button("Submit application", type="primary")
-    if submit:
-        if not role or not resume:
-            st.error("Choose a role and upload your resume.")
-        else:
-            try:
-                application = api.post("/applications", {"job_id": role["id"]})
-                api.request("POST", f"/applications/{application['id']}/resume", files={"file": (resume.name, resume.getvalue(), resume.type)})
-                st.success("Application submitted. HR will review it.")
-                st.rerun()
-            except Exception as exc:
-                st.error(str(exc))
-    if role:
-        st.subheader(role["title"])
-        st.write(role.get("description", ""))
-        st.caption("Required skills: " + (", ".join(role.get("required_skills") or []) or "See role description"))
-        chat_key = f"candidate_chat_{role['id']}"
-        question = st.chat_input("Ask about this role")
-        if question:
-            st.session_state.setdefault(chat_key, []).append({"role": "user", "content": question})
-            try:
-                answer = api.post("/retrieval/jobs", {"question": question, "job_id": role["id"]})
-                st.session_state[chat_key].append({"role": "assistant", "answer": answer})
-            except Exception as exc:
-                st.error(str(exc))
-        for message in st.session_state.get(chat_key, []):
-            with st.chat_message(message["role"]):
-                if message["role"] == "user":
-                    st.write(message["content"])
-                else:
-                    st.write(message["answer"].get("answer", "I could not find an answer for this role."))
-                    for source in message["answer"].get("sources", []):
-                        st.caption(f"Source: {source.get('title')} · {source.get('section')}")
-    st.subheader("My applications")
-    st.dataframe(applications, use_container_width=True, hide_index=True)
-    st.subheader("Interview offers")
-    if not offers:
-        st.info("No interview offers yet.")
-    for offer in offers:
-        st.write(f"Offer {offer['id'][:8]} · {offer['status']}")
-        col1, col2 = st.columns(2)
-        if offer["status"] == "offered":
-            with col1:
-                if st.button("Confirm interview", key=f"confirm-{offer['id']}"):
-                    api.post(f"/scheduling/offers/{offer['id']}/confirm", {})
-                    st.rerun()
-            with col2:
-                if st.button("Request another time", key=f"alt-{offer['id']}"):
-                    api.post(f"/scheduling/offers/{offer['id']}/request-alternative", {})
-                    st.rerun()
+
+    open_offers = sum(offer.get("status") == "offered" for offer in offers)
+    confirmed_offers = sum(offer.get("status") == "confirmed" for offer in offers)
+    overview = st.columns(3)
+    overview[0].metric("Open roles", len(jobs))
+    overview[1].metric("My applications", len(applications))
+    overview[2].metric("Interviews confirmed", confirmed_offers)
+    if open_offers:
+        st.info(f"You have {open_offers} interview offer(s) waiting for your response.")
+
+    jobs_tab, applications_tab, offers_tab = st.tabs(
+        ["Find jobs", "My applications", "Interview offers"]
+    )
+    with jobs_tab:
+        _render_jobs(api, jobs)
+    with applications_tab:
+        _render_applications(applications)
+    with offers_tab:
+        _render_offers(api, offers)
 
 
 if __name__ == "__main__":

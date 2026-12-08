@@ -4,6 +4,24 @@ import hashlib
 import json
 from pathlib import Path
 
+from scripts.import_corpus import _job_rows
+
+
+def test_curated_job_checksum_accepts_crlf_descriptions(tmp_path):
+    description = "First line\nSecond line"
+    digest = hashlib.sha256(description.encode()).hexdigest()
+    path = tmp_path / "curated_jobs.csv"
+    path.write_bytes(
+        (
+            "source_row_id,job_title,job_description,description_sha256\r\n"
+            f'1,Demo,"First line\r\nSecond line",{digest}\r\n'
+        ).encode()
+    )
+
+    rows = _job_rows(path)
+
+    assert rows[0]["job_description"] == description
+
 
 def test_manifest_checksums_match_checked_in_files():
     root = Path(__file__).resolve().parents[1]
