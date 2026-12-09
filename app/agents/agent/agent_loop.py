@@ -1,3 +1,4 @@
+"""Agent loop: memory -> plan -> run each step -> save memory -> result."""
 
 from app.agents.agent.planner import create_plan
 from app.agents.config.settings import DEBUG, MAX_AGENT_STEPS
