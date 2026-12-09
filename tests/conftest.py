@@ -80,3 +80,16 @@ def auth_headers(client, users):
         assert response.status_code == 200, response.text
         result[role] = {"Authorization": "Bearer " + response.json()["access_token"]}
     return result
+
+
+@pytest.fixture
+def offline_agent(monkeypatch):
+    """Run the agent on its built-in demo data (no database, no embedding model).
+
+    The agent uses the real Team 1 RAG / backend by default. Tests that only check the agent's
+    logic switch the flags to the offline demo data with this fixture.
+    """
+    from app.agents.config import settings as agent_settings
+
+    for flag in ("USE_MOCK_RAG", "USE_MOCK_SCHEDULING", "USE_MOCK_BACKEND"):
+        monkeypatch.setattr(agent_settings, flag, True)
