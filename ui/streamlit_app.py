@@ -137,7 +137,12 @@ def main() -> None:
                 title="Candidate Portal",
                 icon=":material/work:",
                 default=True,
-            )
+            ),
+            st.Page(
+                "pages/4_Recruitment_Agent.py",
+                title="Recruitment Agent",
+                icon=":material/smart_toy:",
+            ),
         ]
     elif user.role in HR_ROLES:
         pages = [
@@ -148,6 +153,11 @@ def main() -> None:
                 icon=":material/group:",
                 default=True,
             ),
+            st.Page(
+                "pages/4_Recruitment_Agent.py",
+                title="Recruitment Agent",
+                icon=":material/smart_toy:",
+            ),
         ]
     elif user.role == "employee":
         pages = [
@@ -156,7 +166,12 @@ def main() -> None:
                 title="Policy Chat",
                 icon=":material/chat:",
                 default=True,
-            )
+            ),
+            st.Page(
+                "pages/4_Recruitment_Agent.py",
+                title="Recruitment Agent",
+                icon=":material/smart_toy:",
+            ),
         ]
     else:
         pages = [

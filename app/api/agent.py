@@ -122,8 +122,10 @@ def screen_application_with_agent(
 
 
 @router.get("/memory/me")
-def my_agent_memory(user: CurrentUser) -> dict[str, Any]:
-    record = default_memory.get(user.id)
+def my_agent_memory(user: CurrentUser, db: Session = Depends(get_db)) -> dict[str, Any]:
+    from app.agents.workflows.status_workflow import sync_candidate_memory_from_db
+
+    record = sync_candidate_memory_from_db(user.id, db, memory=default_memory)
     return {
         "candidate_id": record["candidate_id"],
         "status": record["status"],
